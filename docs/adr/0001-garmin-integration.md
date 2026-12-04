@@ -37,11 +37,11 @@ It is an official way to interact with the service for personal projects. It sol
 ### Consequences
 
 Users need to create a personal API key on the Garmin Connect website.
-GAP needs to handle an expired API key.
-GAP needs to request a new bearer token from Garmin Connect after 24 hours, likely triggering a user interaction on the Garmin site.
+When the API key expires, after at most one year, the import fails with an authentication error and the user has to enter a new key in GAP.
+GAP exchanges the API key for a bearer token that is valid for 24 hours, caches it, and renews it from the API key without user interaction.
 Incremental updates will work.
 It should be rather stable because that is an official API.
-The Garmin API key is stored in the GAP database.
+The Garmin API key is stored in plain text in the GAP database.
 
 ### Confirmation
 
@@ -57,7 +57,7 @@ This is only for personal use, which would be in scope for this application, as 
 - Good, because the reference client is Apache-2.0 licensed and we can use it in this project.
 - Good, because we get the raw activity data from the client.
 - Bad, because the API token expires after at most 365 days.
-- Bad, because the OAuth bearer token expires after 24 hours and the user likely has to confirm on Garmin's site.
+- Neutral, because the bearer token expires after 24 hours, but it can be renewed from the API key without user interaction.
 
 ### garminconnect library
 
