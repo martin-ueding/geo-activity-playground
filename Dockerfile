@@ -1,8 +1,8 @@
 # Use the official Python image for ARM64
 FROM python:3.12-slim
 
-# The tagged version to install from PyPI, e.g. "1.47.0".
-ARG VERSION
+# The tagged version to install from PyPI, e.g. "1.47.0". If empty, the latest release is installed.
+ARG VERSION=""
 
 # Set the working directory in the container
 WORKDIR /app
@@ -19,7 +19,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 # Install the already-published, already-built release from PyPI. Its wheel
 # already contains the compiled webui JS bundle and translation files, so no
 # source checkout or Node.js toolchain is needed here.
-RUN uv pip install --system geo-activity-playground==${VERSION}
+RUN uv pip install --system geo-activity-playground${VERSION:+==$VERSION}
 
 RUN mkdir /data
 
