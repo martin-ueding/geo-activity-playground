@@ -23,7 +23,7 @@ from ...webui.flasher import Flasher, FlashTypes
 
 def _content_suffix(path: pathlib.Path) -> str:
     """The suffix that determines the parser, `.fit.gz` included."""
-    if path.suffix == ".gz":
+    if path.suffix.lower() == ".gz":
         return "".join(path.suffixes[-2:])
     return path.suffix
 
