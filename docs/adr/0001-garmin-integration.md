@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Garmin Integration
@@ -14,32 +14,38 @@ This has also been discussed on [GH-528](https://github.com/martin-ueding/geo-ac
 
 ## Decision drivers
 
-- Strava offers API onto to paying customers, making it a less attractive data hub.
+- Strava offers API only to paying customers, making it a less attractive data hub.
 - People use Garmin hardware and Garmin Connect, uploading their data into the Garmin offering.
+- We need incremental downloads of new activities.
+- We must adhere to Garmin's EULA.
+- We don't want to involve a third-party service unless necessary.
 
 ## Considered options
 
 - Garmin's personal API
-- [garminconnect](https://pypi.org/project/garminconnect/)
+- `garminconnect`
 - `intervals.icu` as hub
 - Import Garmin data export
+- Just keep Strava
 
 ## Decision outcome
 
 We use Garmin's personal API.
 
+It is an official way to interact with the service for personal projects. It solves the incremental downloads within the EULA. We don't need external services like Intervals.icu or Strava.
+
 ### Consequences
 
 Users need to create a personal API key on the Garmin Connect website.
-GAP needs to anticipate that the API key has expired.
-GAP needs to request a new bearer token from Garmin Connect after 24 hours.
+GAP needs to handle an expired API key.
+GAP needs to request a new bearer token from Garmin Connect after 24 hours, likely triggering a user interaction on the Garmin site.
 Incremental updates will work.
 It should be rather stable because that is an official API.
+The Garmin API key is stored in the GAP database.
 
 ### Confirmation
 
-I have set up an account with Garmin Connect and uploaded an activity.
-I have created an API key.
+Verified manually by setting up an account with Garmin Connect, uploading an activity and creating an API key.
 In a new GAP directory, it needs to be able to accept the API key and then download the activity.
 
 ## Pros and cons of the options
@@ -48,29 +54,36 @@ In a new GAP directory, it needs to be able to accept the API key and then downl
 
 This is only for personal use, which would be in scope for this application, as long as it stays single user.
 
-- Good, because the reference client is Apache-2.0 licensed.
-- Good, because one can download activity data as ZIP.
-- Bad, because the main token expires after at most 365 days.
-- Bad, because the OAuth bearer token expires after 24 hours and cannot be refreshed programmatically.
+- Good, because the reference client is Apache-2.0 licensed and we can use it in this project.
+- Good, because we get the raw activity data from the client.
+- Bad, because the API token expires after at most 365 days.
+- Bad, because the OAuth bearer token expires after 24 hours and the user likely has to confirm on Garmin's site.
 
 ### garminconnect library
 
-This mimics the API between the _Garmin Connect_ Android app and their server.
+The [`garminconnect` library](https://pypi.org/project/garminconnect/) mimics the API between the _Garmin Connect_ Android app and their server.
 
 - Bad, because it's against the Garmin EULA.
 - Bad, because it's likely brittle.
 
 ### intervals.icu
 
-[Intervals](https://www.intervals.icu/) is a platform which connects to a lot of vendors and apparently has a free API.
+[Intervals.icu](https://www.intervals.icu/) is a platform which connects to a lot of vendors and apparently has a free API.
 
 - Good, because it would cover Garmin, COROS, Suunto, Polar, Wahoo at once.
 - Bad, because certain data fields that GAP doesn't use are dropped.
 - Bad, because it is another service where data is synced to. This is against the idea of this service where we want to keep user data local.
 
-### Garmin export
+### Import Garmin data export
 
 One could use the _takeout_ from Garmin and get a ZIP file. We have the same mechanism with Strava.
 
 - Good, because it is fully official.
 - Bad, because it doesn't support incremental updates.
+
+### Just keep Strava
+
+We could also not change anything and only keep Strava as a supported way to import from Garmin via the Garmin-Strava integration.
+
+- Good, because it is less work.
+- Bad, because it requires Garmin users to get a paid Strava subscription.
