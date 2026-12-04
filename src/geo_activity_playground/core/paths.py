@@ -55,6 +55,8 @@ _activities_file = _activity_dir / "activities.parquet"
 _tiles_per_time_series = _cache_dir / "Tiles" / "Tiles Per Time Series"
 
 _hammerhead_fit_dir = _cache_dir / "Hammerhead" / "FIT"
+_garmin_original_dir = _cache_dir / "Garmin" / "Original"
+_garmin_bearer_token_path = _cache_dir / "Garmin" / "bearer-token.json"
 
 _strava_api_dir = pathlib.Path("Strava API")
 _strava_dynamic_config_path = _strava_api_dir / "strava-client-id.json"
@@ -74,6 +76,7 @@ activity_enriched_meta_dir = dir_wrapper(_activity_enriched_meta_dir)
 activity_enriched_time_series_dir = dir_wrapper(_activity_enriched_time_series_dir)
 tiles_per_time_series = dir_wrapper(_tiles_per_time_series)
 hammerhead_fit_dir = dir_wrapper(_hammerhead_fit_dir)
+garmin_original_dir = dir_wrapper(_garmin_original_dir)
 strava_api_dir = dir_wrapper(_strava_api_dir)
 activity_meta_override_dir = dir_wrapper(_activity_meta_override_dir)
 TIME_SERIES_DIR = dir_wrapper(_time_series_dir)
@@ -83,4 +86,5 @@ INTERNAL_PICTURES_DIR = dir_wrapper(_internal_pictures_dir)
 activities_file = file_wrapper(_activities_file)
 strava_dynamic_config_path = file_wrapper(_strava_dynamic_config_path)
 strava_last_activity_date_path = file_wrapper(_strava_last_activity_date_path)
+garmin_bearer_token_path = file_wrapper(_garmin_bearer_token_path)
 new_config_file = file_wrapper(_new_config_file)

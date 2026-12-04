@@ -1,0 +1,52 @@
+{% extends "settings/base.html.j2" %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item active" aria-current="page">{{ _('Garmin Connect API') }}</li>
+{% endblock %}
+
+{% block settings_content %}
+<h1 class="mb-3">{{ _('Garmin Connect') }}</h1>
+
+<div class="row mb-3">
+    <div class="col-lg-6">
+        <p>{{ _('You can connect to the Garmin Connect Personal API so that activities recorded on your Garmin devices are downloaded automatically.') }}</p>
+
+        <p>{{ _('The Personal API is meant for your own account only. You need to create a personal API key:') }}</p>
+        <ol>
+            <li>{{ _('Open the personal API token page in Garmin Connect at') }} <a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank">connect.garmin.com/app/settings/personalApiToken</a>.</li>
+            <li>{{ _('Create a new key, choose how long it stays valid, and copy it.') }}</li>
+            <li>{{ _('Paste the key into the form on this page.') }}</li>
+        </ol>
+
+        <p>{{ _('The key expires after the period that you have chosen. Once it has expired, create a new one and enter it here again.') }}</p>
+
+        <p>
+            {{ _('Status:') }}
+            {% if garmin_connected %}
+            <span class="badge text-bg-success">{{ _('Connected') }}</span>
+            {% else %}
+            <span class="badge text-bg-secondary">{{ _('Not connected') }}</span>
+            {% endif %}
+        </p>
+
+        {% if garmin_connected %}
+        <form action="{{ url_for('settings.garmin_disconnect') }}" method="POST"
+            onsubmit="return confirm('{{ _('Are you sure you want to disconnect from Garmin Connect? You will need to enter an API key again to sync activities.') }}');">
+            <button type="submit" class="btn btn-outline-danger">{{ _('Disconnect from Garmin Connect') }}</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-6">
+        <form action="" method="POST">
+            <div class="mb-3">
+                <label for="garmin_api_key" class="form-label">{{ _('Personal API key') }}</label>
+                <input type="password" class="form-control" id="garmin_api_key" name="garmin_api_key"
+                    autocomplete="off" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">{{ _('Connect to Garmin Connect') }}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

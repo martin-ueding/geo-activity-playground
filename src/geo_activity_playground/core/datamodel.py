@@ -875,8 +875,9 @@ class ActivityImportConfig(DB.Model):
             "strava": 20,
             "strava_export": 20,
             "hammerhead": 30,
+            "garmin": 30,
         },
-        server_default='{"directory": 10, "strava": 20, "strava_export": 20, "hammerhead": 30}',
+        server_default='{"directory": 10, "strava": 20, "strava_export": 20, "hammerhead": 30, "garmin": 30}',
     )
     """Lower number wins when a cross-source duplicate is auto-resolved.
 

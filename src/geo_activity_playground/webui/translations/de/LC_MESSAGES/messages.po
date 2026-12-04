@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-11 06:38+0200\n"
+"POT-Creation-Date: 2026-12-04 20:42+0100\n"
 "PO-Revision-Date: 2025-12-06 21:30+0100\n"
 "Last-Translator: \n"
 "Language: de\n"
@@ -179,7 +179,7 @@ msgstr "Höhenmeter / m"
 
 #: src/geo_activity_playground/features/activity/blueprint.py:698
 #: src/geo_activity_playground/webui/columns.py:75
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:48
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:49
 msgid "Heart Rate"
 msgstr "Herzfrequenz"
 
@@ -415,7 +415,7 @@ msgstr "Art"
 #: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:53
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:27
 #: src/geo_activity_playground/webui/templates/search_form.html.j2:118
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:56
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:57
 msgid "Tags"
 msgstr "Tags"
 
@@ -811,7 +811,7 @@ msgstr ""
 
 #: src/geo_activity_playground/features/authentication/templates/authentication/change-password.html.j2:4
 #: src/geo_activity_playground/features/authentication/templates/authentication/change-password.html.j2:8
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:66
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:67
 msgid "Admin Password"
 msgstr "Admin-Passwort"
 
@@ -927,7 +927,7 @@ msgstr "Kacheltyp"
 
 #: src/geo_activity_playground/features/calendar/blueprint.py:213
 #: src/geo_activity_playground/features/equipment/blueprint.py:257
-#: src/geo_activity_playground/features/places/blueprint.py:177
+#: src/geo_activity_playground/features/places/blueprint.py:178
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -990,14 +990,13 @@ msgstr "Kalender"
 #: src/geo_activity_playground/features/plot_builder/analysis.py:60
 #: src/geo_activity_playground/features/summary/plots.py:20
 #: src/geo_activity_playground/features/summary/plots.py:27
-#: src/geo_activity_playground/features/summary/plots.py:65
 #: src/geo_activity_playground/features/summary/plots.py:68
 msgid "Year"
 msgstr "Jahr"
 
 #: src/geo_activity_playground/features/calendar/templates/calendar/month.html.j2:16
-#: src/geo_activity_playground/features/summary/plots.py:63
-#: src/geo_activity_playground/features/summary/plots.py:67
+#: src/geo_activity_playground/features/summary/plots.py:65
+#: src/geo_activity_playground/features/summary/plots.py:96
 msgid "Week"
 msgstr "Woche"
 
@@ -1433,7 +1432,7 @@ msgstr "Maximale Quadratgröße"
 
 #: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:5
 #: src/geo_activity_playground/features/explorer/zoom_levels.py:7
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:29
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:30
 #: src/geo_activity_playground/webui/templates/settings/maintenance.html.j2:12
 msgid "Explorer Tiles"
 msgstr "Explorer-Kacheln"
@@ -1538,13 +1537,13 @@ msgid "Explored"
 msgstr ""
 
 #: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:64
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:674
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:677
 msgid "Missing"
 msgstr ""
 
 #: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:65
 #: src/geo_activity_playground/features/explorer/templates/explorer/tooltip.html.j2:28
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:685
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:688
 msgid "Inaccessible"
 msgstr ""
 
@@ -1802,6 +1801,19 @@ msgstr ""
 msgid "Generate explorer MP4"
 msgstr ""
 
+#: src/geo_activity_playground/features/garmin/blueprint.py:26
+#, python-format
+msgid "Could not connect to Garmin Connect: %(error)s"
+msgstr "Verbindung zu Garmin Connect fehlgeschlagen: %(error)s"
+
+#: src/geo_activity_playground/features/garmin/blueprint.py:32
+msgid "Connected to Garmin Connect"
+msgstr "Mit Garmin Connect verbunden"
+
+#: src/geo_activity_playground/features/garmin/blueprint.py:44
+msgid "Disconnected from Garmin Connect"
+msgstr "Verbindung zu Garmin Connect getrennt"
+
 #: src/geo_activity_playground/features/hall_of_fame/templates/hall_of_fame/index.html.j2:5
 #: src/geo_activity_playground/webui/templates/page.html.j2:90
 msgid "Hall of Fame"
@@ -1856,7 +1868,7 @@ msgstr ""
 
 #: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:4
 #: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:8
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:73
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:74
 msgid "Heatmap Cache"
 msgstr "Intensitätskarten-Cache"
 
@@ -1936,44 +1948,44 @@ msgid "Cost vs. usage"
 msgstr "Kosten im Verhältnis zur Nutzung"
 
 #: src/geo_activity_playground/features/maintenance/blueprint.py:86
-#: src/geo_activity_playground/features/maintenance/blueprint.py:91
+#: src/geo_activity_playground/features/maintenance/blueprint.py:92
 msgid "Total usage / km"
 msgstr "Gesamtnutzung / km"
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:149
+#: src/geo_activity_playground/features/maintenance/blueprint.py:151
 #, python-format
 msgid "Maintenance action '%(title)s' added."
 msgstr "Wartungsmaßnahme „%(title)s“ hinzugefügt."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:177
+#: src/geo_activity_playground/features/maintenance/blueprint.py:179
 #, python-format
 msgid "Maintenance action '%(title)s' updated."
 msgstr "Wartungsmaßnahme „%(title)s“ aktualisiert."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:197
+#: src/geo_activity_playground/features/maintenance/blueprint.py:199
 msgid "Maintenance action deleted."
 msgstr "Wartungsmaßnahme gelöscht."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:225
+#: src/geo_activity_playground/features/maintenance/blueprint.py:227
 #, python-format
 msgid "Recurring task '%(title)s' added."
 msgstr "Wiederkehrende Aufgabe „%(title)s“ hinzugefügt."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:244
+#: src/geo_activity_playground/features/maintenance/blueprint.py:246
 #, python-format
 msgid "Recurring task '%(title)s' updated."
 msgstr "Wiederkehrende Aufgabe „%(title)s“ aktualisiert."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:259
+#: src/geo_activity_playground/features/maintenance/blueprint.py:261
 msgid "Recurring task deleted."
 msgstr "Wiederkehrende Aufgabe gelöscht."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:276
+#: src/geo_activity_playground/features/maintenance/blueprint.py:278
 #, python-format
 msgid "Task '%(title)s' marked as done."
 msgstr "Aufgabe „%(title)s“ als erledigt markiert."
 
-#: src/geo_activity_playground/features/maintenance/blueprint.py:295
+#: src/geo_activity_playground/features/maintenance/blueprint.py:297
 msgid "Task execution deleted."
 msgstr "Aufgabenausführung gelöscht."
 
@@ -2128,18 +2140,18 @@ msgstr "Ort „%(name)s“ gelöscht."
 msgid "A place needs a name and a position."
 msgstr "Ein Ort braucht einen Namen und eine Position."
 
-#: src/geo_activity_playground/features/places/blueprint.py:190
-#: src/geo_activity_playground/features/places/blueprint.py:199
+#: src/geo_activity_playground/features/places/blueprint.py:191
+#: src/geo_activity_playground/features/places/blueprint.py:200
 msgid "To"
 msgstr "Nach"
 
-#: src/geo_activity_playground/features/places/blueprint.py:193
-#: src/geo_activity_playground/features/places/blueprint.py:198
+#: src/geo_activity_playground/features/places/blueprint.py:194
+#: src/geo_activity_playground/features/places/blueprint.py:199
 msgid "From"
 msgstr "Von"
 
-#: src/geo_activity_playground/features/places/blueprint.py:196
-#: src/geo_activity_playground/features/places/blueprint.py:200
+#: src/geo_activity_playground/features/places/blueprint.py:197
+#: src/geo_activity_playground/features/places/blueprint.py:201
 msgid "Legs"
 msgstr "Etappen"
 
@@ -2366,8 +2378,8 @@ msgstr "Aktivitätsart"
 
 #: src/geo_activity_playground/features/plot_builder/analysis.py:44
 #: src/geo_activity_playground/features/plot_builder/analysis.py:61
-#: src/geo_activity_playground/features/summary/plots.py:90
-#: src/geo_activity_playground/features/summary/plots.py:95
+#: src/geo_activity_playground/features/summary/plots.py:123
+#: src/geo_activity_playground/features/summary/plots.py:128
 msgid "ISO Year"
 msgstr "ISO-Jahr"
 
@@ -2393,8 +2405,8 @@ msgstr "Quartal, Monat"
 
 #: src/geo_activity_playground/features/plot_builder/analysis.py:51
 #: src/geo_activity_playground/features/plot_builder/analysis.py:62
-#: src/geo_activity_playground/features/summary/plots.py:89
-#: src/geo_activity_playground/features/summary/plots.py:96
+#: src/geo_activity_playground/features/summary/plots.py:122
+#: src/geo_activity_playground/features/summary/plots.py:129
 msgid "ISO Week"
 msgstr "ISO-Woche"
 
@@ -2407,7 +2419,7 @@ msgid "Day of week"
 msgstr "Wochentag"
 
 #: src/geo_activity_playground/features/plot_builder/analysis.py:54
-#: src/geo_activity_playground/features/summary/plots.py:140
+#: src/geo_activity_playground/features/summary/plots.py:173
 msgid "ISO Day"
 msgstr "ISO-Tag"
 
@@ -2695,28 +2707,28 @@ msgstr "Strava-Archiv hochgeladen und bestehenden Checkout ersetzt."
 msgid "%(display_name)s per Year"
 msgstr "%(display_name)s pro Jahr"
 
-#: src/geo_activity_playground/features/summary/plots.py:58
+#: src/geo_activity_playground/features/summary/plots.py:63
 #, python-format
 msgid "Cumulative %(display_name)s per Year"
 msgstr "Kumulative %(display_name)s pro Jahr"
 
-#: src/geo_activity_playground/features/summary/plots.py:84
+#: src/geo_activity_playground/features/summary/plots.py:117
 #, python-format
 msgid "%(display_name)s per Week"
 msgstr "%(display_name)s pro Woche"
 
-#: src/geo_activity_playground/features/summary/plots.py:112
+#: src/geo_activity_playground/features/summary/plots.py:145
 #: src/geo_activity_playground/webui/blueprints/entry_views.py:112
 #, python-format
 msgid "%(display_name)s per day"
 msgstr "%(display_name)s pro Tag"
 
-#: src/geo_activity_playground/features/summary/plots.py:116
-#: src/geo_activity_playground/features/summary/plots.py:139
+#: src/geo_activity_playground/features/summary/plots.py:149
+#: src/geo_activity_playground/features/summary/plots.py:172
 msgid "ISO Year and Week"
 msgstr "ISO-Jahr und Woche"
 
-#: src/geo_activity_playground/features/summary/plots.py:131
+#: src/geo_activity_playground/features/summary/plots.py:164
 msgid "ISO Weekday"
 msgstr "ISO-Wochentag"
 
@@ -2805,16 +2817,16 @@ msgstr ""
 "%(count)s der hochgeladenen Dateien waren zuvor gelöscht worden und "
 "werden erneut importiert."
 
-#: src/geo_activity_playground/features/upload/blueprint.py:170
+#: src/geo_activity_playground/features/upload/blueprint.py:169
 msgid "None of the uploaded files could be imported."
 msgstr "Keine der hochgeladenen Dateien konnte importiert werden."
 
-#: src/geo_activity_playground/features/upload/blueprint.py:176
+#: src/geo_activity_playground/features/upload/blueprint.py:175
 #, python-format
 msgid "%(count)s of the uploaded files could not be imported."
 msgstr "%(count)s der hochgeladenen Dateien konnten nicht importiert werden."
 
-#: src/geo_activity_playground/features/upload/blueprint.py:192
+#: src/geo_activity_playground/features/upload/blueprint.py:191
 msgid "Scanned for new activities."
 msgstr "Nach neuen Aktivitäten gesucht."
 
@@ -2881,48 +2893,53 @@ msgstr ""
 msgid "Last year"
 msgstr "Letztes Jahr"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:121
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:122
 msgid "No geospatial data"
 msgstr "Keine Geodaten"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:122
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:123
 msgid "Parse error"
 msgstr "Lesefehler"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:123
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:124
 msgid "Empty time series"
 msgstr "Leere Zeitreihe"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:124
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:125
 msgid "Deleted by user"
 msgstr "Vom Benutzer gelöscht"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:125
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:126
 msgid "Merged as a cross-source duplicate"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:131
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:132
 msgid "Directory / Manual Upload"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:132
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:133
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:9
 msgid "Strava API"
 msgstr "Strava API"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:133
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:134
 msgid "Strava Export"
 msgstr "Strava-Export"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:134
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:135
 msgid "Hammerhead"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:290
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:136
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:8
+msgid "Garmin Connect"
+msgstr "Garmin Connect"
+
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:293
 msgid "The activity will be imported again on the next import scan."
 msgstr "Die Aktivität wird beim nächsten Import-Scan erneut importiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:306
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:309
 #, python-format
 msgid ""
 "Cleared %(count)s failed imports. They will be retried on the next import"
@@ -2931,53 +2948,53 @@ msgstr ""
 "%(count)s fehlgeschlagene Importe zurückgesetzt. Sie werden beim nächsten"
 " Import-Scan erneut versucht."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:342
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:345
 msgid "Updated duplicate matching settings."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:397
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:400
 msgid "Invalid choice."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:401
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:404
 msgid "Merged the duplicate; the other activity has been removed."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:414
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:417
 msgid ""
 "Dismissed; these activities will not be flagged as duplicates of each "
 "other again unless re-imported."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:431
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:434
 msgid "Tile visit state has been reset and re-indexed."
 msgstr "Kachelbesuchs-Status wurde zurückgesetzt und neu indiziert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:438
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:441
 #, python-format
 msgid "Cleared %(dropped)s cached filtered cluster states."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:448
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:451
 #, python-format
 msgid ""
 "Dropped %(dropped)s cached filtered cluster states (unused for six "
 "months)."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:459
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:462
 msgid "The explorer tile history has been recomputed."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:471
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:474
 msgid "All activities have been re-enriched."
 msgstr "Alle Aktivitäten wurden neu angereichert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:483
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:486
 msgid "Activities have been repaired and reprocessed."
 msgstr "Aktivitäten wurden repariert und neu verarbeitet."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:491
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:494
 msgid ""
 "Local activity state has been wiped. Equipment, kinds, and Strava API "
 "credentials were preserved."
@@ -2985,7 +3002,7 @@ msgstr ""
 "Lokaler Aktivitätsbestand wurde gelöscht. Ausrüstung, Arten und Strava-"
 "API-Zugangsdaten blieben erhalten."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:502
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:505
 #, python-format
 msgid ""
 "Refreshed activity names from Strava. Updated %(updated_names)s "
@@ -2994,7 +3011,7 @@ msgstr ""
 "Aktivitätsnamen von Strava aktualisiert. %(updated_names)s Aktivitäten "
 "aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:512
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:515
 #, python-format
 msgid ""
 "Re-parsed %(reparsed)s activities from their source data, %(skipped)s "
@@ -3003,188 +3020,188 @@ msgstr ""
 "%(reparsed)s Aktivitäten wurden erneut aus ihren Quelldaten eingelesen, "
 "%(skipped)s übersprungen, weil ihre Quelldaten nicht verfügbar sind."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:533
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:536
 msgid "Activity timezones have been fixed."
 msgstr "Zeitzonen der Aktivitäten wurden korrigiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:579
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:582
 #, python-format
 msgid "'%(code)s' is not a known ISO 4217 currency code."
 msgstr "„%(code)s“ ist kein bekannter ISO-4217-Währungscode."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:585
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:588
 msgid "Currency updated."
 msgstr "Währung aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:673
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:676
 msgid "Visited"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:675
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:678
 msgid "New in this activity"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:677
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:680
 msgid "New in this activity, joined a cluster"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:680
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:683
 msgid "Visited before, joined a cluster in this activity"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:682
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:685
 msgid "Part of max cluster"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:683
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:686
 msgid "Part of other cluster"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:684
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:687
 msgid "Part of cluster before this activity"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:689
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:692
 msgid "Tile state"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:691
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:694
 msgid ""
 "These roles mean the same thing in every color strategy that uses them: "
 "whether a tile has been visited at all, is missing, or was marked "
 "inaccessible."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:702
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:705
 msgid "Cluster layer"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:704
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:707
 msgid ""
 "Used together by the “Max Cluster” color strategy to set apart the "
 "largest cluster from the rest."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:710
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:713
 msgid "Activity highlight layer"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:712
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:715
 msgid ""
 "Used together by the “New Tiles & Cluster Growth” color strategy to show "
 "what one activity changed: newly visited tiles, tiles that newly joined a"
 " cluster, and tiles that were already part of a cluster before."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:756
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:759
 msgid "Updated tile rendering."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:790
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:793
 msgid "Solid"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:791
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:794
 msgid "Dashed"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:964
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:967
 msgid "Updated privacy zone settings."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:986
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1019
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:989
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1022
 msgid "Zone name is required."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:992
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1026
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:995
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1029
 #, python-format
 msgid "A privacy zone named '%(name)s' already exists."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1004
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1007
 #, python-format
 msgid "Privacy zone '%(name)s' added."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1039
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1042
 #, python-format
 msgid "Privacy zone '%(name)s' updated."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1057
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1060
 #, python-format
 msgid "Privacy zone '%(name)s' deleted."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1091
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1094
 msgid "Updated summary table columns."
 msgstr "Spalten der Übersichtstabellen aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1125
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1128
 msgid "Updated explorer zoom levels."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1129
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1132
 msgid "At least one zoom level has to be enabled."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1177
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1180
 msgid "Updated the activities counting for explorer tiles."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1198
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1201
 msgid "Updated explorer tile settings."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1214
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1217
 msgid "Updated map display preferences."
 msgstr "Kartendarstellungs-Einstellungen aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1230
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1233
 msgid "Updated sharepic preferences."
 msgstr "Teilbild-Einstellungen aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1360
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1363
 #, python-format
 msgid "The map tile URL has not been saved: %(error)s"
 msgstr "Die Kartenkachel-URL wurde nicht gespeichert: %(error)s"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1380
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1383
 #, python-format
 msgid "'%(mode)s' is not a known blend mode."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1388
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1391
 msgid "Tile settings updated."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1423
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1426
 #, python-format
 msgid "Could not parse GeoJSON for %(name)s due to the following error: %(error)s"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1434
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1437
 #, python-format
 msgid "Pasted GeoJSON for %(name)s must be of type 'FeatureCollection'."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1446
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1449
 #, python-format
 msgid ""
 "Pasted GeoJSON for %(name)s must contain exactly one feature. You cannot "
 "have multiple shapes for one privacy zone."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1458
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1461
 #, python-format
 msgid ""
 "Geometry for %(name)s is not a polygon. You need to create a polygon (or "
 "circle or rectangle)."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1470
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1473
 #, python-format
 msgid ""
 "Polygon for %(name)s consists of multiple polygons. Please supply a "
@@ -3318,7 +3335,7 @@ msgid "Data Export"
 msgstr "Datenexport"
 
 #: src/geo_activity_playground/webui/templates/page.html.j2:114
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:84
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:85
 #: src/geo_activity_playground/webui/templates/settings/index.html.j2:8
 msgid "Settings"
 msgstr "Einstellungen"
@@ -3518,135 +3535,140 @@ msgid "Hammerhead API"
 msgstr "Hammerhead-API"
 
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:11
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:4
+msgid "Garmin Connect API"
+msgstr "Garmin-Connect-API"
+
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:12
 msgid "Metadata Extraction"
 msgstr "Metadatenextraktion"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:12
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:13
 #: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:8
 msgid "Excluded Activities"
 msgstr "Ausgeschlossene Aktivitäten"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:13
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:14
 #: src/geo_activity_playground/webui/templates/settings/duplicate-matching.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/duplicate-matching.html.j2:8
 msgid "Duplicate Matching"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:14
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:15
 #: src/geo_activity_playground/webui/templates/settings/possible-duplicates.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/possible-duplicates.html.j2:8
 msgid "Possible Duplicates"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:18
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:19
 #: src/geo_activity_playground/webui/templates/settings/index.html.j2:23
 msgid "Display"
 msgstr "Anzeige"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:20
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:21
 msgid "Color Schemes"
 msgstr "Farbschemata"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:21
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:22
 #: src/geo_activity_playground/webui/templates/settings/tile-source.html.j2:4
 msgid "Map Tile Source"
 msgstr "Kartenkachelquelle"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:22
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:23
 #: src/geo_activity_playground/webui/templates/settings/language.html.j2:4
 msgid "Language"
 msgstr "Sprache"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:23
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:24
 #: src/geo_activity_playground/webui/templates/settings/currency.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/currency.html.j2:8
 msgid "Currency"
 msgstr "Währung"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:24
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:25
 #: src/geo_activity_playground/webui/templates/settings/table-columns.html.j2:4
 msgid "Table Columns"
 msgstr "Tabellenspalten"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:25
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:26
 #: src/geo_activity_playground/webui/templates/settings/map-display.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/map-display.html.j2:8
 msgid "Map Display"
 msgstr "Kartendarstellung"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:31
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:32
 msgid "Explorer Levels"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:32
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:33
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:8
 msgid "Counted Activities"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:33
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:34
 #: src/geo_activity_playground/webui/templates/settings/explorer-tiles.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/explorer-tiles.html.j2:8
 msgid "Inaccessible Tiles"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:34
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:35
 msgid "Tile Coloring"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:38
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:39
 msgid "Analysis"
 msgstr "Analyse"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:40
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:41
 msgid "Track Segmentation"
 msgstr "Streckensegmentierung"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:41
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:42
 msgid "Plot Builder"
 msgstr "Diagramm-Editor"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:46
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:47
 #: src/geo_activity_playground/webui/templates/settings/index.html.j2:29
 msgid "Personal"
 msgstr "Persönlich"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:52
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:53
 #: src/geo_activity_playground/webui/templates/settings/index.html.j2:35
 msgid "Management"
 msgstr "Verwaltung"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:54
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:55
 msgid "Activity Kinds"
 msgstr "Aktivitätsarten"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:61
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:62
 msgid "Privacy & Security"
 msgstr "Datenschutz & Sicherheit"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:63
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:64
 msgid "Privacy Zones"
 msgstr "Privatsphärezonen"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:65
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:66
 #: src/geo_activity_playground/webui/templates/settings/sharepic.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/sharepic.html.j2:8
 msgid "Share Picture"
 msgstr "Teilbild"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:70
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:71
 #: src/geo_activity_playground/webui/templates/settings/index.html.j2:53
 msgid "System"
 msgstr "System"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:72
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:73
 #: src/geo_activity_playground/webui/templates/settings/maintenance.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/maintenance.html.j2:8
 msgid "Technical Maintenance"
 msgstr "Technische Wartung"
 
-#: src/geo_activity_playground/webui/templates/settings/base.html.j2:97
+#: src/geo_activity_playground/webui/templates/settings/base.html.j2:98
 msgid "Settings Menu"
 msgstr "Einstellungsmenü"
 
@@ -3870,6 +3892,81 @@ msgstr ""
 msgid "%(factor)d times as compute intense as zoom 17."
 msgstr ""
 
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:12
+msgid ""
+"You can connect to the Garmin Connect Personal API so that activities "
+"recorded on your Garmin devices are downloaded automatically."
+msgstr ""
+"Du kannst dich mit der Personal API von Garmin Connect verbinden, damit "
+"auf deinen Garmin-Geräten aufgezeichnete Aktivitäten automatisch "
+"heruntergeladen werden."
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:14
+msgid ""
+"The Personal API is meant for your own account only. You need to create a"
+" personal API key:"
+msgstr ""
+"Die Personal API ist nur für dein eigenes Konto gedacht. Du musst einen "
+"persönlichen API-Schlüssel erstellen:"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:16
+msgid "Open the personal API token page in Garmin Connect at"
+msgstr "Öffne die Seite für persönliche API-Token in Garmin Connect unter"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:17
+msgid "Create a new key, choose how long it stays valid, and copy it."
+msgstr ""
+"Erstelle einen neuen Schlüssel, wähle, wie lange er gültig bleibt, und "
+"kopiere ihn."
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:18
+msgid "Paste the key into the form on this page."
+msgstr "Füge den Schlüssel in das Formular auf dieser Seite ein."
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:21
+msgid ""
+"The key expires after the period that you have chosen. Once it has "
+"expired, create a new one and enter it here again."
+msgstr ""
+"Der Schlüssel läuft nach dem gewählten Zeitraum ab. Erstelle danach einen"
+" neuen und gib ihn hier erneut ein."
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:24
+#: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:25
+msgid "Status:"
+msgstr "Status:"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:26
+#: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:27
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:28
+#: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:29
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:34
+msgid ""
+"Are you sure you want to disconnect from Garmin Connect? You will need to"
+" enter an API key again to sync activities."
+msgstr ""
+"Möchtest du die Verbindung zu Garmin Connect wirklich trennen? Du musst "
+"erneut einen API-Schlüssel eingeben, um wieder Aktivitäten zu "
+"synchronisieren."
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:35
+msgid "Disconnect from Garmin Connect"
+msgstr "Verbindung zu Garmin Connect trennen"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:43
+msgid "Personal API key"
+msgstr "Persönlicher API-Schlüssel"
+
+#: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:48
+msgid "Connect to Garmin Connect"
+msgstr "Mit Garmin Connect verbinden"
+
 #: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:8
 msgid "Hammerhead Connect"
 msgstr "Hammerhead verbinden"
@@ -3915,18 +4012,6 @@ msgid ""
 "Make sure to set the redirect URI of your Hammerhead OAuth app to this "
 "callback URL:"
 msgstr "Setze die Redirect-URI deiner Hammerhead-OAuth-App auf diese Callback-URL:"
-
-#: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:25
-msgid "Status:"
-msgstr "Status:"
-
-#: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:27
-msgid "Connected"
-msgstr "Verbunden"
-
-#: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:29
-msgid "Not connected"
-msgstr "Nicht verbunden"
 
 #: src/geo_activity_playground/webui/templates/settings/hammerhead.html.j2:35
 msgid ""
@@ -4201,16 +4286,16 @@ msgstr "Alle Aktivitäten erneut einlesen"
 msgid ""
 "Reads every activity again from the source data that its source kept: the"
 " original file for activities imported from a directory or a Strava "
-"export, the cached download for activities from the Strava or Hammerhead "
-"API. Use this to pick up parser improvements or to recover from a "
-"corrupted time series cache."
+"export, the cached download for activities from the Strava, Hammerhead or"
+" Garmin Connect API. Use this to pick up parser improvements or to "
+"recover from a corrupted time series cache."
 msgstr ""
 "Liest jede Aktivität erneut aus den Quelldaten ein, die ihre Quelle "
 "aufbewahrt hat: die Originaldatei bei Aktivitäten aus einem Verzeichnis "
 "oder einem Strava-Export, den zwischengespeicherten Download bei "
-"Aktivitäten aus der Strava- oder Hammerhead-API. Damit übernimmst du "
-"Verbesserungen an den Parsern oder reparierst einen beschädigten "
-"Zeitreihen-Cache."
+"Aktivitäten aus der Strava-, Hammerhead- oder Garmin-Connect-API. Damit "
+"übernimmst du Verbesserungen an den Parsern oder reparierst einen "
+"beschädigten Zeitreihen-Cache."
 
 #: src/geo_activity_playground/webui/templates/settings/maintenance.html.j2:130
 msgid ""
@@ -5621,4 +5706,26 @@ msgstr ""
 
 #~ msgid "Number of legs from the place in the row to the place in the column."
 #~ msgstr "Anzahl der Etappen vom Ort in der Zeile zum Ort in der Spalte."
+
+#~ msgid ""
+#~ "Reads every activity again from the "
+#~ "source data that its source kept: "
+#~ "the original file for activities "
+#~ "imported from a directory or a "
+#~ "Strava export, the cached download for"
+#~ " activities from the Strava or "
+#~ "Hammerhead API. Use this to pick "
+#~ "up parser improvements or to recover "
+#~ "from a corrupted time series cache."
+#~ msgstr ""
+#~ "Liest jede Aktivität erneut aus den "
+#~ "Quelldaten ein, die ihre Quelle "
+#~ "aufbewahrt hat: die Originaldatei bei "
+#~ "Aktivitäten aus einem Verzeichnis oder "
+#~ "einem Strava-Export, den zwischengespeicherten"
+#~ " Download bei Aktivitäten aus der "
+#~ "Strava- oder Hammerhead-API. Damit "
+#~ "übernimmst du Verbesserungen an den "
+#~ "Parsern oder reparierst einen beschädigten "
+#~ "Zeitreihen-Cache."
 
