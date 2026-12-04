@@ -21,6 +21,10 @@ Changed:
 
 - Show all years of the week nearest to the pointer in the cumulative per year plot. Highlight years via the legend, Ctrl-click for several. ([GH-537](https://github.com/martin-ueding/geo-activity-playground/issues/537))
 
+Fixed:
+
+- Round the tooltip values of the yearly summary plot, the plot builder and the maintenance cost vs. usage plot to one decimal place. ([GH-538](https://github.com/martin-ueding/geo-activity-playground/issues/538))
+
 ## Version 1.57.0 — 2026-10-11
 
 Added:
