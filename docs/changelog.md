@@ -17,12 +17,17 @@ Types of changes
 
 ## Unreleased
 
+Added:
+
+- Publish the Docker image for `linux/arm64` in addition to `linux/amd64`, so that it runs on a Raspberry Pi. ([GH-541](https://github.com/martin-ueding/geo-activity-playground/issues/541))
+
 Changed:
 
 - Show all years of the week nearest to the pointer in the cumulative per year plot. Highlight years via the legend, Ctrl-click for several. ([GH-537](https://github.com/martin-ueding/geo-activity-playground/issues/537))
 
 Fixed:
 
+- Build the Docker image from the Git repository again without passing a `VERSION` build argument. ([GH-541](https://github.com/martin-ueding/geo-activity-playground/issues/541))
 - Round the tooltip values of the yearly summary plot, the plot builder and the maintenance cost vs. usage plot to one decimal place. ([GH-538](https://github.com/martin-ueding/geo-activity-playground/issues/538))
 - Allow uppercase file suffixes when uploading activities through the web interface. ([GH-540](https://github.com/martin-ueding/geo-activity-playground/pull/540))
 - Keep the search page working after deleting equipment or a tag that a stored search refers to. ([GH-543](https://github.com/martin-ueding/geo-activity-playground/issues/543))
