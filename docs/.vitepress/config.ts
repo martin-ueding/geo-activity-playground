@@ -96,6 +96,12 @@ export default withMermaid({
         ],
       },
       {
+        text: 'Architecture Decision Records',
+        items: [
+          { text: 'Garmin Integration', link: '/adr/0001-garmin-integration' },
+        ],
+      },
+      {
         text: 'About',
         items: [
           { text: 'Contributors', link: '/contributors' },
