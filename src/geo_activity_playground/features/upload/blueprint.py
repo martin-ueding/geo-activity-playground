@@ -155,8 +155,7 @@ def make_upload_blueprint(
 
         scan_for_activities(
             config_accessor,
-            skip_strava=True,
-            skip_hammerhead=True,
+            skip_remote=True,
         )
 
         activity_ids = DB.session.scalars(

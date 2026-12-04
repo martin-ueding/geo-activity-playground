@@ -7,7 +7,7 @@ from ...core.datamodel import DB
 
 
 class HammerheadAuth(DB.Model):
-    """Persistent OAuth credentials, tokens, and import cursor for the Hammerhead Karoo API.
+    """Persistent OAuth credentials and tokens for the Hammerhead Karoo API.
 
     Single-row table.
     """
@@ -24,7 +24,6 @@ class HammerheadAuth(DB.Model):
     expires_at: Mapped[datetime.datetime | None] = mapped_column(
         sa.DateTime, nullable=True
     )
-    last_activity_date: Mapped[str | None] = mapped_column(sa.String, nullable=True)
 
 
 def get_hammerhead_auth() -> HammerheadAuth:

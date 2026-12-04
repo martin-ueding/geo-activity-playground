@@ -2,7 +2,7 @@ import pathlib
 
 from ...core.config import ConfigAccessor
 from ...core.datamodel import Activity
-from ...core.sources import ActivitySource
+from ...core.sources import ActivitySource, DateRange
 from . import api_importer, checkout_importer
 from .api_importer import import_from_strava_api, reingest_strava_activity
 from .checkout_importer import import_from_strava_checkout, reingest_checkout_activity
@@ -27,8 +27,7 @@ class StravaCheckoutActivitySource(ActivitySource):
     def import_activities(
         self,
         config_accessor: ConfigAccessor,
-        begin: str | None = None,  # noqa: ARG002
-        end: str | None = None,  # noqa: ARG002
+        date_range: DateRange,  # noqa: ARG002
     ) -> None:
         import_from_strava_checkout(
             config_accessor.activity_import(),
@@ -40,6 +39,10 @@ class StravaApiActivitySource(ActivitySource):
     @property
     def source(self) -> str:
         return API_SOURCE
+
+    @property
+    def is_remote(self) -> bool:
+        return True
 
     @property
     def ingest_version(self) -> int:
@@ -54,12 +57,6 @@ class StravaApiActivitySource(ActivitySource):
     def import_activities(
         self,
         config_accessor: ConfigAccessor,
-        begin: str | None = None,
-        end: str | None = None,
+        date_range: DateRange,
     ) -> None:
-        import_from_strava_api(
-            config_accessor,
-            begin,
-            end,
-            source=self.source,
-        )
+        import_from_strava_api(config_accessor, date_range)

@@ -7,6 +7,8 @@ import sys
 import coloredlogs
 
 from .core.host_resources import default_worker_count
+from .core.scan import REMOTE_SOURCES
+from .core.sources import DateRange
 from .features.activity_photos.cli import (
     register_main_annotate_photos,
     register_main_inspect_photo,
@@ -165,10 +167,13 @@ def main() -> None:
             options.skip_reload,
             host=options.host,
             port=options.port,
-            strava_begin=options.strava_begin,
-            strava_end=options.strava_end,
-            hammerhead_begin=options.hammerhead_begin,
-            hammerhead_end=options.hammerhead_end,
+            date_ranges={
+                source: DateRange(
+                    getattr(options, f"{source}_begin"),
+                    getattr(options, f"{source}_end"),
+                )
+                for source in REMOTE_SOURCES
+            },
             http_server=options.http_server,
             threads=options.threads,
             workers=options.workers,
@@ -213,20 +218,12 @@ def main() -> None:
         help="Number of worker processes, also settable via GAP_WORKERS (Gunicorn only, default: %(default)s)",
     )
     subparser.add_argument("--skip-reload", action=argparse.BooleanOptionalAction)
-    subparser.add_argument(
-        "--strava-begin", help="Start date to limit Strava sync, format YYYY-MM-DD"
-    )
-    subparser.add_argument(
-        "--strava-end", help="End date to limit Strava sync, format YYYY-MM-DD"
-    )
-    subparser.add_argument(
-        "--hammerhead-begin",
-        help="Start date to limit Hammerhead sync, format YYYY-MM-DD",
-    )
-    subparser.add_argument(
-        "--hammerhead-end",
-        help="End date to limit Hammerhead sync, format YYYY-MM-DD",
-    )
+    for source in REMOTE_SOURCES:
+        for bound in ["begin", "end"]:
+            subparser.add_argument(
+                f"--{source}-{bound}",
+                help=f"{bound.capitalize()} date to limit {source} sync, format YYYY-MM-DD",
+            )
 
     subparser = subparsers.add_parser(
         "export-kml",

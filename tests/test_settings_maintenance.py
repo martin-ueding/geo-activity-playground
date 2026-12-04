@@ -8,6 +8,7 @@ import pandas as pd
 import sqlalchemy
 
 import geo_activity_playground.features.strava.api_importer as strava_api
+from geo_activity_playground.core import pipeline
 from geo_activity_playground.core.config import ConfigAccessor
 from geo_activity_playground.core.datamodel import (
     DB,
@@ -19,6 +20,7 @@ from geo_activity_playground.core.datamodel import (
     TileVisit,
     activity_tag_association_table,
 )
+from geo_activity_playground.core.sources import DateRange
 from geo_activity_playground.features.activity_photos.model import Photo
 from geo_activity_playground.features.explorer.model import (
     ClusterHistoryEvent,
@@ -426,16 +428,11 @@ def test_try_import_strava_does_not_recompute_tiles_per_activity(app, monkeypatc
             moving_time=datetime.timedelta(hours=1),
         ),
     )
-    monkeypatch.setattr(strava_api, "update_and_commit", lambda *_: None)
+    monkeypatch.setattr(pipeline, "update_and_commit", lambda *_, **__: None)
     monkeypatch.setattr(pd.DataFrame, "to_parquet", lambda *_: None)
 
     with app.app_context():
-        limit_exceeded = strava_api.try_import_strava(
-            config_accessor=ConfigAccessor(),
-            strava_begin="2020-01-01",
-        )
-
-    assert limit_exceeded is False
+        strava_api.import_from_strava_api(ConfigAccessor(), DateRange("2020-01-01"))
 
 
 def test_strava_checkout_upload_replaces_existing_checkout(client, tmp_path):

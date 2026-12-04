@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Mapping
 
 import sqlalchemy
 from tqdm import tqdm
@@ -13,11 +14,10 @@ from ..features.strava.source import (
     StravaApiActivitySource,
     StravaCheckoutActivitySource,
 )
-from ..features.strava.upstream import API_SOURCE, STRAVA_SOURCES
 from .config import ConfigAccessor
 from .datamodel import DB, Activity, count_activities
 from .pipeline import refresh_stale_enrichments
-from .sources import ActivitySource, DirectoryImportSource
+from .sources import ActivitySource, DateRange, DirectoryImportSource
 from .tile_visits import compute_tile_visits_new
 
 logger = logging.getLogger(__name__)
@@ -29,35 +29,27 @@ _ACTIVITY_SOURCES: list[ActivitySource] = [
     HammerheadActivitySource(),
 ]
 
+REMOTE_SOURCES = [s.source for s in _ACTIVITY_SOURCES if s.is_remote]
+
 
 def scan_for_activities(
     config_accessor: ConfigAccessor,
-    strava_begin: str | None = None,
-    strava_end: str | None = None,
-    skip_strava: bool = False,
-    hammerhead_begin: str | None = None,
-    hammerhead_end: str | None = None,
-    skip_hammerhead: bool = False,
+    date_ranges: Mapping[str, DateRange] | None = None,
+    skip_remote: bool = False,
 ) -> None:
+    """Import from every enabled source, then refresh what depends on activities.
+
+    `date_ranges` limits the sync of remote sources, keyed by source name.
+    """
     for activity_source in _ACTIVITY_SOURCES:
         if not activity_source.is_enabled(config_accessor):
             continue
-        if activity_source.source in STRAVA_SOURCES and skip_strava:
+        if activity_source.is_remote and skip_remote:
             continue
-        if activity_source.source == "hammerhead" and skip_hammerhead:
-            continue
-
-        if activity_source.source == API_SOURCE:
-            begin = strava_begin
-            end = strava_end
-        elif activity_source.source == "hammerhead":
-            begin = hammerhead_begin
-            end = hammerhead_end
-        else:
-            begin = None
-            end = None
-
-        activity_source.import_activities(config_accessor, begin, end)
+        activity_source.import_activities(
+            config_accessor,
+            (date_ranges or {}).get(activity_source.source, DateRange()),
+        )
 
     refresh_stale_ingests(config_accessor)
     refresh_stale_enrichments(config_accessor.activity_import())

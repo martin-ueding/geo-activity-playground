@@ -1,9 +1,9 @@
+import collections.abc
+import contextlib
 import datetime
 import logging
 import pathlib
 import pickle
-import time
-import zoneinfo
 
 import pandas as pd
 import sqlalchemy
@@ -11,25 +11,28 @@ from stravalib import Client
 from stravalib.exc import Fault, ObjectNotFound, RateLimitExceeded
 from tqdm import tqdm
 
-from ...core.config import ConfigAccessor
-from ...core.datamodel import (
-    DB,
-    Activity,
-    ActivityImportConfig,
-    get_or_make_kind,
-    materialize_metadata,
+from ...core.api_import import (
+    ApiAuthError,
+    RateLimited,
+    SyncCursor,
+    UpstreamMetadata,
+    add_upstream_activity,
+    is_known,
+    reingest_parsed,
+    retry_rate_limited,
+    run_api_import,
 )
-from ...core.duplicate_matching import check_for_duplicate
-from ...core.enrichment import update_and_commit
+from ...core.config import ConfigAccessor
+from ...core.datamodel import DB, Activity, ActivityImportConfig, materialize_metadata
 from ...core.paths import (
     activity_extracted_time_series_dir,
     strava_api_dir,
     strava_last_activity_date_path,
 )
-from ...core.pipeline import ingest_parsed_activity, keep_trim_indices
+from ...core.sources import DateRange
 from ...core.tasks import get_state, set_state
 from .model import StravaConfig
-from .upstream import is_strava_activity_excluded
+from .upstream import API_SOURCE, STRAVA_SOURCES
 
 logger = logging.getLogger(__name__)
 
@@ -77,28 +80,31 @@ def round_to_next_quarter_hour(date: datetime.datetime) -> datetime.datetime:
     return next_quarter
 
 
-def refresh_activity_names_from_strava(config: StravaConfig) -> int:
-    updated_names = 0
-    while True:
-        try:
-            updated_names += _refresh_activity_names_from_strava_once(config)
-            return updated_names
-        except RateLimitExceeded:
-            pass
-        except Fault as e:
-            if "Too Many Requests" not in str(e):
-                raise
-
+@contextlib.contextmanager
+def _translate_faults() -> collections.abc.Iterator[None]:
+    """Strava's rate limit resets every quarter hour."""
+    try:
+        yield
+    except (RateLimitExceeded, Fault) as e:
+        if isinstance(e, Fault) and "Too Many Requests" not in str(e):
+            raise ApiAuthError(str(e)) from e
         now = datetime.datetime.now()
-        next_quarter = round_to_next_quarter_hour(now)
-        seconds_to_wait = (next_quarter - now).total_seconds() + 10
-        logger.warning(
-            f"Strava rate limit exceeded, will try again at {next_quarter.isoformat()}."
-        )
-        time.sleep(seconds_to_wait)
+        retry_after = round_to_next_quarter_hour(now) - now
+        raise RateLimited(retry_after + datetime.timedelta(seconds=10)) from e
+
+
+def refresh_activity_names_from_strava(config: StravaConfig) -> int:
+    return retry_rate_limited(
+        "Strava", lambda: _refresh_activity_names_from_strava_once(config)
+    )
 
 
 def _refresh_activity_names_from_strava_once(config: StravaConfig) -> int:
+    with _translate_faults():
+        return _refresh_activity_names(config)
+
+
+def _refresh_activity_names(config: StravaConfig) -> int:
     client = Client(access_token=get_current_access_token(config))
     updated_names = 0
     page = 1
@@ -148,6 +154,17 @@ def stored_summary_path(upstream_id: str) -> pathlib.Path:
     return pathlib.Path("Cache") / "Strava Activity Metadata" / f"{upstream_id}.pickle"
 
 
+def metadata_from_summary(
+    strava_activity, gear_name: str | None = None, calories: float | None = None
+) -> UpstreamMetadata:
+    return UpstreamMetadata(
+        name=strava_activity.name,
+        kind=str(strava_activity.type.root),
+        equipment=gear_name,
+        calories=calories,
+    )
+
+
 def reingest_strava_activity(activity: Activity, config: ActivityImportConfig) -> bool:
     """Run the ingest stage again from the cached summary and time series.
 
@@ -168,176 +185,124 @@ def reingest_strava_activity(activity: Activity, config: ActivityImportConfig) -
 
     with open(summary_path, "rb") as f:
         strava_activity = pickle.load(f)
-    time_series = pd.read_parquet(time_series_path)
-
-    parsed = Activity()
-    parsed.name = strava_activity.name
-    parsed.kind = get_or_make_kind(str(strava_activity.type.root))
-
-    keep_trim_indices(activity, time_series)
-    ingest_parsed_activity(
+    reingest_parsed(
         activity,
-        parsed,
-        time_series,
+        Activity(),
+        pd.read_parquet(time_series_path),
+        metadata_from_summary(strava_activity),
         config,
         INGEST_VERSION,
-        force_enrichment=True,
     )
     return True
 
 
 def import_from_strava_api(
-    config_accessor: ConfigAccessor,
-    strava_begin: str | None = None,
-    strava_end: str | None = None,
-    source: str | None = None,
+    config_accessor: ConfigAccessor, date_range: DateRange
 ) -> None:
-    try:
-        while try_import_strava(config_accessor, strava_begin, strava_end, source):
-            now = datetime.datetime.now()
-            next_quarter = round_to_next_quarter_hour(now)
-            seconds_to_wait = (next_quarter - now).total_seconds() + 10
-            logger.warning(
-                f"Strava rate limit exceeded, will try again at {next_quarter.isoformat()}."
-            )
-            time.sleep(seconds_to_wait)
-    except Fault as e:
-        logger.error(
-            "Strava API authentication failed, skipping Strava import. "
-            "Your authorization code may be expired or invalid — please follow the "
-            "Strava setup instructions to re-authorize. "
-            f"Details: {e}"
-        )
+    run_api_import("Strava", lambda: _import(config_accessor, date_range))
 
 
-def try_import_strava(
-    config_accessor: ConfigAccessor,
-    strava_begin: str | None = None,
-    strava_end: str | None = None,
-    source: str | None = None,
-) -> bool:
-    if strava_begin:
-        get_after = f"{strava_begin}T00:00:00Z"
-    else:
-        get_after = get_state(strava_last_activity_date_path(), "2000-01-01T00:00:00Z")
+def _migrate_legacy_cursor(cursor: SyncCursor) -> None:
+    path = strava_last_activity_date_path()
+    if path.exists():
+        cursor.advance(get_state(path, None))
+        path.unlink()
 
-    gear_names = {None: "None"}
 
+def _import(config_accessor: ConfigAccessor, date_range: DateRange) -> None:
+    with _translate_faults():
+        _import_activities(config_accessor, date_range)
+
+
+def _import_activities(config_accessor: ConfigAccessor, date_range: DateRange) -> None:
+    cursor = SyncCursor(API_SOURCE, date_range)
+    _migrate_legacy_cursor(cursor)
+    get_after = cursor.start or "2000-01-01T00:00:00Z"
+    if date_range.begin:
+        get_after = f"{date_range.begin}T00:00:00Z"
+
+    gear_names: dict[str | None, str] = {None: "None"}
+    config = config_accessor.activity_import()
     client = Client(access_token=get_current_access_token(config_accessor.strava()))
 
-    try:
-        for strava_activity in tqdm(
-            client.get_activities(after=get_after), desc="Downloading Strava activities"
+    for strava_activity in tqdm(
+        client.get_activities(after=get_after), desc="Downloading Strava activities"
+    ):
+        logger.info(
+            f"Examining Strava activity with ID {strava_activity.id} and name '{strava_activity.name}' …"
+        )
+        if (
+            date_range.end
+            and strava_activity.start_date is not None
+            and str(strava_activity.start_date) > date_range.end
         ):
-            logger.info(
-                f"Examining Strava activity with ID {strava_activity.id} and name '{strava_activity.name}' …"
+            logger.info(f"Reached {date_range.end}, stopping.")
+            break
+
+        upstream_id = str(strava_activity.id)
+        if not is_known(upstream_id, STRAVA_SOURCES):
+            _import_one_activity(config, client, strava_activity, gear_names)
+
+        # Strava lists in ascending order, so everything before is done.
+        if strava_activity.start_date is not None:
+            cursor.advance(
+                strava_activity.start_date.isoformat().replace("+00:00", "Z")
             )
-            if (
-                strava_end
-                and strava_activity.start_date is not None
-                and str(strava_activity.start_date) > strava_end
-            ):
-                logger.info(f"Reached {strava_end}, stopping.")
-                break
 
-            if is_strava_activity_excluded(strava_activity.id):
-                logger.info(
-                    f"Strava activity {strava_activity.id} is excluded from import, skipping."
-                )
-                continue
 
-            if (
-                existing_activity := DB.session.scalar(
-                    sqlalchemy.select(Activity).where(
-                        Activity.upstream_id == str(strava_activity.id)
-                    )
-                )
-            ) is not None:
-                logger.info(
-                    f"Strava activity {strava_activity.id} already exists in database as {existing_activity.id}, skipping."
-                )
-                continue
+def _import_one_activity(
+    config: ActivityImportConfig,
+    client: Client,
+    strava_activity,
+    gear_names: dict[str | None, str],
+) -> None:
+    cache_file = stored_summary_path(str(strava_activity.id))
+    cache_file.parent.mkdir(exist_ok=True, parents=True)
+    with open(cache_file, "wb") as f:
+        pickle.dump(strava_activity, f)
+    if strava_activity.gear_id not in gear_names:
+        gear = client.get_gear(strava_activity.gear_id)
+        gear_names[strava_activity.gear_id] = (
+            f"{gear.name}" or f"{gear.brand_name} {gear.model_name}"
+        )
 
-            cache_file = (
-                pathlib.Path("Cache")
-                / "Strava Activity Metadata"
-                / f"{strava_activity.id}.pickle"
+    time_series_path = (
+        activity_extracted_time_series_dir() / f"{strava_activity.id}.parquet"
+    )
+    if time_series_path.exists():
+        time_series = pd.read_parquet(time_series_path)
+    else:
+        try:
+            time_series = download_strava_time_series(strava_activity.id, client)
+        except ObjectNotFound as e:
+            logger.error(
+                f"The activity {strava_activity.id} with name “{strava_activity.name}” cannot be found."
+                f"Perhaps it is a manual activity without a time series. Ignoring. {e=}"
             )
-            cache_file.parent.mkdir(exist_ok=True, parents=True)
-            with open(cache_file, "wb") as f:
-                pickle.dump(strava_activity, f)
-            if strava_activity.gear_id not in gear_names:
-                gear = client.get_gear(strava_activity.gear_id)
-                gear_names[strava_activity.gear_id] = (
-                    f"{gear.name}" or f"{gear.brand_name} {gear.model_name}"
-                )
+            return
+        time_series.name = strava_activity.id
+        new_time = [
+            strava_activity.start_date + datetime.timedelta(seconds=time)
+            for time in time_series["time"]
+        ]
+        del time_series["time"]
+        time_series["time"] = new_time
+        time_series.to_parquet(time_series_path)
 
-            time_series_path = (
-                activity_extracted_time_series_dir() / f"{strava_activity.id}.parquet"
-            )
-            if time_series_path.exists():
-                time_series = pd.read_parquet(time_series_path)
-            else:
-                try:
-                    time_series = download_strava_time_series(
-                        strava_activity.id, client
-                    )
-                except ObjectNotFound as e:
-                    logger.error(
-                        f"The activity {strava_activity.id} with name “{strava_activity.name}” cannot be found."
-                        f"Perhaps it is a manual activity without a time series. Ignoring. {e=}"
-                    )
-                    continue
-                time_series.name = strava_activity.id
-                new_time = [
-                    strava_activity.start_date + datetime.timedelta(seconds=time)
-                    for time in time_series["time"]
-                ]
-                del time_series["time"]
-                time_series["time"] = new_time
-                time_series.to_parquet(time_series_path)
-
-            detailed_activity = get_detailed_activity(strava_activity.id, client)
-
-            if len(time_series) > 0 and "latitude" in time_series.columns:
-                activity = Activity()
-                activity.upstream_id = str(strava_activity.id)
-                activity.distance_km = strava_activity.distance / 1000
-                activity.name_from_file = strava_activity.name
-                activity.kind_from_file = str(strava_activity.type.root)
-                activity.start = strava_activity.start_date.astimezone(
-                    zoneinfo.ZoneInfo("UTC")
-                )
-                activity.elapsed_time = strava_activity.elapsed_time
-                activity.equipment_from_file = gear_names[strava_activity.gear_id]
-                materialize_metadata(activity)
-                activity.calories = detailed_activity.calories
-                activity.moving_time = detailed_activity.moving_time
-                activity.source = source
-                activity.ingest_version = INGEST_VERSION
-
-                update_and_commit(
-                    activity, time_series, config_accessor.activity_import()
-                )
-                check_for_duplicate(activity, config_accessor.activity_import())
-                logger.info(f"Added activity '{activity.name}' from Strava.")
-
-            if strava_begin is None and strava_end is None:
-                set_state(
-                    strava_last_activity_date_path(),
-                    strava_activity.start_date.isoformat().replace("+00:00", "Z"),
-                )
-
-        limit_exceeded = False
-    except RateLimitExceeded:
-        limit_exceeded = True
-    except Fault as e:
-        if "Too Many Requests" in str(e):
-            limit_exceeded = True
-        else:
-            raise
-
-    return limit_exceeded
+    detailed_activity = get_detailed_activity(strava_activity.id, client)
+    add_upstream_activity(
+        API_SOURCE,
+        str(strava_activity.id),
+        Activity(),
+        time_series,
+        metadata_from_summary(
+            strava_activity,
+            gear_names[strava_activity.gear_id],
+            detailed_activity.calories,
+        ),
+        config,
+        INGEST_VERSION,
+    )
 
 
 def download_strava_time_series(activity_id: int, client: Client) -> pd.DataFrame:

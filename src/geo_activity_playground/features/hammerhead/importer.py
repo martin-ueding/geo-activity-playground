@@ -1,37 +1,39 @@
 import datetime
-import json
 import logging
-import pathlib
-import time
 
 import requests
-import sqlalchemy
 from tqdm import tqdm
 
-from ...core.datamodel import (
-    DB,
-    Activity,
-    ActivityImportConfig,
-    get_or_make_kind,
-    materialize_metadata,
+from ...core.api_import import (
+    ApiAuthError,
+    ArtifactStore,
+    RateLimited,
+    SyncCursor,
+    UpstreamMetadata,
+    import_artifact,
+    is_known,
+    reingest_from_store,
+    run_api_import,
 )
-from ...core.duplicate_matching import check_for_duplicate
-from ...core.enrichment import update_and_commit
-from ...core.import_exclusion import is_excluded, record_exclusion
-from ...core.paths import atomic_open, hammerhead_fit_dir
-from ...core.pipeline import ingest_parsed_activity, keep_trim_indices
-from ...importers.activity_parsers import ActivityParseError, read_fit_activity
+from ...core.datamodel import DB, Activity, ActivityImportConfig
+from ...core.paths import hammerhead_fit_dir
+from ...core.sources import DateRange
 from .model import HammerheadAuth, get_hammerhead_auth
 
 logger = logging.getLogger(__name__)
 
 INGEST_VERSION = 2
+SOURCE = "hammerhead"
 
 HAMMERHEAD_API_BASE = "https://api.hammerhead.io/v1"
 HAMMERHEAD_OAUTH_SCOPE = "activity:read"
 
 
-class HammerheadAuthError(RuntimeError):
+ARTIFACTS = ArtifactStore(hammerhead_fit_dir, (".fit",))
+RATE_LIMIT_WAIT = datetime.timedelta(seconds=60)
+
+
+class HammerheadAuthError(ApiAuthError):
     pass
 
 
@@ -107,40 +109,21 @@ def _apply_token_response(auth: HammerheadAuth, payload: dict) -> None:
 
 
 def import_from_hammerhead_api(
-    config: ActivityImportConfig,
-    hammerhead_begin: str | None = None,
-    hammerhead_end: str | None = None,
-    source: str | None = None,
+    config: ActivityImportConfig, date_range: DateRange
 ) -> None:
-    try:
-        while _try_import_hammerhead(config, hammerhead_begin, hammerhead_end, source):
-            logger.warning("Hammerhead rate limit hit; sleeping for 60 seconds.")
-            time.sleep(60)
-    except HammerheadAuthError as e:
-        logger.error(
-            "Hammerhead API authentication failed, skipping Hammerhead import. "
-            "Your authorization code may be expired or invalid — please re-authorize "
-            f"on the settings page. Details: {e}"
-        )
+    run_api_import("Hammerhead", lambda: _import(config, date_range))
 
 
-def _try_import_hammerhead(
-    config: ActivityImportConfig,
-    hammerhead_begin: str | None,
-    hammerhead_end: str | None,
-    source: str | None = None,
-) -> bool:
-    access_token = get_current_access_token()
-    auth = get_hammerhead_auth()
+def _import(config: ActivityImportConfig, date_range: DateRange) -> None:
     session = requests.Session()
-    session.headers.update({"Authorization": f"Bearer {access_token}"})
-
-    start_date = hammerhead_begin or auth.last_activity_date
+    session.headers.update({"Authorization": f"Bearer {get_current_access_token()}"})
+    cursor = SyncCursor(SOURCE, date_range)
+    start_date = cursor.start
 
     page = 1
     per_page = 100
-    rate_limited = False
-    newest_seen_date: str | None = None
+    newest_date: str | None = None
+    complete = True
 
     while True:
         params: dict[str, object] = {"page": page, "perPage": per_page}
@@ -149,56 +132,28 @@ def _try_import_hammerhead(
         response = session.get(
             f"{HAMMERHEAD_API_BASE}/api/activities", params=params, timeout=60
         )
-        if response.status_code == 429:
-            rate_limited = True
-            break
-        if response.status_code in (401, 403):
-            raise HammerheadAuthError(
-                f"Unauthorized listing Hammerhead activities: {response.status_code} {response.text}"
-            )
-        response.raise_for_status()
-
+        _raise_for_status(response, "listing Hammerhead activities")
         payload = response.json()
         activities = payload.get("data", payload.get("activities", []))
         if not activities:
             break
 
         for summary in tqdm(activities, desc=f"Hammerhead page {page}", leave=False):
+            activity_id = str(summary["id"])
             created_at = summary.get("createdAt")
-            if hammerhead_end and created_at and created_at[:10] > hammerhead_end:
+            if date_range.end and created_at and created_at[:10] > date_range.end:
                 continue
-
-            if _already_imported(summary["id"]):
-                logger.info(
-                    f"Hammerhead activity {summary['id']} already exists, skipping."
-                )
-                if hammerhead_begin is None and hammerhead_end is None and created_at:
-                    newest_seen_date = _max_date(newest_seen_date, created_at)
-                continue
-
-            try:
-                _import_one_activity(config, session, summary, source)
-            except HammerheadAuthError:
-                raise
-            except requests.HTTPError as e:
-                if e.response is not None and e.response.status_code == 429:
-                    rate_limited = True
-                    break
-                logger.error(
-                    f"Failed to import Hammerhead activity {summary['id']}: {e}"
-                )
-                continue
-            except ActivityParseError as e:
-                logger.error(
-                    f"Could not parse FIT for Hammerhead activity {summary['id']}: {e}"
-                )
-                continue
-
-            if hammerhead_begin is None and hammerhead_end is None and created_at:
-                newest_seen_date = _max_date(newest_seen_date, created_at)
-
-        if rate_limited:
-            break
+            if not is_known(activity_id, [SOURCE]):
+                try:
+                    _import_one_activity(config, session, summary)
+                except requests.HTTPError as e:
+                    logger.error(
+                        "Failed to import Hammerhead activity %s: %s", activity_id, e
+                    )
+                    complete = False
+                    continue
+            if created_at and (newest_date is None or created_at > newest_date):
+                newest_date = created_at
 
         total_pages = payload.get("totalPages")
         if total_pages is not None and page >= total_pages:
@@ -207,150 +162,58 @@ def _try_import_hammerhead(
             break
         page += 1
 
-    if newest_seen_date and hammerhead_begin is None and hammerhead_end is None:
-        auth.last_activity_date = newest_seen_date[:10]
-        DB.session.commit()
-
-    return rate_limited
+    if complete and newest_date:
+        cursor.advance(newest_date[:10])
 
 
-def _already_imported(hammerhead_id: str) -> bool:
-    if is_excluded("hammerhead", str(hammerhead_id)):
-        return True
-    existing = DB.session.scalar(
-        sqlalchemy.select(Activity).where(Activity.upstream_id == str(hammerhead_id))
+def _raise_for_status(response: requests.Response, action: str) -> None:
+    if response.status_code == 429:
+        raise RateLimited(RATE_LIMIT_WAIT)
+    if response.status_code in (401, 403):
+        raise HammerheadAuthError(
+            f"Unauthorized {action}: {response.status_code} {response.text}"
+        )
+    response.raise_for_status()
+
+
+def metadata_from_summary(stored: dict) -> UpstreamMetadata:
+    summary = stored["summary"]
+    activity_type = stored["detailed"].get("activityType") or summary.get(
+        "activityType"
     )
-    return existing is not None
-
-
-def _max_date(current: str | None, candidate: str) -> str:
-    if current is None or candidate > current:
-        return candidate
-    return current
-
-
-def stored_fit_path(upstream_id: str) -> pathlib.Path:
-    """Where the FIT file that the API handed out for this activity is kept."""
-    return hammerhead_fit_dir() / f"{upstream_id}.fit"
-
-
-def stored_summary_path(upstream_id: str) -> pathlib.Path:
-    """Where the API's own description of this activity is kept."""
-    return hammerhead_fit_dir() / f"{upstream_id}.json"
+    return UpstreamMetadata(
+        name=summary.get("name") or None,
+        kind=str(activity_type) if activity_type else None,
+    )
 
 
 def reingest_hammerhead_activity(
     activity: Activity, config: ActivityImportConfig
 ) -> bool:
-    """Run the ingest stage again from the kept FIT file and summary."""
-    if not activity.upstream_id:
-        return False
-    fit_path = stored_fit_path(activity.upstream_id)
-    summary_path = stored_summary_path(activity.upstream_id)
-    if not fit_path.exists() or not summary_path.exists():
-        logger.warning(
-            "Cannot re-ingest Hammerhead activity %s, its files are not kept.",
-            activity.id,
-        )
-        return False
-
-    with open(summary_path) as f:
-        stored = json.load(f)
-    summary = stored["summary"]
-    detailed = stored["detailed"]
-
-    try:
-        parsed, time_series = read_fit_activity(fit_path, open)
-    except ActivityParseError:
-        logger.exception("Could not parse %s.", fit_path)
-        return False
-
-    if summary.get("name"):
-        parsed.name = summary["name"]
-    activity_type = detailed.get("activityType") or summary.get("activityType")
-    if activity_type:
-        parsed.kind = get_or_make_kind(str(activity_type))
-
-    keep_trim_indices(activity, time_series)
-    ingest_parsed_activity(
-        activity,
-        parsed,
-        time_series,
-        config,
-        INGEST_VERSION,
-        force_enrichment=True,
+    return reingest_from_store(
+        activity, ARTIFACTS, metadata_from_summary, config, INGEST_VERSION
     )
-    return True
 
 
 def _import_one_activity(
-    config: ActivityImportConfig,
-    session: requests.Session,
-    summary: dict,
-    source: str | None = None,
+    config: ActivityImportConfig, session: requests.Session, summary: dict
 ) -> None:
-    activity_id = summary["id"]
+    activity_id = str(summary["id"])
     logger.info(
-        f"Importing Hammerhead activity {activity_id} '{summary.get('name', '')}' …"
+        "Importing Hammerhead activity %s '%s' …", activity_id, summary.get("name", "")
+    )
+    detailed = _get(session, f"/api/activities/{activity_id}").json()
+    fit_bytes = _get(session, f"/api/activities/{activity_id}/file", 120).content
+    stored = {"summary": summary, "detailed": detailed}
+    path = ARTIFACTS.save(activity_id, ".fit", fit_bytes, stored)
+    import_artifact(
+        SOURCE, activity_id, path, metadata_from_summary(stored), config, INGEST_VERSION
     )
 
-    detailed = _get_detailed(session, activity_id)
-    fit_bytes = _download_fit(session, activity_id)
 
-    # Keep the file. Without it the ingest stage could never run again without
-    # going back to the API, which would make improved parsers unable to reach
-    # activities that are already imported.
-    fit_path = stored_fit_path(str(activity_id))
-    with atomic_open(fit_path, "wb") as f:
-        f.write(fit_bytes)
-    with atomic_open(stored_summary_path(str(activity_id)), "w") as f:
-        json.dump({"summary": summary, "detailed": detailed}, f)
-    activity, time_series = read_fit_activity(fit_path, open)
-
-    if len(time_series) == 0 or "latitude" not in time_series.columns:
-        logger.warning(
-            f"Hammerhead activity {activity_id} has no geographic data, skipping."
-        )
-        record_exclusion("hammerhead", str(activity_id), "no_geo_data")
-        return
-
-    activity.upstream_id = str(activity_id)
-    if summary.get("name"):
-        activity.name_from_file = summary["name"]
-    activity_type = detailed.get("activityType") or summary.get("activityType")
-    if activity_type:
-        activity.kind_from_file = str(activity_type)
-    materialize_metadata(activity)
-    if summary.get("distance") is not None:
-        activity.distance_km = float(summary["distance"]) / 1000
-    if summary.get("duration") is not None:
-        activity.elapsed_time = datetime.timedelta(seconds=float(summary["duration"]))
-    activity.source = source
-
-    update_and_commit(activity, time_series, config)
-    check_for_duplicate(activity, config)
-    logger.info(f"Added activity '{activity.name}' from Hammerhead.")
-
-
-def _get_detailed(session: requests.Session, activity_id: str) -> dict:
-    response = session.get(
-        f"{HAMMERHEAD_API_BASE}/api/activities/{activity_id}", timeout=60
-    )
-    if response.status_code in (401, 403):
-        raise HammerheadAuthError(
-            f"Unauthorized fetching Hammerhead activity {activity_id}: {response.status_code}"
-        )
-    response.raise_for_status()
-    return response.json()
-
-
-def _download_fit(session: requests.Session, activity_id: str) -> bytes:
-    response = session.get(
-        f"{HAMMERHEAD_API_BASE}/api/activities/{activity_id}/file", timeout=120
-    )
-    if response.status_code in (401, 403):
-        raise HammerheadAuthError(
-            f"Unauthorized downloading FIT for {activity_id}: {response.status_code}"
-        )
-    response.raise_for_status()
-    return response.content
+def _get(
+    session: requests.Session, path: str, timeout: float = 60
+) -> requests.Response:
+    response = session.get(f"{HAMMERHEAD_API_BASE}{path}", timeout=timeout)
+    _raise_for_status(response, f"fetching {path}")
+    return response
