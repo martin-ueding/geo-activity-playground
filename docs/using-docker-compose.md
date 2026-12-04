@@ -32,6 +32,8 @@ services:
     restart: unless-stopped
 ```
 
+The image is published for `linux/amd64` and `linux/arm64`, so it also runs on a 64-bit Raspberry Pi. There is no need to build it yourself.
+
 ### Limiting memory usage
 
 Each worker process needs roughly 400 MB of memory. GAP picks the number of workers from the CPU cores and the memory limit of the container, so on a small machine it starts fewer of them automatically. If you want to trim it further, set the [environment variables](starting-the-webserver.md#configuration-via-environment-variables) in the compose file:
