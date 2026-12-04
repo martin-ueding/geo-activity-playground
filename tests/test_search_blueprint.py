@@ -54,3 +54,20 @@ def test_delete_search_query_removes_favorite_cache(client, app):
             )
             == 0
         )
+
+
+def test_search_page_survives_deleted_equipment_and_tag(client, app):
+    with app.app_context():
+        DB.session.add(
+            StoredSearchQuery(
+                query_json=json.dumps(
+                    {"equipment": [9999], "tag": [9999], "tag_exclude": [9999]},
+                    sort_keys=True,
+                ),
+                is_favorite=False,
+                last_used=datetime.datetime(2024, 1, 1),
+            )
+        )
+        DB.session.commit()
+
+    assert client.get("/search/").status_code == 200

@@ -751,29 +751,32 @@ class StoredSearchQuery(DB.Model):
         if data.get("name"):
             bits.append(f'name is "{data["name"]}"')
 
-        if data.get("equipment"):
-            equipment_names = [
-                DB.session.get_one(Equipment, eid).name for eid in data["equipment"]
-            ]
+        if equipment_names := [
+            equipment.name
+            for eid in data.get("equipment", [])
+            if (equipment := DB.session.get(Equipment, eid))
+        ]:
             bits.append(
                 "equipment is " + (" or ".join(f'"{name}"' for name in equipment_names))
             )
 
-        if data.get("kind"):
-            kind_names = []
-            for kid in data["kind"]:
-                if kind := DB.session.get(Kind, kid):
-                    kind_names.append(kind.name)
+        if kind_names := [
+            kind.name
+            for kid in data.get("kind", [])
+            if (kind := DB.session.get(Kind, kid))
+        ]:
             bits.append("kind is " + (" or ".join(f'"{name}"' for name in kind_names)))
 
-        if data.get("tag"):
-            tag_names = [DB.session.get_one(Tag, tid).tag for tid in data["tag"]]
+        if tag_names := [
+            tag.tag for tid in data.get("tag", []) if (tag := DB.session.get(Tag, tid))
+        ]:
             bits.append("tag is " + (" or ".join(f'"{name}"' for name in tag_names)))
 
-        if data.get("tag_exclude"):
-            tag_names = [
-                DB.session.get_one(Tag, tid).tag for tid in data["tag_exclude"]
-            ]
+        if tag_names := [
+            tag.tag
+            for tid in data.get("tag_exclude", [])
+            if (tag := DB.session.get(Tag, tid))
+        ]:
             bits.append(
                 "tag is not " + (" or ".join(f'"{name}"' for name in tag_names))
             )
