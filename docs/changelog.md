@@ -19,14 +19,18 @@ Types of changes
 
 Added:
 
+- Download activities from Garmin Connect with a personal API key. Limit the sync with `--garmin-begin` and `--garmin-end`. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
 - Publish the Docker image for `linux/arm64` in addition to `linux/amd64`, so that it runs on a Raspberry Pi. ([GH-541](https://github.com/martin-ueding/geo-activity-playground/issues/541))
 
 Changed:
 
+- Exclude activities from the Hammerhead, Garmin and Strava APIs that cannot be parsed or lack location data, instead of retrying on each start. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
 - Show all years of the week nearest to the pointer in the cumulative per year plot. Highlight years via the legend, Ctrl-click for several. ([GH-537](https://github.com/martin-ueding/geo-activity-playground/issues/537))
 
 Fixed:
 
+- Keep the Hammerhead sync from skipping activities after an interrupted run. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
+- Keep activities with the same ID from different services from being taken for already imported. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
 - Build the Docker image from the Git repository again without passing a `VERSION` build argument. ([GH-541](https://github.com/martin-ueding/geo-activity-playground/issues/541))
 - Round the tooltip values of the yearly summary plot, the plot builder and the maintenance cost vs. usage plot to one decimal place. ([GH-538](https://github.com/martin-ueding/geo-activity-playground/issues/538))
 - Allow uppercase file suffixes when uploading activities through the web interface. ([GH-540](https://github.com/martin-ueding/geo-activity-playground/pull/540))
