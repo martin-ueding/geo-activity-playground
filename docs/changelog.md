@@ -35,6 +35,7 @@ Fixed:
 - Round the tooltip values of the yearly summary plot, the plot builder and the maintenance cost vs. usage plot to one decimal place. ([GH-538](https://github.com/martin-ueding/geo-activity-playground/issues/538))
 - Allow uppercase file suffixes when uploading activities through the web interface. ([GH-540](https://github.com/martin-ueding/geo-activity-playground/pull/540))
 - Keep the search page working after deleting equipment or a tag that a stored search refers to. ([GH-543](https://github.com/martin-ueding/geo-activity-playground/issues/543))
+- Apply the dark theme before the first paint, so that page navigation no longer flashes white. ([GH-539](https://github.com/martin-ueding/geo-activity-playground/issues/539))
 
 ## Version 1.57.0 — 2026-10-11
 
