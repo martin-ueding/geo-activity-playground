@@ -426,6 +426,7 @@ def test_try_import_strava_does_not_recompute_tiles_per_activity(app, monkeypatc
         lambda *_: SimpleNamespace(
             calories=123,
             moving_time=datetime.timedelta(hours=1),
+            device_name="Garmin Edge 530",
         ),
     )
     monkeypatch.setattr(pipeline, "update_and_commit", lambda *_, **__: None)

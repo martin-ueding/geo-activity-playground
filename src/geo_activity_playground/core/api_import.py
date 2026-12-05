@@ -131,10 +131,13 @@ class UpstreamMetadata:
     kind: str | None = None
     equipment: str | None = None
     calories: float | None = None
+    device: str | None = None
 
     def apply_to(self, parsed: Activity) -> None:
         if self.name:
             parsed.name = self.name
+        if self.device:
+            parsed.device_from_file = self.device
         if self.kind:
             parsed.kind = get_or_make_kind(self.kind)
         if self.equipment:

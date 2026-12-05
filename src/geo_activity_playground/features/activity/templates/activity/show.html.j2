@@ -23,6 +23,11 @@
             <dd>{{ activity.equipment.name }}</dd>
             {% endif %}
 
+            {% if activity.device_from_file %}
+            <dt>{{ _('Recording device') }}</dt>
+            <dd>{{ activity.device_from_file }}</dd>
+            {% endif %}
+
             {% if activity.tags %}
             <dt>{{ _('Tags') }}</dt>
             <dd>

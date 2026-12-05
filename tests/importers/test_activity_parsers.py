@@ -139,3 +139,125 @@ def test_read_fit_activity_keeps_zero_values(tmp_path, monkeypatch) -> None:
         0.0,
     ]
     assert activity.name is None
+
+
+def test_read_fit_activity_takes_device_from_file_id(tmp_path, monkeypatch) -> None:
+    path = tmp_path / "activity.fit"
+    path.write_bytes(b"")
+    frames = [
+        _fit_frame("file_id", manufacturer="garmin", garmin_product="edge_530"),
+        _fit_frame("device_info", manufacturer="garmin", garmin_product=3799),
+    ]
+    monkeypatch.setattr(fitdecode, "FitReader", _FakeFitReader(frames))
+
+    activity, _ = activity_parsers.read_fit_activity(path, open)
+
+    assert activity.device_from_file == "garmin edge_530"
+
+
+def test_read_fit_activity_without_manufacturer_has_no_device(
+    tmp_path, monkeypatch
+) -> None:
+    path = tmp_path / "activity.fit"
+    path.write_bytes(b"")
+    frames = [_fit_frame("file_id", type="course")]
+    monkeypatch.setattr(fitdecode, "FitReader", _FakeFitReader(frames))
+
+    activity, _ = activity_parsers.read_fit_activity(path, open)
+
+    assert activity.device_from_file is None
+
+
+def test_read_activity_fit_device_from_real_file(testdata_dir, monkeypatch) -> None:
+    monkeypatch.setattr(
+        activity_parsers, "get_or_make_kind", lambda name: Kind(name=name)
+    )
+    path = testdata_dir / "Local Files" / "Activities" / "2024-05-10-19-32-04.fit"
+
+    activity, _ = activity_parsers.read_activity(path)
+
+    assert activity.device_from_file == "garmin venusq"
+
+
+def test_read_activity_gpx_takes_device_from_creator(tmp_path) -> None:
+    path = tmp_path / "activity.gpx"
+    path.write_text(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="OsmAnd~ 4.5.8" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <trkseg>
+      <trkpt lat="49.0" lon="8.0">
+        <time>2026-01-01T18:00:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+""",
+        encoding="utf-8",
+    )
+
+    activity, _ = activity_parsers.read_activity(path)
+
+    assert activity.device_from_file == "OsmAnd~ 4.5.8"
+
+
+_TCX_TEMPLATE = """<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Activities>
+    <Activity Sport="Biking">
+      <Id>2026-01-01T18:00:00Z</Id>
+      <Lap StartTime="2026-01-01T18:00:00Z">
+        <TotalTimeSeconds>1</TotalTimeSeconds>
+        <DistanceMeters>0</DistanceMeters>
+        <Calories>0</Calories>
+        <Intensity>Active</Intensity>
+        <TriggerMethod>Manual</TriggerMethod>
+        <Track>
+          <Trackpoint>
+            <Time>2026-01-01T18:00:00Z</Time>
+            <Position>
+              <LatitudeDegrees>49.0</LatitudeDegrees>
+              <LongitudeDegrees>8.0</LongitudeDegrees>
+            </Position>
+          </Trackpoint>
+        </Track>
+      </Lap>
+      {creator}
+    </Activity>
+  </Activities>
+  {author}
+</TrainingCenterDatabase>
+"""
+
+
+def test_read_activity_tcx_prefers_creator_over_author(tmp_path, monkeypatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    path = tmp_path / "activity.tcx"
+    path.write_text(
+        _TCX_TEMPLATE.format(
+            creator='<Creator xsi:type="Device_t"><Name>Edge 530</Name></Creator>',
+            author='<Author xsi:type="Application_t"><Name>Garmin Connect</Name></Author>',
+        ),
+        encoding="utf-8",
+    )
+
+    activity, time_series = activity_parsers.read_activity(path)
+
+    assert activity.device_from_file == "Edge 530"
+    assert len(time_series) == 1
+
+
+def test_read_activity_tcx_falls_back_to_author(tmp_path, monkeypatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    path = tmp_path / "activity.tcx"
+    path.write_text(
+        _TCX_TEMPLATE.format(
+            creator="",
+            author='<Author xsi:type="Application_t"><Name>Garmin Connect</Name></Author>',
+        ),
+        encoding="utf-8",
+    )
+
+    activity, _ = activity_parsers.read_activity(path)
+
+    assert activity.device_from_file == "Garmin Connect"

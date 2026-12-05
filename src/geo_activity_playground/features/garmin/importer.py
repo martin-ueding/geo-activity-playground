@@ -34,7 +34,7 @@ from .model import get_garmin_auth
 
 logger = logging.getLogger(__name__)
 
-INGEST_VERSION = 1
+INGEST_VERSION = 2
 SOURCE = "garmin"
 
 ARTIFACTS = ArtifactStore(garmin_original_dir, (".fit", ".gpx", ".tcx"))

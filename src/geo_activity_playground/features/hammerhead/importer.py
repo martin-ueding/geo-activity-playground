@@ -22,7 +22,7 @@ from .model import HammerheadAuth, get_hammerhead_auth
 
 logger = logging.getLogger(__name__)
 
-INGEST_VERSION = 2
+INGEST_VERSION = 3
 SOURCE = "hammerhead"
 
 HAMMERHEAD_API_BASE = "https://api.hammerhead.io/v1"

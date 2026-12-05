@@ -146,7 +146,7 @@ def _refresh_activity_names(config: StravaConfig) -> int:
     return updated_names
 
 
-INGEST_VERSION = 1
+INGEST_VERSION = 2
 
 
 def stored_summary_path(upstream_id: str) -> pathlib.Path:
@@ -155,13 +155,17 @@ def stored_summary_path(upstream_id: str) -> pathlib.Path:
 
 
 def metadata_from_summary(
-    strava_activity, gear_name: str | None = None, calories: float | None = None
+    strava_activity,
+    gear_name: str | None = None,
+    calories: float | None = None,
+    device: str | None = None,
 ) -> UpstreamMetadata:
     return UpstreamMetadata(
         name=strava_activity.name,
         kind=str(strava_activity.type.root),
         equipment=gear_name,
         calories=calories,
+        device=device,
     )
 
 
@@ -185,11 +189,15 @@ def reingest_strava_activity(activity: Activity, config: ActivityImportConfig) -
 
     with open(summary_path, "rb") as f:
         strava_activity = pickle.load(f)
+    device = None
+    if (detailed_path := detailed_activity_path(activity.upstream_id)).exists():
+        with open(detailed_path, "rb") as f:
+            device = pickle.load(f).device_name
     reingest_parsed(
         activity,
         Activity(),
         pd.read_parquet(time_series_path),
-        metadata_from_summary(strava_activity),
+        metadata_from_summary(strava_activity, device=device),
         config,
         INGEST_VERSION,
     )
@@ -299,6 +307,7 @@ def _import_one_activity(
             strava_activity,
             gear_names[strava_activity.gear_id],
             detailed_activity.calories,
+            detailed_activity.device_name,
         ),
         config,
         INGEST_VERSION,
@@ -323,18 +332,20 @@ def download_strava_time_series(activity_id: int, client: Client) -> pd.DataFram
     return df
 
 
+def detailed_activity_path(activity_id: int | str) -> pathlib.Path:
+    return pathlib.Path("Cache") / "Detailed Activities" / f"{activity_id}.pickle"
+
+
 def get_detailed_activity(activity_id: int, client: Client):
-    detailed_activity_path = pathlib.Path(
-        f"Cache/Detailed Activities/{activity_id}.pickle"
-    )
-    if detailed_activity_path.exists():
-        with open(detailed_activity_path, "rb") as f:
+    path = detailed_activity_path(activity_id)
+    if path.exists():
+        with open(path, "rb") as f:
             return pickle.load(f)
 
     detailed_activity = client.get_activity(activity_id)
 
-    detailed_activity_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(detailed_activity_path, "wb") as f:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as f:
         pickle.dump(detailed_activity, f)
 
     return detailed_activity

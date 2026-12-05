@@ -7,11 +7,13 @@ from geo_activity_playground.core.api_import import (
     ArtifactStore,
     RateLimited,
     SyncCursor,
+    UpstreamMetadata,
     is_known,
     retry_rate_limited,
 )
 from geo_activity_playground.core.datamodel import DB, Activity
 from geo_activity_playground.core.import_exclusion import record_exclusion
+from geo_activity_playground.core.pipeline import stage_file_metadata
 from geo_activity_playground.core.sources import DateRange
 
 
@@ -73,3 +75,21 @@ def test_retry_rate_limited_waits_and_retries(monkeypatch: pytest.MonkeyPatch) -
 
     assert retry_rate_limited("Test", attempt) == "done"
     assert sleeps == [5.0]
+
+
+def test_upstream_device_reaches_file_layer() -> None:
+    parsed = Activity(device_from_file="garmin venusq")
+    UpstreamMetadata(device="Garmin Edge 530").apply_to(parsed)
+    activity = Activity(device_from_file="stale")
+
+    stage_file_metadata(activity, parsed)
+
+    assert activity.device_from_file == "Garmin Edge 530"
+
+
+def test_missing_device_clears_file_layer() -> None:
+    activity = Activity(device_from_file="stale")
+
+    stage_file_metadata(activity, Activity())
+
+    assert activity.device_from_file is None

@@ -102,6 +102,7 @@ def stage_file_metadata(activity: Activity, parsed: Activity) -> None:
     activity.kind_from_file = parsed.kind.name if parsed.kind is not None else None
     if parsed.equipment is not None:
         activity.equipment_from_file = parsed.equipment.name
+    activity.device_from_file = parsed.device_from_file
     if parsed is not activity:
         # The backrefs would otherwise keep the transient parse result in the
         # collections of persistent kinds and equipments, and every flush warns.

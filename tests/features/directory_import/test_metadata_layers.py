@@ -2,6 +2,7 @@ import pathlib
 import shutil
 
 import sqlalchemy
+from flask import Flask
 
 from geo_activity_playground.core.config import ConfigAccessor
 from geo_activity_playground.core.datamodel import (
@@ -145,3 +146,19 @@ def test_changed_form_value_is_recorded_as_an_override(
     assert activity.equipment_from_user is None
     assert activity.name == "Zum Markt"
     assert activity.kind.name == "Wanderung"
+
+
+def test_import_records_recording_device(seeded_app: Flask, seeded_client) -> None:
+    with seeded_app.app_context():
+        devices = {
+            (pathlib.Path(activity.path).suffix, activity.device_from_file)
+            for activity in DB.session.scalars(DB.select(Activity))
+        }
+        fit_activity_id = DB.session.scalar(
+            DB.select(Activity.id).where(Activity.path.endswith(".fit"))
+        )
+    assert devices == {(".fit", "garmin venusq"), (".gpx", "OpenTracks")}
+
+    response = seeded_client.get(f"/activity/{fit_activity_id}")
+    assert response.status_code == 200
+    assert "garmin venusq" in response.data.decode()

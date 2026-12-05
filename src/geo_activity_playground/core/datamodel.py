@@ -114,6 +114,7 @@ class Activity(DB.Model):
     name_from_file: Mapped[str | None] = mapped_column(sa.Text, nullable=True)
     kind_from_file: Mapped[str | None] = mapped_column(sa.String, nullable=True)
     equipment_from_file: Mapped[str | None] = mapped_column(sa.String, nullable=True)
+    device_from_file: Mapped[str | None] = mapped_column(sa.String, nullable=True)
 
     # Metadata extracted from the file path via the configured regexes. Derived from
     # `path` and the current configuration, stored so that a change of the regexes can
