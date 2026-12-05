@@ -11,6 +11,16 @@
 
     <title>{{ _('Geo Activity Playground') }}</title>
 
+    {# Blocking on purpose: sets the theme before the first paint to avoid a light flash. #}
+    <script>
+        (() => {
+            const stored = localStorage.getItem('theme');
+            const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored === 'light' || stored === 'dark' ? stored : (dark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
     <script>
         window.gapHillshade = {
             opacity: {{ hillshade_opacity | tojson }},
@@ -202,8 +212,8 @@
                                     </button>
                                 </li>
                                 <li>
-                                    <button type="button" class="dropdown-item d-flex align-items-center active"
-                                        data-bs-theme-value="dark" aria-pressed="true">
+                                    <button type="button" class="dropdown-item d-flex align-items-center"
+                                        data-bs-theme-value="dark" aria-pressed="false">
                                         🌙 {{ _('Dark') }}
                                     </button>
                                 </li>
