@@ -11,6 +11,10 @@ from geo_activity_playground.core.datamodel import (
     get_or_make_kind,
     materialize_metadata,
 )
+from geo_activity_playground.core.meta_search import (
+    activity_ids_for_search,
+    register_search_query,
+)
 from geo_activity_playground.features.activity.blueprint import apply_metadata
 from geo_activity_playground.features.directory_import.importer import (
     import_from_directory,
@@ -162,3 +166,20 @@ def test_import_records_recording_device(seeded_app: Flask, seeded_client) -> No
     response = seeded_client.get(f"/activity/{fit_activity_id}")
     assert response.status_code == 200
     assert "garmin venusq" in response.data.decode()
+
+
+def test_search_filters_by_recording_device(seeded_app: Flask, seeded_client) -> None:
+    with seeded_app.app_context():
+        matching = activity_ids_for_search({"device": ["OpenTracks"]})
+        gpx_ids = set(
+            DB.session.scalars(
+                DB.select(Activity.id).where(Activity.path.endswith(".gpx"))
+            )
+        )
+        description = str(register_search_query({"device": ["OpenTracks"]}))
+    assert matching == gpx_ids
+    assert description == 'device is "OpenTracks"'
+
+    page = seeded_client.get("/search/?device=OpenTracks").data.decode()
+    assert 'value="garmin venusq"' in page
+    assert 'value="OpenTracks" id="device_' in page

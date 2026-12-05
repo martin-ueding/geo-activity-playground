@@ -482,6 +482,12 @@ def create_app(
         variables["kinds_avail"] = DB.session.scalars(
             sqlalchemy.select(Kind).order_by(Kind.name)
         ).all()
+        variables["devices_avail"] = DB.session.scalars(
+            sqlalchemy.select(Activity.device_from_file)
+            .where(Activity.device_from_file.is_not(None))
+            .distinct()
+            .order_by(Activity.device_from_file)
+        ).all()
         variables["tags_avail"] = DB.session.scalars(
             sqlalchemy.select(Tag).order_by(Tag.tag)
         ).all()

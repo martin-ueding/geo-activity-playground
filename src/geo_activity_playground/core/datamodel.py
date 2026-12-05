@@ -768,6 +768,9 @@ class StoredSearchQuery(DB.Model):
         ]:
             bits.append("kind is " + (" or ".join(f'"{name}"' for name in kind_names)))
 
+        if devices := data.get("device", []):
+            bits.append("device is " + (" or ".join(f'"{name}"' for name in devices)))
+
         if tag_names := [
             tag.tag for tid in data.get("tag", []) if (tag := DB.session.get(Tag, tid))
         ]:

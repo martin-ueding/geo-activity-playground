@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:51+0100\n"
+"POT-Creation-Date: 2026-12-05 21:14+0100\n"
 "PO-Revision-Date: 2025-12-06 21:30+0100\n"
 "Last-Translator: \n"
 "Language: de\n"
@@ -414,7 +414,7 @@ msgstr "Art"
 #: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:83
 #: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:53
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:32
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:118
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:136
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:57
 msgid "Tags"
 msgstr "Tags"
@@ -556,6 +556,7 @@ msgid "Activities"
 msgstr "Aktivitäten"
 
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:27
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:119
 msgid "Recording device"
 msgstr "Aufzeichnungsgerät"
 
@@ -3445,23 +3446,23 @@ msgstr "Halt an Ort"
 msgid "Any"
 msgstr "Beliebig"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:134
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:152
 msgid "Exclude tags"
 msgstr "Tags ausschließen"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:150
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:168
 msgid "Filter"
 msgstr "Filtern"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:153
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:171
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:159
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:177
 msgid "Favorite queries"
 msgstr "Gespeicherte Suchen"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:166
+#: src/geo_activity_playground/webui/templates/search_form.html.j2:184
 msgid "Last queries"
 msgstr "Letzte Suchen"
 

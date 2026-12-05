@@ -1,3 +1,5 @@
+from urllib.parse import parse_qsl
+
 from werkzeug.datastructures import MultiDict
 
 from geo_activity_playground.core.meta_search import (
@@ -97,3 +99,15 @@ def test_primitives_to_jinja_empty() -> None:
     assert jinja_dict["equipment"] == []
     assert jinja_dict["name"] == ""
     assert not jinja_dict["active"]
+
+
+def test_parse_device() -> None:
+    args = MultiDict([("device", "garmin venusq"), ("device", "OsmAnd~ 4.5")])
+    primitives = parse_search_params(args)
+    assert primitives == {"device": ["garmin venusq", "OsmAnd~ 4.5"]}
+
+
+def test_device_survives_url_round_trip() -> None:
+    primitives = {"device": ["garmin venusq", "OsmAnd~ 4.5"]}
+    url_str = primitives_to_url_str(primitives)
+    assert parse_search_params(MultiDict(parse_qsl(url_str))) == primitives

@@ -29,6 +29,10 @@ def parse_search_params(args: MultiDict) -> dict:
     if kind:
         result["kind"] = kind
 
+    device = args.getlist("device")
+    if device:
+        result["device"] = device
+
     tag = list(map(int, args.getlist("tag")))
     if tag:
         result["tag"] = tag
@@ -85,6 +89,8 @@ def primitives_to_url_str(primitives: dict) -> str:
         variables.append(("equipment", equipment_id))
     for kind_id in primitives.get("kind", []):
         variables.append(("kind", kind_id))
+    for device in primitives.get("device", []):
+        variables.append(("device", device))
     for tag_id in primitives.get("tag", []):
         variables.append(("tag", tag_id))
     for tag_id in primitives.get("tag_exclude", []):
@@ -115,6 +121,7 @@ def primitives_to_jinja(primitives: dict) -> dict:
     return {
         "equipment": primitives.get("equipment", []),
         "kind": primitives.get("kind", []),
+        "device": primitives.get("device", []),
         "tag": primitives.get("tag", []),
         "tag_exclude": primitives.get("tag_exclude", []),
         "name": primitives.get("name", ""),
@@ -207,6 +214,9 @@ def _filter_clauses(primitives: dict) -> list:
 
     if primitives.get("kind"):
         filter_clauses.append(Activity.kind_id.in_(primitives["kind"]))
+
+    if primitives.get("device"):
+        filter_clauses.append(Activity.device_from_file.in_(primitives["device"]))
 
     if primitives.get("tag"):
         filter_clauses.append(
