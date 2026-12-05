@@ -21,6 +21,8 @@ Added:
 
 - Download activities from Garmin Connect with a personal API key. Limit the sync with `--garmin-begin` and `--garmin-end`. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
 - Publish the Docker image for `linux/arm64` in addition to `linux/amd64`, so that it runs on a Raspberry Pi. ([GH-541](https://github.com/martin-ueding/geo-activity-playground/issues/541))
+- Show the recording device or app on the activity page. Read it from FIT, GPX and TCX files and the Strava API. Existing activities are re-read on the next scan. ([GH-531](https://github.com/martin-ueding/geo-activity-playground/issues/531))
+- Filter activities by recording device in the activity filter. ([GH-531](https://github.com/martin-ueding/geo-activity-playground/issues/531))
 
 Changed:
 
