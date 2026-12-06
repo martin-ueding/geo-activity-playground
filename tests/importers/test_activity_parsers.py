@@ -63,6 +63,63 @@ def test_read_activity_gpx_without_track_metadata(tmp_path) -> None:
     assert len(timeseries) == 1
 
 
+def test_read_activity_gpx_heart_rate_with_garmin_namespace(tmp_path) -> None:
+    path = tmp_path / "activity.gpx"
+    path.write_text(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="pytest" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">
+  <trk>
+    <trkseg>
+      <trkpt lat="49.0" lon="8.0">
+        <time>2026-01-01T18:00:00Z</time>
+        <extensions>
+          <gpxtpx:TrackPointExtension>
+            <gpxtpx:hr>111</gpxtpx:hr>
+            <gpxtpx:cad>80</gpxtpx:cad>
+          </gpxtpx:TrackPointExtension>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+""",
+        encoding="utf-8",
+    )
+
+    _, timeseries = activity_parsers.read_activity(path)
+
+    assert timeseries["heartrate"].tolist() == [111]
+    assert timeseries["cadence"].tolist() == [80]
+
+
+def test_read_activity_gpx_heart_rate_with_fitotrack_namespace(tmp_path) -> None:
+    path = tmp_path / "activity.gpx"
+    path.write_text(
+        """<?xml version='1.0' encoding='UTF-8'?>
+<gpx creator="FitoTrack" version="1.1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <trkseg>
+      <trkpt lat="-37.75681201" lon="145.34619498">
+        <extensions>
+          <speed>0.0</speed>
+          <wstxns1:TrackPointExtension xmlns:wstxns1="gpxtxp">
+            <wstxns2:hr xmlns:wstxns2="gpxtpx">111</wstxns2:hr>
+          </wstxns1:TrackPointExtension>
+        </extensions>
+        <time>2026-10-17T04:15:02.812Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
+""",
+        encoding="utf-8",
+    )
+
+    _, timeseries = activity_parsers.read_activity(path)
+
+    assert timeseries["heartrate"].tolist() == [111]
+
+
 def _fit_frame(
     name: str, units: dict[str, str] | None = None, **values
 ) -> SimpleNamespace:

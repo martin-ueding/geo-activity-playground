@@ -212,6 +212,10 @@ def _first_of_tuple(value: float | tuple[float, float]) -> float:
         return float(value)
 
 
+def _local_name(tag: str) -> str:
+    return tag.rpartition("}")[2]
+
+
 def read_gpx_activity(path: pathlib.Path, open) -> tuple[Activity, pd.DataFrame]:
     activity = Activity()
     points = []
@@ -247,36 +251,21 @@ def read_gpx_activity(path: pathlib.Path, open) -> tuple[Activity, pd.DataFrame]
                     "longitude": point.longitude,
                     "elevation": point.elevation,
                 }
-                if point.extensions:
-                    for ext in point.extensions:
-                        if ext.tag == "power" and ext.text:
+                for ext in point.extensions:
+                    match _local_name(ext.tag):
+                        case "power" if ext.text:
                             row["power"] = float(ext.text)
-                        if (
-                            ext.tag
-                            == "{http://www.garmin.com/xmlschemas/TrackPointExtension/v1}TrackPointExtension"
-                        ):
+                        case "TrackPointExtension":
                             for datum in ext:
-                                if (
-                                    datum.tag
-                                    == "{http://www.garmin.com/xmlschemas/TrackPointExtension/v1}hr"
-                                ):
-                                    row["heartrate"] = int(float(datum.text))
-                                if (
-                                    datum.tag
-                                    == "{http://www.garmin.com/xmlschemas/TrackPointExtension/v1}cad"
-                                ):
-                                    row["cadence"] = int(float(datum.text))
-                        if (
-                            ext.tag
-                            == "{http://www.garmin.com/xmlschemas/TrackPointExtension/v2}TrackPointExtension"
-                        ):
-                            for datum in ext:
-                                if (
-                                    datum.tag
-                                    == "{http://www.garmin.com/xmlschemas/TrackPointExtension/v2}PowerInWatts"
-                                    and datum.text
-                                ):
-                                    row["power"] = float(datum.text)
+                                if not datum.text:
+                                    continue
+                                match _local_name(datum.tag):
+                                    case "hr":
+                                        row["heartrate"] = int(float(datum.text))
+                                    case "cad":
+                                        row["cadence"] = int(float(datum.text))
+                                    case "PowerInWatts":
+                                        row["power"] = float(datum.text)
 
                 points.append(row)
     df = pd.DataFrame(points)

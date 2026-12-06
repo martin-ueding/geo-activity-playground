@@ -29,7 +29,7 @@ from ...importers.activity_parsers import (
 
 logger = logging.getLogger(__name__)
 
-INGEST_VERSION = 3
+INGEST_VERSION = 4
 
 
 def discover_activity_paths(config: ActivityImportConfig) -> list[pathlib.Path]:
