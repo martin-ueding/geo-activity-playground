@@ -38,6 +38,7 @@ Fixed:
 - Allow uppercase file suffixes when uploading activities through the web interface. ([GH-540](https://github.com/martin-ueding/geo-activity-playground/pull/540))
 - Keep the search page working after deleting equipment or a tag that a stored search refers to. ([GH-543](https://github.com/martin-ueding/geo-activity-playground/issues/543))
 - Apply the dark theme before the first paint, so that page navigation no longer flashes white. ([GH-539](https://github.com/martin-ueding/geo-activity-playground/issues/539))
+- Read heart rate and cadence from GPX files with nonstandard extension namespaces, as written by FitoTrack. Existing activities are re-read on the next scan. ([GH-535](https://github.com/martin-ueding/geo-activity-playground/issues/535))
 
 ## Version 1.57.0 — 2026-10-11
 
