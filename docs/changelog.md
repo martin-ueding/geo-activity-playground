@@ -23,11 +23,17 @@ Added:
 - Publish the Docker image for `linux/arm64` in addition to `linux/amd64`, so that it runs on a Raspberry Pi. ([GH-541](https://github.com/martin-ueding/geo-activity-playground/issues/541))
 - Show the recording device or app on the activity page. Read it from FIT, GPX and TCX files and the Strava API. Existing activities are re-read on the next scan. ([GH-531](https://github.com/martin-ueding/geo-activity-playground/issues/531))
 - Filter activities by recording device in the activity filter. ([GH-531](https://github.com/martin-ueding/geo-activity-playground/issues/531))
+- Color the heatmap and the search map by device, kind, equipment, season, speed and more. Click on a legend entry to filter for it. ([GH-531](https://github.com/martin-ueding/geo-activity-playground/issues/531))
+- Save filters as smart collections. Their activities always follow the filter. Choose one to select which activities count toward explorer tiles.
+- Filter activities by explorer tile, distance to a point, segment and similar route. Right-click on a map to filter near that point.
+- Sort and limit the filtered activities with `sort:` and `limit:`, e.g. `sort:-distance limit:10`.
 
 Changed:
 
 - Exclude activities from the Hammerhead, Garmin and Strava APIs that cannot be parsed or lack location data, instead of retrying on each start. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
 - Show all years of the week nearest to the pointer in the cumulative per year plot. Highlight years via the legend, Ctrl-click for several. ([GH-537](https://github.com/martin-ueding/geo-activity-playground/issues/537))
+- Filter activities with a single text query like `kind:Ride distance:>50`, edited as chips with suggestions. Open the same filter on other pages.
+- Turn favorite searches and the kinds that count toward explorer tiles into smart collections. Back up the database, this cannot be reverted.
 
 Fixed:
 
@@ -39,6 +45,7 @@ Fixed:
 - Keep the search page working after deleting equipment or a tag that a stored search refers to. ([GH-543](https://github.com/martin-ueding/geo-activity-playground/issues/543))
 - Apply the dark theme before the first paint, so that page navigation no longer flashes white. ([GH-539](https://github.com/martin-ueding/geo-activity-playground/issues/539))
 - Read heart rate and cadence from GPX files with nonstandard extension namespaces, as written by FitoTrack. Existing activities are re-read on the next scan. ([GH-535](https://github.com/martin-ueding/geo-activity-playground/issues/535))
+- Take `_` and `%` literally when filtering by name, and distinguish upper and lower case in case-sensitive searches.
 
 ## Version 1.57.0 — 2026-10-11
 
