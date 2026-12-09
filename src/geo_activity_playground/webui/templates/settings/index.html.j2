@@ -12,47 +12,17 @@
 <p>{{ _('Use the navigation menu to access different configuration sections. Here\'s a quick overview of what you can customize:') }}</p>
 
 <div class="row row-cols-1 row-cols-md-2 g-3 mt-2">
+    {% for group in settings_nav %}
     <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>🔗 {{ _('Data Sources') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Connect to Strava API or configure how metadata is extracted from your activity files.') }}</p>
+        <div class="p-3 bg-body-tertiary rounded h-100">
+            <h5>{{ group.group }}</h5>
+            <ul class="list-unstyled mb-0">
+                {% for item in group.entries %}
+                <li><span class="me-2">{{ item.icon }}</span><a href="{{ url_for(item.endpoint) }}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
         </div>
     </div>
-    <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>🎨 {{ _('Display') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Customize color schemes, map tile sources, and share picture settings.') }}</p>
-        </div>
-    </div>
-    <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>❤️ {{ _('Personal') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Set up heart rate zones based on your personal data.') }}</p>
-        </div>
-    </div>
-    <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>🚲 {{ _('Management') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Manage your equipment, activity kinds, and tags.') }}</p>
-        </div>
-    </div>
-    <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>🔒 {{ _('Privacy & Processing') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Define privacy zones and configure track segmentation.') }}</p>
-        </div>
-    </div>
-    <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>🔑 {{ _('Advanced') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Admin password and custom plot builder.') }}</p>
-        </div>
-    </div>
-    <div class="col">
-        <div class="p-3 bg-body-tertiary rounded">
-            <h5>🛠️ {{ _('System') }}</h5>
-            <p class="mb-0 small text-muted">{{ _('Technical maintenance and data re-indexing.') }}</p>
-        </div>
-    </div>
+    {% endfor %}
 </div>
 {% endblock %}
