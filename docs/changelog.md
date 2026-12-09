@@ -46,6 +46,7 @@ Fixed:
 - Apply the dark theme before the first paint, so that page navigation no longer flashes white. ([GH-539](https://github.com/martin-ueding/geo-activity-playground/issues/539))
 - Read heart rate and cadence from GPX files with nonstandard extension namespaces, as written by FitoTrack. Existing activities are re-read on the next scan. ([GH-535](https://github.com/martin-ueding/geo-activity-playground/issues/535))
 - Take `_` and `%` literally when filtering by name, and distinguish upper and lower case in case-sensitive searches.
+- Move the share picture settings to the “Display” section. List the same sections on the settings overview as in the sidebar. ([GH-534](https://github.com/martin-ueding/geo-activity-playground/issues/534))
 
 ## Version 1.57.0 — 2026-10-11
 
