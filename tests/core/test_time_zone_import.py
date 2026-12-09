@@ -3,6 +3,7 @@ import pathlib
 import zoneinfo
 
 import pytest
+
 from geo_activity_playground.core.datamodel import Kind
 from geo_activity_playground.core.time_conversion import sanitize_datetime
 from geo_activity_playground.importers import activity_parsers
