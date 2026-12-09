@@ -6,7 +6,7 @@
 
 {% if not zoom_level_not_generated %}
 <div class="mb-3">
-    {% include "search_form.html.j2" %}
+    {% include "query_form.html.j2" %}
 </div>
 {% endif %}
 
@@ -58,6 +58,7 @@
         </div>
         <p id="cluster-history-status" class="text-muted small mb-2"></p>
         <div id="explorer-map" class="mb-1" style="height: min(800px, calc(100vh - 300px));"></div>
+        <p class="text-body-secondary small mb-2">{{ _('Right-click or long-press on the map to filter for activities near that point.') }}</p>
         <p class="mb-2">{{ _('Download tiles in visible area:') }}</p>
         {% set download_groups = [
             (_('Explored'), 'explored', mkgmap_available),
@@ -83,7 +84,8 @@
         </div>
         <script type="module">
             import { initExplorerMap } from '/static/dist/server-side-explorer.js';
-            initExplorerMap({
+            import { add_search_near_point } from '/static/dist/map-layers.js';
+            const map = initExplorerMap({
                 centerLatitude: {{ center.latitude }},
                 centerLongitude: {{ center.longitude }},
                 zoom: {{ zoom }},
@@ -93,6 +95,12 @@
                 bbox: {{ center.bbox | safe }},
                 {% endif %}
                 searchQuery: '{{ base_query_str|safe }}' || null
+            });
+            add_search_near_point(map, {
+                searchUrl: {{ url_for('search.index')|tojson }},
+                searchQuery: {{ base_query_str|tojson }},
+                searchLabel: {{ _('Search activities within {radius}')|tojson }},
+                filterLabel: {{ _('Filter this map')|tojson }},
             });
         </script>
     </div>

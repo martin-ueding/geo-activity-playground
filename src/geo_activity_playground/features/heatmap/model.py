@@ -15,7 +15,8 @@ class HeatmapTileCache(DB.Model):
             "zoom",
             "tile_x",
             "tile_y",
-            "search_query_id",
+            "collection_id",
+            "dimension",
         ),
         sa.Index(
             "idx_heatmap_tile_cache_num_activities",
@@ -25,7 +26,8 @@ class HeatmapTileCache(DB.Model):
             "zoom",
             "tile_x",
             "tile_y",
-            "search_query_id",
+            "collection_id",
+            "dimension",
             name="uq_heatmap_tile_cache_tile_query",
         ),
     )
@@ -34,10 +36,17 @@ class HeatmapTileCache(DB.Model):
     zoom: Mapped[int] = mapped_column(sa.Integer, nullable=False)
     tile_x: Mapped[int] = mapped_column(sa.Integer, nullable=False)
     tile_y: Mapped[int] = mapped_column(sa.Integer, nullable=False)
-    search_query_id: Mapped[int | None] = mapped_column(
-        ForeignKey("stored_search_queries.id", name="heatmap_cache_search_query_id"),
+    collection_id: Mapped[int | None] = mapped_column(
+        ForeignKey("smart_collections.id", name="heatmap_cache_collection_id"),
         nullable=True,
         index=True,
+    )
+    # The dimension that the layers belong to, and the weights with which each of the
+    # included activities has been painted into them. Both are missing if there is
+    # only the layer with the number of activities.
+    dimension: Mapped[str | None] = mapped_column(sa.String, nullable=True)
+    weights: Mapped[dict[str, dict[str, float]] | None] = mapped_column(
+        sa.JSON(none_as_null=True), nullable=True
     )
     counts: Mapped[bytes] = mapped_column(sa.LargeBinary, nullable=False)
     included_activity_ids: Mapped[list[int]] = mapped_column(sa.JSON, nullable=False)

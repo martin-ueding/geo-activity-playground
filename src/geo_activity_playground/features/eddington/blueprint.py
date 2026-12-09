@@ -7,7 +7,6 @@ from flask import Blueprint, Request, render_template, request
 from flask.typing import ResponseReturnValue
 from flask_babel import gettext as _
 
-from ...core.meta_search import apply_search_filter
 from ...webui.authenticator import Authenticator
 from ...webui.columns import ColumnDescription, column_distance, column_elevation_gain
 from ...webui.plot_util import to_vega
@@ -50,17 +49,13 @@ def _render_eddington_template(
     display_name = str(column.display_name)
     divisor = int(request.args.get("eddington_divisor") or divisor_values_avail[0])
 
-    primitives, search_vars = search_context(authenticator)
+    query, search_vars = search_context(authenticator)
 
-    activities = (
-        apply_search_filter(primitives)
-        .dropna(subset=["start_local", column_name])
-        .copy()
-    )
-
-    assert len(activities) > 0, (
-        "The filter has selected zero elements, that cannot work here."
-    )
+    activities = query.activities()
+    if len(activities):
+        activities = activities.dropna(subset=["start_local", column_name]).copy()
+    if not len(activities):
+        return render_template("search/no-results.html.j2", **search_vars)
 
     en_per_day, eddington_df_per_day = _get_values_per_group(
         activities.groupby("date"), column_name, divisor

@@ -1,0 +1,11 @@
+{% extends "page.html.j2" %}
+
+{% block container %}
+
+<div class="mb-3">
+    {% include "query_form.html.j2" %}
+</div>
+
+<div class="alert alert-info">{{ _('No activities match the filter.') }}</div>
+
+{% endblock %}

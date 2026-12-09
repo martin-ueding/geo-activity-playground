@@ -9,7 +9,7 @@
 </p>
 
 <div class="mb-3">
-    {% include "search_form.html.j2" %}
+    {% include "query_form.html.j2" %}
 </div>
 
 {% if places %}
@@ -76,9 +76,9 @@
             <tr>
                 <td>{{ place.name }}</td>
                 <td>
-                    <a href="{{ url_for('search.index', start_place=place.id) }}">{{ _('Starting here') }}</a> ·
-                    <a href="{{ url_for('search.index', end_place=place.id) }}">{{ _('Ending here') }}</a> ·
-                    <a href="{{ url_for('search.index', stop_place=place.id) }}">{{ _('Visiting') }}</a>
+                    <a href="{{ url_for('search.index', q='start:#%d' % place.id) }}">{{ _('Starting here') }}</a> ·
+                    <a href="{{ url_for('search.index', q='end:#%d' % place.id) }}">{{ _('Ending here') }}</a> ·
+                    <a href="{{ url_for('search.index', q='stop:#%d' % place.id) }}">{{ _('Visiting') }}</a>
                 </td>
             </tr>
             {% endfor %}

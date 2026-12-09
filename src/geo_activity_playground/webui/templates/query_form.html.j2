@@ -1,0 +1,94 @@
+{% set explorer = namespace(pages=[]) %}
+{% for zoom in explorer_zoom_levels %}
+{% set explorer.pages = explorer.pages + [(explorer_zoom_level_label(zoom), url_for('explorer.server_side', zoom=zoom))] %}
+{% endfor %}
+{% set query_pages = [
+    (_('Table'), url_for('search.index')),
+    (_('Map'), url_for('search.map_view')),
+    (_('Heatmap'), url_for('heatmap.index')),
+] + explorer.pages + [
+    (_('Summary Statistics'), url_for('summary.index')),
+    (_('Hall of Fame'), url_for('hall_of_fame.index')),
+    (_('Eddington Number'), url_for('eddington.distance')),
+    (_('Elevation Eddington Number'), url_for('eddington.elevation_gain')),
+    (_('Places'), url_for('places.index')),
+] %}
+<form method="get">
+    {% include "query_bar.html.j2" %}
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">{{ _('Filter') }}</button>
+        <a class="btn btn-outline-danger" href="?{{ view|urlencode }}">{{ _('Reset') }}</a>
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="collapse"
+            data-bs-target="#query-text-collapse" aria-expanded="false" aria-controls="query-text-collapse">
+            {{ _('Edit as text') }}
+        </button>
+        {% if query_collection %}
+        <a class="btn btn-outline-secondary" href="{{ url_for('collections.index') }}">★ {{ query_collection.name }}</a>
+        {% elif query_text and not query_errors %}
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                data-bs-auto-close="outside" aria-expanded="false">
+                ☆ {{ _('Save as collection') }}
+            </button>
+            <div class="dropdown-menu p-2">
+                <div class="input-group flex-nowrap" style="width: min(20rem, 80vw);">
+                    <input type="text" class="form-control" name="name" form="save-collection" required
+                        placeholder="{{ _('Name') }}" aria-label="{{ _('Name') }}" autocomplete="off">
+                    <button type="submit" class="btn btn-primary" form="save-collection">{{ _('Save') }}</button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% if smart_collections or recent_queries %}
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                {{ _('Saved filters') }}
+            </button>
+            <ul class="dropdown-menu query-saved">
+                {% if smart_collections %}
+                <li><h6 class="dropdown-header">{{ _('Smart collections') }}</h6></li>
+                {% for name, text in smart_collections %}
+                <li><a class="dropdown-item" href="?{{ dict(view, q=text)|urlencode }}" title="{{ text }}">{{ name }}</a></li>
+                {% endfor %}
+                {% endif %}
+                {% if recent_queries %}
+                <li><h6 class="dropdown-header">{{ _('Last queries') }}</h6></li>
+                {% for text in recent_queries %}
+                <li><a class="dropdown-item font-monospace" href="?{{ dict(view, q=text)|urlencode }}">{{ text }}</a></li>
+                {% endfor %}
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+        {% if base_query_str %}
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                {{ _('Open in') }}
+            </button>
+            <ul class="dropdown-menu">
+                {% for label, url in query_pages if url != request.script_root + request.path %}
+                <li><a class="dropdown-item" href="{{ url }}?{{ base_query_str }}">{{ label }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {% if dimensions %}
+        <div class="input-group w-auto ms-md-auto">
+            <label class="input-group-text" for="color-by">{{ _('Color by') }}</label>
+            <select class="form-select" name="color" id="color-by" onchange="this.form.requestSubmit()">
+                <option value="">–</option>
+                {% for dimension in dimensions %}
+                <option value="{{ dimension.key }}" {{ 'selected' if dimension.key == view.get('color') }}>{{ dimension.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+    </div>
+</form>
+
+<form method="post" id="save-collection"
+    action="{{ url_for('collections.save', redirect=request.script_root + request.path) }}">
+    <input type="hidden" name="q" value="{{ query_text }}">
+</form>

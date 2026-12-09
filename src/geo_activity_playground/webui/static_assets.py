@@ -16,6 +16,7 @@ REQUIRED_ASSETS = [
     "app.css",
     "app.js",
     "map-layers.js",
+    "query-bar.js",
     "server-side-explorer.js",
 ]
 

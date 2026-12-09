@@ -10,7 +10,11 @@ import sqlalchemy as sa
 from tqdm import tqdm
 
 from ...core.datamodel import DB, UiConfig
-from ...core.tile_visits import get_tile_history_df, get_visited_tiles
+from ...core.tile_visits import (
+    get_tile_history_df,
+    get_visited_tiles,
+    rebuild_tile_visits_from_activity_tiles,
+)
 from ...core.tiles import adjacent_to
 from .model import (
     ClusterHistoryEvent,
@@ -225,6 +229,17 @@ def mark_cluster_history_stale(zooms: Iterable[int]) -> None:
         else:
             status.stale = True
     DB.session.commit()
+
+
+def rebuild_explorer_state(zooms: Iterable[int]) -> None:
+    """Apply a change of the activities that count for explorer tiles.
+
+    The history is only flagged, because replaying it is expensive.
+    """
+    rebuild_tile_visits_from_activity_tiles()
+    for zoom in zooms:
+        compute_current_state_for_zoom(zoom)
+    mark_cluster_history_stale(zooms)
 
 
 def is_cluster_history_stale(zoom: int) -> bool:

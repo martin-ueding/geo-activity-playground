@@ -55,7 +55,7 @@
             attribution: '{{ map_tile_attribution|safe }}',
             baseLayer: 'Color',
             overlay: null,
-            searchQuery: '{{ base_query_str if base_query_str is defined else "" }}' || null
+            searchQuery: {{ (base_query_str if base_query_str is defined else "")|tojson }} || null
         })
 
         if (!geojson) {

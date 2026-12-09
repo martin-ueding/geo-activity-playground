@@ -1,31 +1,25 @@
+import dataclasses
 import datetime
 import math
-import urllib.parse
 
 import geojson
 import sqlalchemy
-from flask import Blueprint, Response, redirect, render_template, request
+from flask import Blueprint, Response, jsonify, render_template, request
 from flask.typing import ResponseReturnValue
 from matplotlib import colormaps
 from matplotlib.colors import to_hex
 
 from ...core.activities import make_track_feature
+from ...core.activity_dimensions import activity_color
+from ...core.activity_query import suggest_values
 from ...core.config import ConfigAccessor
 from ...core.datamodel import (
     DB,
     Activity,
-    StoredSearchQuery,
     apply_privacy_zones_to_tracks_if_enabled,
 )
-from ...core.meta_search import (
-    apply_search_filter,
-    parse_search_params,
-    primitives_to_json,
-    register_search_query,
-)
-from ...features.heatmap.cache import delete_heatmap_cache_for_query
-from ..authenticator import Authenticator, needs_authentication
-from ..search_context import search_context
+from ..authenticator import Authenticator
+from ..search_context import dimension_from_request, query_from_request, search_context
 
 
 def make_search_blueprint(
@@ -36,9 +30,9 @@ def make_search_blueprint(
 
     @blueprint.route("/")
     def index():
-        primitives, search_vars = search_context(authenticator)
+        query, search_vars = search_context(authenticator)
 
-        activities = apply_search_filter(primitives)
+        activities = query.sorted_activities()
         total = len(activities)
         elapsed_seconds = (
             activities["elapsed_time"].dt.total_seconds().fillna(0).sum()
@@ -55,7 +49,7 @@ def make_search_blueprint(
 
         return render_template(
             "search/index.html.j2",
-            activities=reversed(list(activities.iterrows())),
+            activities=activities.iterrows(),
             total=total,
             total_elapsed_time=total_elapsed_time,
             total_distance_km=total_distance_km,
@@ -65,17 +59,16 @@ def make_search_blueprint(
 
     @blueprint.route("/map")
     def map_view():
-        primitives, search_vars = search_context(authenticator)
+        query, search_vars = search_context(authenticator, colorable=True)
         per_page = config_accessor.ui().search_map_tiles_per_page
         page = max(1, int(request.args.get("page", 1)))
 
-        activities = apply_search_filter(primitives)
+        activities = query.sorted_activities()
         total = len(activities)
         total_pages = math.ceil(total / per_page) if total else 1
         page = min(page, total_pages) if total_pages else 1
         slice_start = (page - 1) * per_page
-        newest_first = activities.iloc[::-1]
-        page_df = newest_first.iloc[slice_start : slice_start + per_page]
+        page_df = activities.iloc[slice_start : slice_start + per_page]
         activities_page = list(page_df.iterrows())
 
         pagination_first = (page - 1) * per_page + 1 if total else 0
@@ -111,13 +104,25 @@ def make_search_blueprint(
 
     @blueprint.route("/map/aggregate.geojson")
     def map_aggregate_geojson() -> ResponseReturnValue:
-        primitives = parse_search_params(request.args)
-        activities = apply_search_filter(primitives).iloc[::-1]
-        activity_ids = activities["id"].head(aggregate_map_activity_cap).tolist()
+        query = query_from_request()
+        activities = query.sorted_activities()
+        activity_ids = (
+            activities["id"].head(aggregate_map_activity_cap).tolist()
+            if len(activities)
+            else []
+        )
         rank = {activity_id: i for i, activity_id in enumerate(activity_ids)}
         ui_config = config_accessor.ui()
         features = []
-        cmap = colormaps["Dark2"]
+        if dimension := dimension_from_request():
+            coloring = dimension.coloring(query.activity_ids())
+            colors = {
+                id: activity_color(coloring, weights)
+                for id, weights in dimension.weights(activity_ids).items()
+            }
+        else:
+            cmap = colormaps["Dark2"]
+            colors = {id: to_hex(cmap(rank[id] % 8)) for id in activity_ids}
         for activity in sorted(
             DB.session.scalars(
                 sqlalchemy.select(Activity).where(Activity.id.in_(activity_ids))
@@ -131,7 +136,7 @@ def make_search_blueprint(
                 time_series,
                 activity_id=activity.id,
                 activity_name=activity.name,
-                color=to_hex(cmap(rank[activity.id] % 8)),
+                color=colors[activity.id],
             )
             if feature:
                 features.append(feature)
@@ -140,51 +145,11 @@ def make_search_blueprint(
             mimetype="application/json",
         )
 
-    @blueprint.route("/save-search-query", methods=["POST"])
-    @needs_authentication(authenticator)
-    def save_search_query():
-        primitives = parse_search_params(request.args)
-        query_json = primitives_to_json(primitives)
-
-        # Find the stored query and mark it as favorite
-        stored = DB.session.scalars(
-            sqlalchemy.select(StoredSearchQuery).where(
-                StoredSearchQuery.query_json == query_json
-            )
-        ).first()
-
-        if stored:
-            stored.is_favorite = True
-            DB.session.commit()
-        else:
-            # Register as new favorite
-            stored = register_search_query(primitives)
-            if stored:
-                stored.is_favorite = True
-                DB.session.commit()
-
-        return redirect(urllib.parse.unquote_plus(request.args["redirect"]))
-
-    @blueprint.route("/delete-search-query", methods=["POST"])
-    @needs_authentication(authenticator)
-    def delete_search_query():
-        primitives = parse_search_params(request.args)
-        query_json = primitives_to_json(primitives)
-
-        # Find the stored query and unmark it as favorite
-        stored = DB.session.scalars(
-            sqlalchemy.select(StoredSearchQuery).where(
-                StoredSearchQuery.query_json == query_json
-            )
-        ).first()
-
-        if stored:
-            stored.is_favorite = False
-            DB.session.commit()
-            # Only favorited queries are heatmap-cacheable, so un-favoriting
-            # orphans any cached tiles for this query; clean them up here.
-            delete_heatmap_cache_for_query(stored.id)
-
-        return redirect(urllib.parse.unquote_plus(request.args["redirect"]))
+    @blueprint.route("/query/suggest")
+    def query_suggest() -> ResponseReturnValue:
+        suggestions = suggest_values(
+            request.args.get("key", ""), request.args.get("prefix", "")
+        )
+        return jsonify([dataclasses.asdict(suggestion) for suggestion in suggestions])
 
     return blueprint

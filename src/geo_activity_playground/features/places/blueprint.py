@@ -8,7 +8,6 @@ from flask.typing import ResponseReturnValue
 from flask_babel import gettext as _
 
 from ...core.datamodel import DB, Activity
-from ...core.meta_search import activity_ids_for_search
 from ...webui.authenticator import Authenticator, needs_authentication
 from ...webui.flasher import Flasher, FlashTypes
 from ...webui.search_context import search_context
@@ -23,8 +22,8 @@ def make_places_blueprint(authenticator: Authenticator, flasher: Flasher) -> Blu
 
     @blueprint.route("/")
     def index() -> ResponseReturnValue:
-        primitives, search_vars = search_context(authenticator)
-        legs = count_legs(activity_ids_for_search(primitives))
+        query, search_vars = search_context(authenticator)
+        legs = count_legs(query.activity_ids())
         places = _load_places()
         names = {place.id: place.name for place in places}
         return render_template(

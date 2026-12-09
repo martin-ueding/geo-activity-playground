@@ -4,16 +4,13 @@ import shutil
 import sqlalchemy
 from flask import Flask
 
+from geo_activity_playground.core.activity_query import ActivityQuery
 from geo_activity_playground.core.config import ConfigAccessor
 from geo_activity_playground.core.datamodel import (
     DB,
     Activity,
     get_or_make_kind,
     materialize_metadata,
-)
-from geo_activity_playground.core.meta_search import (
-    activity_ids_for_search,
-    register_search_query,
 )
 from geo_activity_playground.features.activity.blueprint import apply_metadata
 from geo_activity_playground.features.directory_import.importer import (
@@ -170,16 +167,13 @@ def test_import_records_recording_device(seeded_app: Flask, seeded_client) -> No
 
 def test_search_filters_by_recording_device(seeded_app: Flask, seeded_client) -> None:
     with seeded_app.app_context():
-        matching = activity_ids_for_search({"device": ["OpenTracks"]})
+        matching = ActivityQuery.parse("device:OpenTracks").activity_ids()
         gpx_ids = set(
             DB.session.scalars(
                 DB.select(Activity.id).where(Activity.path.endswith(".gpx"))
             )
         )
-        description = str(register_search_query({"device": ["OpenTracks"]}))
     assert matching == gpx_ids
-    assert description == 'device is "OpenTracks"'
 
-    page = seeded_client.get("/search/?device=OpenTracks").data.decode()
-    assert 'value="garmin venusq"' in page
-    assert 'value="OpenTracks" id="device_' in page
+    suggestions = seeded_client.get("/search/query/suggest?key=device").json
+    assert {s["value"] for s in suggestions} == {"garmin venusq", "OpenTracks"}

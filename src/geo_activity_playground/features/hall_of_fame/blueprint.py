@@ -11,7 +11,6 @@ from ...core.datamodel import (
     get_activity_by_id,
     get_time_series,
 )
-from ...core.meta_search import apply_search_filter
 from ...webui.authenticator import Authenticator
 from ...webui.search_context import search_context
 
@@ -27,10 +26,11 @@ def make_hall_of_fame_blueprint(
     @blueprint.route("/")
     def index() -> str:
         config = config_accessor.ui()
-        primitives, search_vars = search_context(authenticator)
+        query, search_vars = search_context(authenticator)
 
-        activities = apply_search_filter(primitives)
-        df = activities
+        df = query.activities()
+        if not len(df):
+            return render_template("search/no-results.html.j2", **search_vars)
 
         nominations = nominate_activities(df)
 

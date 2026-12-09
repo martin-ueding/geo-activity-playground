@@ -3,13 +3,17 @@ import collections
 import sqlalchemy
 from flask import Flask
 
+from geo_activity_playground.core.activity_query import ActivityQuery
 from geo_activity_playground.core.datamodel import DB, Activity
-from geo_activity_playground.core.meta_search import activity_ids_for_search
 from geo_activity_playground.features.places.blueprint import (
     _components,
     _undirected_edges,
 )
 from geo_activity_playground.features.places.model import Place, Stay, StayKind
+
+
+def _ids(text: str) -> frozenset[int] | None:
+    return ActivityQuery.parse(text).activity_ids()
 
 
 def _first_start(app: Flask) -> tuple[int, float, float]:
@@ -45,10 +49,10 @@ def test_place_lifecycle(seeded_app: Flask, seeded_client) -> None:
         place = DB.session.scalar(sqlalchemy.select(Place))
         assert place is not None
         place_id = place.id
-        assert activity_id in activity_ids_for_search({"start_place": place_id})
-        assert activity_id in activity_ids_for_search({"stop_place": place_id})
+        assert activity_id in _ids(f"start:#{place_id}")
+        assert activity_id in _ids("stop:Home")
 
-    response = seeded_client.get(f"/places/?start_place={place_id}")
+    response = seeded_client.get(f"/places/?q=start:%23{place_id}")
     assert response.status_code == 200
     assert "Home" in response.text
 
@@ -58,7 +62,7 @@ def test_place_lifecycle(seeded_app: Flask, seeded_client) -> None:
     )
     assert response.status_code == 302
     with seeded_app.app_context():
-        assert activity_ids_for_search({"start_place": place_id}) == set()
+        assert _ids(f"start:#{place_id}") == set()
 
     response = seeded_client.post(f"/places/{place_id}/delete")
     assert response.status_code == 302

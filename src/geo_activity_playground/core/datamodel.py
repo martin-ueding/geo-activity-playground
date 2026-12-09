@@ -1,9 +1,8 @@
 import datetime
-import json
 import logging
 import pathlib
 import zoneinfo
-from typing import Optional, TypedDict
+from typing import TYPE_CHECKING, Optional, TypedDict
 
 import numpy as np
 import pandas as pd
@@ -19,6 +18,9 @@ from .paths import (
     activity_extracted_meta_dir,
     activity_extracted_time_series_dir,
 )
+
+if TYPE_CHECKING:
+    from .activity_query import ActivityQuery
 
 logger = logging.getLogger(__name__)
 
@@ -424,9 +426,13 @@ def get_time_series(id: int) -> pd.DataFrame:
     return get_activity_by_id(id).time_series
 
 
-def query_activity_meta(clauses: list | None = None) -> pd.DataFrame:
+def query_activity_meta(
+    clauses: list | None = None, order: list | None = None
+) -> pd.DataFrame:
     if clauses is None:
         clauses = []
+    if order is None:
+        order = [Activity.start]
     rows = DB.session.execute(
         sqlalchemy.select(
             Activity.id,
@@ -454,7 +460,7 @@ def query_activity_meta(clauses: list | None = None) -> pd.DataFrame:
         .join(Activity.equipment)
         .join(Activity.kind)
         .where(*clauses)
-        .order_by(Activity.start)
+        .order_by(*order)
     ).all()
     df = pd.DataFrame(rows)
 
@@ -465,6 +471,7 @@ def query_activity_meta(clauses: list | None = None) -> pd.DataFrame:
         # random.shuffle(start)
         # df["start"] = pd.Series(start)
         df["elapsed_time"] = pd.to_timedelta(df["elapsed_time"])
+        df["moving_time"] = pd.to_timedelta(df["moving_time"])
 
         start_local = []
         for start, iana_timezone in zip(df["start"], df["iana_timezone"]):
@@ -742,80 +749,28 @@ class StoredSearchQuery(DB.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     query_json: Mapped[str] = mapped_column(sa.Text, nullable=False, unique=True)
-    is_favorite: Mapped[bool] = mapped_column(sa.Boolean, default=False, nullable=False)
     last_used: Mapped[datetime.datetime] = mapped_column(sa.DateTime, nullable=False)
 
     def __str__(self) -> str:
-        data = json.loads(self.query_json)
-        bits = []
+        from .activity_query import ActivityQuery
 
-        if data.get("name"):
-            bits.append(f'name is "{data["name"]}"')
+        return str(ActivityQuery.from_json(self.query_json))
 
-        if equipment_names := [
-            equipment.name
-            for eid in data.get("equipment", [])
-            if (equipment := DB.session.get(Equipment, eid))
-        ]:
-            bits.append(
-                "equipment is " + (" or ".join(f'"{name}"' for name in equipment_names))
-            )
 
-        if kind_names := [
-            kind.name
-            for kid in data.get("kind", [])
-            if (kind := DB.session.get(Kind, kid))
-        ]:
-            bits.append("kind is " + (" or ".join(f'"{name}"' for name in kind_names)))
+class SmartCollection(DB.Model):
+    """Named query; its activities are determined anew on each use."""
 
-        if devices := data.get("device", []):
-            bits.append("device is " + (" or ".join(f'"{name}"' for name in devices)))
+    __tablename__ = "smart_collections"
 
-        if tag_names := [
-            tag.tag for tid in data.get("tag", []) if (tag := DB.session.get(Tag, tid))
-        ]:
-            bits.append("tag is " + (" or ".join(f'"{name}"' for name in tag_names)))
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(sa.String, nullable=False, unique=True)
+    query_json: Mapped[str] = mapped_column(sa.Text, nullable=False, unique=True)
 
-        if tag_names := [
-            tag.tag
-            for tid in data.get("tag_exclude", [])
-            if (tag := DB.session.get(Tag, tid))
-        ]:
-            bits.append(
-                "tag is not " + (" or ".join(f'"{name}"' for name in tag_names))
-            )
+    @property
+    def activity_query(self) -> "ActivityQuery":
+        from .activity_query import ActivityQuery
 
-        if data.get("start_begin"):
-            bits.append(f"after {data['start_begin']}")
-
-        if data.get("start_end"):
-            bits.append(f"until {data['start_end']}")
-
-        if data.get("distance_km_min"):
-            bits.append(f"at least {data['distance_km_min']} km")
-
-        if data.get("distance_km_max"):
-            bits.append(f"at most {data['distance_km_max']} km")
-
-        from ..features.places.model import Place
-
-        for key, description in [
-            ("start_place", "starts at"),
-            ("end_place", "ends at"),
-            ("stop_place", "stops at"),
-        ]:
-            if data.get(key) is not None and (
-                place := DB.session.get(Place, data[key])
-            ):
-                bits.append(f'{description} "{place.name}"')
-
-        return " and ".join(bits)
-
-    def to_url_str(self) -> str:
-        """Convert the stored query to a URL query string."""
-        from .meta_search import primitives_to_url_str
-
-        return primitives_to_url_str(json.loads(self.query_json))
+        return ActivityQuery.from_json(self.query_json)
 
 
 class HeartRateConfig(DB.Model):
@@ -929,15 +884,12 @@ class UiConfig(DB.Model):
     count_inaccessible_in_cluster: Mapped[bool] = mapped_column(
         sa.Boolean, nullable=False, default=False, server_default=sa.false()
     )
-    explorer_filter_json: Mapped[str] = mapped_column(
-        sa.Text, nullable=False, default="{}", server_default="{}"
+    explorer_collection_id: Mapped[int | None] = mapped_column(
+        sa.ForeignKey("smart_collections.id", name="config_ui_explorer_collection_id"),
+        nullable=True,
     )
-    """Search primitives deciding which activities count for explorer tiles.
-
-    An empty object counts every activity. This replaces the former
-    ``Kind.consider_for_achievements`` flag, which had to be applied while
-    building the tile visits and could therefore not be varied afterwards.
-    """
+    explorer_collection: Mapped[SmartCollection | None] = relationship()
+    """Activities that count for explorer tiles; all of them if there is none."""
     show_progress_markers: Mapped[bool] = mapped_column(
         sa.Boolean, nullable=False, default=True
     )

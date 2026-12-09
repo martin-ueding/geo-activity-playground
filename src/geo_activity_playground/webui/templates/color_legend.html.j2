@@ -1,0 +1,22 @@
+{# Legend of `coloring`; the categories narrow the filter down when there are several. #}
+{% if coloring %}
+<div class="color-legend mb-2">
+    {% if coloring.categories is defined %}
+    {% for category in coloring.categories %}
+    <span class="color-legend-item">
+        <span class="color-legend-swatch" style="background: {{ category.color }};"></span>
+        {% if category.term and coloring.categories|length > 1 %}
+        <a class="link-body-emphasis" href="?{{ dict(view, q=(query_text ~ ' ' ~ category.term)|trim)|urlencode }}">{{ category.label }}</a>
+        {% else %}
+        {{ category.label }}
+        {% endif %}
+        <span class="text-body-secondary">{{ category.count }}</span>
+    </span>
+    {% endfor %}
+    {% else %}
+    <span>{{ coloring.low_label }}</span>
+    <span class="color-legend-gradient" style="background: linear-gradient(to right, {{ coloring.stops|join(', ') }});"></span>
+    <span>{{ coloring.high_label }}</span>
+    {% endif %}
+</div>
+{% endif %}

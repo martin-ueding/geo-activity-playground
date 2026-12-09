@@ -17,6 +17,7 @@ export default defineConfig({
           "frontend/src/server-side-explorer.js",
         ),
         "activity-trim": resolve(__dirname, "frontend/src/activity-trim.js"),
+        "query-bar": resolve(__dirname, "frontend/src/query-bar.js"),
       },
       // Entries' exports are consumed by inline `<script type="module">import
       // ... from '/static/dist/...'</script>` blocks in Jinja templates,

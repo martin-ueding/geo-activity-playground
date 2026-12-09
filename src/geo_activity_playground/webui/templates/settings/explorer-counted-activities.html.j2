@@ -7,20 +7,20 @@
 {% block settings_content %}
 <h1 class="mb-3">{{ _('Counted Activities') }}</h1>
 
-<p>{{ _('Only the selected kinds count toward explorer tiles, clusters and squares. Leave everything unselected to count every activity. This is where you exclude the kinds you were not moving under your own power, such as car or train rides.') }}</p>
+<p>{{ _('Only the activities in the selected smart collection count toward explorer tiles, clusters and squares. This is where you leave out activities that you did not do under your own power, such as car or train rides.') }}</p>
 
-<p>⚠️ {{ _('A kind that you add later is not selected automatically, so its activities will not count until you come back here and select it.') }}</p>
+<p>{{ _('Create the collection by filtering your activities, e.g. with %(example)s, and saving the filter as a collection.', example='<code>-kind:Car,Train</code>'|safe) }} <a href="{{ url_for('search.index') }}">{{ _('Filter activities') }}</a></p>
 
 <form method="POST" action="{{ url_for('.explorer_filter') }}">
-    {% for kind_id, kind_name, selected in kinds %}
-    <div class="form-check">
-        <input class="form-check-input" type="checkbox" id="kind-{{ kind_id }}" name="kind" value="{{ kind_id }}"
-            {{ 'checked' if selected else '' }} />
-        <label class="form-check-label" for="kind-{{ kind_id }}">{{ kind_name }}</label>
-    </div>
-    {% endfor %}
+    <label class="form-label" for="collection">{{ _('Counted Activities') }}</label>
+    <select class="form-select" id="collection" name="collection">
+        <option value="">{{ _('All activities') }}</option>
+        {% for collection in collections %}
+        <option value="{{ collection.id }}" {{ 'selected' if collection.id == selected_id else '' }}>{{ collection.name }}</option>
+        {% endfor %}
+    </select>
     <button type="submit" class="btn btn-primary mt-3">{{ _('Save') }}</button>
 </form>
 
-<p class="mt-3 text-body-secondary">{{ _('Changing this rebuilds the tile visits from the stored activity tiles. Nothing is re-imported, but it takes a moment.') }}</p>
+<p class="mt-3 text-body-secondary">{{ _('Saving rebuilds the tile visits from the stored activity tiles. Nothing is re-imported, but it takes a moment. Save again if activities have entered or left the collection because you edited them.') }}</p>
 {% endblock %}

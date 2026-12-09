@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 21:14+0100\n"
+"POT-Creation-Date: 2026-12-09 20:06+0100\n"
 "PO-Revision-Date: 2025-12-06 21:30+0100\n"
 "Last-Translator: \n"
 "Language: de\n"
@@ -16,6 +16,498 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:157
+msgid "Other"
+msgstr "Sonstige"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:159
+msgid "None"
+msgstr "Keine Angabe"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:331
+msgid "Spring"
+msgstr "Frühling"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:331
+msgid "Summer"
+msgstr "Sommer"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:331
+msgid "Autumn"
+msgstr "Herbst"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:331
+msgid "Winter"
+msgstr "Winter"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:353
+#: src/geo_activity_playground/core/activity_query.py:150
+#: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:63
+#: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:33
+#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:68
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:17
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:580
+#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:49
+#: src/geo_activity_playground/features/equipment/blueprint.py:275
+#: src/geo_activity_playground/features/equipment/blueprint.py:281
+#: src/geo_activity_playground/features/equipment/blueprint.py:296
+#: src/geo_activity_playground/features/equipment/blueprint.py:300
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:70
+#: src/geo_activity_playground/features/sharepic/render.py:39
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:201
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:213
+#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:59
+#: src/geo_activity_playground/features/summary/plots.py:25
+#: src/geo_activity_playground/features/summary/plots.py:28
+#: src/geo_activity_playground/webui/blueprints/entry_views.py:118
+#: src/geo_activity_playground/webui/blueprints/entry_views.py:121
+#: src/geo_activity_playground/webui/columns.py:122
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:59
+msgid "Kind"
+msgstr "Art"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:359
+#: src/geo_activity_playground/core/activity_query.py:158
+#: src/geo_activity_playground/features/activity/blueprint.py:759
+#: src/geo_activity_playground/features/activity/blueprint.py:762
+#: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:73
+#: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:42
+#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:67
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:22
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:579
+#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:48
+#: src/geo_activity_playground/features/equipment/blueprint.py:149
+#: src/geo_activity_playground/features/equipment/blueprint.py:165
+#: src/geo_activity_playground/features/equipment/blueprint.py:377
+#: src/geo_activity_playground/features/equipment/blueprint.py:380
+#: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:6
+#: src/geo_activity_playground/features/equipment/templates/equipment/index.html.j2:6
+#: src/geo_activity_playground/features/equipment/templates/equipment/show.html.j2:6
+#: src/geo_activity_playground/features/maintenance/blueprint.py:59
+#: src/geo_activity_playground/features/maintenance/blueprint.py:61
+#: src/geo_activity_playground/features/maintenance/blueprint.py:73
+#: src/geo_activity_playground/features/maintenance/blueprint.py:76
+#: src/geo_activity_playground/features/maintenance/blueprint.py:88
+#: src/geo_activity_playground/features/maintenance/blueprint.py:90
+#: src/geo_activity_playground/features/maintenance/templates/maintenance/action_edit.html.j2:6
+#: src/geo_activity_playground/features/maintenance/templates/maintenance/index.html.j2:24
+#: src/geo_activity_playground/features/maintenance/templates/maintenance/task_edit.html.j2:6
+#: src/geo_activity_playground/features/maintenance/templates/maintenance/task_execution_new.html.j2:6
+#: src/geo_activity_playground/features/plot_builder/analysis.py:41
+#: src/geo_activity_playground/features/plot_builder/analysis.py:58
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:69
+#: src/geo_activity_playground/features/sharepic/render.py:40
+#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:60
+#: src/geo_activity_playground/webui/columns.py:116
+#: src/geo_activity_playground/webui/templates/home.html.j2:95
+#: src/geo_activity_playground/webui/templates/page.html.j2:110
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:58
+msgid "Equipment"
+msgstr "Ausrüstung"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:365
+#: src/geo_activity_playground/core/activity_query.py:167
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:27
+msgid "Recording device"
+msgstr "Aufzeichnungsgerät"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:371
+#: src/geo_activity_playground/core/activity_query.py:175
+msgid "Tag"
+msgstr "Schlagwort"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:377
+#: src/geo_activity_playground/core/activity_query.py:193
+msgid "Start place"
+msgstr "Startort"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:387
+#: src/geo_activity_playground/features/calendar/templates/calendar/index.html.j2:16
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:86
+#: src/geo_activity_playground/features/equipment/blueprint.py:269
+#: src/geo_activity_playground/features/equipment/blueprint.py:279
+#: src/geo_activity_playground/features/maintenance/blueprint.py:71
+#: src/geo_activity_playground/features/maintenance/blueprint.py:75
+#: src/geo_activity_playground/features/plot_builder/analysis.py:43
+#: src/geo_activity_playground/features/plot_builder/analysis.py:60
+#: src/geo_activity_playground/features/summary/plots.py:20
+#: src/geo_activity_playground/features/summary/plots.py:27
+#: src/geo_activity_playground/features/summary/plots.py:68
+msgid "Year"
+msgstr "Jahr"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:394
+msgid "Season"
+msgstr "Jahreszeit"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:401
+#: src/geo_activity_playground/features/plot_builder/analysis.py:53
+msgid "Day of week"
+msgstr "Wochentag"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:408
+#: src/geo_activity_playground/core/activity_query.py:141
+#: src/geo_activity_playground/features/activity/blueprint.py:752
+#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:63
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:576
+#: src/geo_activity_playground/features/bubble_chart/blueprint.py:83
+#: src/geo_activity_playground/features/bubble_chart/blueprint.py:95
+#: src/geo_activity_playground/features/bubble_chart/blueprint.py:119
+#: src/geo_activity_playground/features/bubble_chart/blueprint.py:131
+#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:44
+#: src/geo_activity_playground/features/eddington/blueprint.py:237
+#: src/geo_activity_playground/features/equipment/blueprint.py:235
+#: src/geo_activity_playground/features/equipment/blueprint.py:238
+#: src/geo_activity_playground/features/equipment/blueprint.py:379
+#: src/geo_activity_playground/features/maintenance/templates/maintenance/action_edit.html.j2:29
+#: src/geo_activity_playground/features/maintenance/templates/maintenance/task_execution_new.html.j2:16
+#: src/geo_activity_playground/features/plot_builder/analysis.py:21
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:62
+#: src/geo_activity_playground/features/sharepic/render.py:38
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:188
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:195
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:207
+#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:53
+#: src/geo_activity_playground/webui/blueprints/entry_views.py:116
+#: src/geo_activity_playground/webui/blueprints/entry_views.py:120
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:54
+msgid "Date"
+msgstr "Datum"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:414
+msgid "Time of day"
+msgstr "Tageszeit"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:423
+#: src/geo_activity_playground/core/activity_query.py:183
+#: src/geo_activity_playground/features/activity/blueprint.py:651
+#: src/geo_activity_playground/features/activity/blueprint.py:769
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:40
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:119
+#: src/geo_activity_playground/features/bubble_chart/templates/bubble_chart/index.html.j2:54
+#: src/geo_activity_playground/features/bubble_chart/templates/bubble_chart/index.html.j2:110
+#: src/geo_activity_playground/features/calendar/templates/calendar/wrap-month.html.j2:50
+#: src/geo_activity_playground/features/calendar/templates/calendar/wrap-year.html.j2:44
+#: src/geo_activity_playground/features/sharepic/render.py:41
+#: src/geo_activity_playground/features/sharepic/render.py:302
+#: src/geo_activity_playground/webui/columns.py:16
+#: src/geo_activity_playground/webui/columns.py:145
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:55
+msgid "Distance"
+msgstr "Distanz"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:429
+#: src/geo_activity_playground/features/activity/blueprint.py:781
+#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:65
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:578
+#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:46
+#: src/geo_activity_playground/features/sharepic/render.py:43
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:56
+msgid "Elapsed time"
+msgstr "Verstrichene Zeit"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:435
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:77
+#: src/geo_activity_playground/features/sharepic/render.py:42
+msgid "Elevation gain"
+msgstr "Höhenmeter"
+
+#: src/geo_activity_playground/core/activity_dimensions.py:441
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:47
+msgid "Average moving speed"
+msgstr "Durchschnittsgeschwindigkeit in Bewegung"
+
+#: src/geo_activity_playground/core/activity_query.py:72
+msgid "Text"
+msgstr "Text"
+
+#: src/geo_activity_playground/core/activity_query.py:73
+#: src/geo_activity_playground/features/activity/blueprint.py:624
+#: src/geo_activity_playground/features/activity/blueprint.py:654
+#: src/geo_activity_playground/features/activity/blueprint.py:667
+#: src/geo_activity_playground/features/activity/blueprint.py:684
+#: src/geo_activity_playground/features/activity/blueprint.py:701
+#: src/geo_activity_playground/features/activity/blueprint.py:714
+#: src/geo_activity_playground/features/activity/blueprint.py:727
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:121
+#: src/geo_activity_playground/features/explorer/blueprint.py:859
+#: src/geo_activity_playground/features/explorer/blueprint.py:872
+#: src/geo_activity_playground/features/explorer/blueprint.py:886
+msgid "Time"
+msgstr "Zeit"
+
+#: src/geo_activity_playground/core/activity_query.py:74
+msgid "Classification"
+msgstr "Einordnung"
+
+#: src/geo_activity_playground/core/activity_query.py:75
+msgid "Numbers"
+msgstr "Zahlen"
+
+#: src/geo_activity_playground/core/activity_query.py:76
+#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:6
+#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:155
+#: src/geo_activity_playground/features/places/templates/places/index.html.j2:4
+#: src/geo_activity_playground/webui/templates/page.html.j2:76
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:14
+msgid "Places"
+msgstr "Orte"
+
+#: src/geo_activity_playground/core/activity_query.py:77
+#: src/geo_activity_playground/features/places/templates/places/index.html.j2:16
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:32
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:7
+msgid "Map"
+msgstr "Karte"
+
+#: src/geo_activity_playground/core/activity_query.py:78
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/geo_activity_playground/core/activity_query.py:132
+#: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:45
+#: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:9
+#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:62
+#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:43
+#: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:25
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:115
+#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:27
+#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:160
+#: src/geo_activity_playground/features/sharepic/render.py:37
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:187
+#: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:124
+#: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:125
+#: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:140
+#: src/geo_activity_playground/webui/templates/collections/edit.html.j2:8
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:13
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:36
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:53
+#: src/geo_activity_playground/webui/templates/settings/privacy-zones-edit.html.j2:15
+#: src/geo_activity_playground/webui/templates/settings/privacy-zones-new.html.j2:15
+msgid "Name"
+msgstr "Name"
+
+#: src/geo_activity_playground/core/activity_query.py:134
+msgid "Name contains the text"
+msgstr "Name enthält den Text"
+
+#: src/geo_activity_playground/core/activity_query.py:143
+msgid "Year, month, day, or range, e.g. 2025, 2025-03, 2024-01..2024-06"
+msgstr "Jahr, Monat, Tag oder Bereich, z. B. 2025, 2025-03, 2024-01..2024-06"
+
+#: src/geo_activity_playground/core/activity_query.py:152
+#: src/geo_activity_playground/features/plot_builder/analysis.py:42
+#: src/geo_activity_playground/features/plot_builder/analysis.py:59
+msgid "Activity kind"
+msgstr "Aktivitätsart"
+
+#: src/geo_activity_playground/core/activity_query.py:160
+msgid "Equipment used for the activity"
+msgstr "Bei der Aktivität benutzte Ausrüstung"
+
+#: src/geo_activity_playground/core/activity_query.py:169
+msgid "Device or app that recorded the activity"
+msgstr "Gerät oder App, mit dem die Aktivität aufgezeichnet wurde"
+
+#: src/geo_activity_playground/core/activity_query.py:177
+msgid "Activity has one of the tags"
+msgstr "Aktivität hat eines der Schlagwörter"
+
+#: src/geo_activity_playground/core/activity_query.py:185
+msgid "Distance in km, e.g. >50, <10, 20..50"
+msgstr "Distanz in km, z. B. >50, <10, 20..50"
+
+#: src/geo_activity_playground/core/activity_query.py:195
+msgid "Activity starts at the place"
+msgstr "Aktivität beginnt an dem Ort"
+
+#: src/geo_activity_playground/core/activity_query.py:201
+msgid "End place"
+msgstr "Zielort"
+
+#: src/geo_activity_playground/core/activity_query.py:203
+msgid "Activity ends at the place"
+msgstr "Aktivität endet an dem Ort"
+
+#: src/geo_activity_playground/core/activity_query.py:209
+msgid "Stopped at place"
+msgstr "Halt am Ort"
+
+#: src/geo_activity_playground/core/activity_query.py:211
+msgid "Activity starts, ends, or stops at the place"
+msgstr "Aktivität beginnt, endet oder hält an dem Ort"
+
+#: src/geo_activity_playground/core/activity_query.py:217
+msgid "Explorer tile"
+msgstr "Kachel"
+
+#: src/geo_activity_playground/core/activity_query.py:219
+msgid "Passes through tile zoom/x/y, optionally with radius, e.g. 14/8530/5500~2"
+msgstr "Führt durch die Kachel zoom/x/y, optional mit Radius, z. B. 14/8530/5500~2"
+
+#: src/geo_activity_playground/core/activity_query.py:224
+msgid "Near point"
+msgstr "In der Nähe eines Punkts"
+
+#: src/geo_activity_playground/core/activity_query.py:226
+msgid "Passes within a radius of a point, e.g. 50.73,7.10~2km"
+msgstr "Führt im Umkreis an einem Punkt vorbei, z. B. 50.73,7.10~2km"
+
+#: src/geo_activity_playground/core/activity_query.py:232
+#: src/geo_activity_playground/features/activity/blueprint.py:626
+#: src/geo_activity_playground/features/activity/blueprint.py:656
+#: src/geo_activity_playground/features/activity/blueprint.py:673
+#: src/geo_activity_playground/features/activity/blueprint.py:690
+#: src/geo_activity_playground/features/activity/blueprint.py:703
+#: src/geo_activity_playground/features/activity/blueprint.py:716
+#: src/geo_activity_playground/features/activity/blueprint.py:729
+#: src/geo_activity_playground/features/segments/templates/segments/match-info.html.j2:4
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:10
+msgid "Segment"
+msgstr "Segment"
+
+#: src/geo_activity_playground/core/activity_query.py:234
+msgid "Activity matches the segment"
+msgstr "Aktivität enthält das Segment"
+
+#: src/geo_activity_playground/core/activity_query.py:244
+msgid "Similar route"
+msgstr "Ähnliche Route"
+
+#: src/geo_activity_playground/core/activity_query.py:246
+msgid "Same route as the activity with this ID"
+msgstr "Gleiche Route wie die Aktivität mit dieser ID"
+
+#: src/geo_activity_playground/core/activity_query.py:251
+#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/activity.html.j2:32
+msgid "Sort"
+msgstr "Sortierung"
+
+#: src/geo_activity_playground/core/activity_query.py:253
+msgid "Order of the result; a leading minus sorts descending"
+msgstr "Reihenfolge des Ergebnisses; ein Minus davor sortiert absteigend"
+
+#: src/geo_activity_playground/core/activity_query.py:260
+msgid "Limit"
+msgstr "Begrenzung"
+
+#: src/geo_activity_playground/core/activity_query.py:262
+msgid "Maximum number of activities"
+msgstr "Höchstzahl an Aktivitäten"
+
+#: src/geo_activity_playground/core/activity_query.py:336
+#, python-format
+msgid "“%(key)s” is given more than once."
+msgstr "„%(key)s“ ist mehrfach angegeben."
+
+#: src/geo_activity_playground/core/activity_query.py:434
+#, python-format
+msgid "There is no filter “%(key)s”."
+msgstr "Es gibt keinen Filter „%(key)s“."
+
+#: src/geo_activity_playground/core/activity_query.py:448
+#, python-format
+msgid "“%(key)s” cannot be negated."
+msgstr "„%(key)s“ kann nicht verneint werden."
+
+#: src/geo_activity_playground/core/activity_query.py:458
+#, python-format
+msgid "Cannot sort by “%(value)s”. Use one of %(keys)s."
+msgstr "Nach „%(value)s“ kann nicht sortiert werden. Möglich sind %(keys)s."
+
+#: src/geo_activity_playground/core/activity_query.py:468
+#, python-format
+msgid "“%(value)s” is not a valid limit."
+msgstr "„%(value)s“ ist keine gültige Begrenzung."
+
+#: src/geo_activity_playground/core/query_fields.py:143
+#, python-format
+msgid "“%(value)s” does not exist. Did you mean %(candidates)s?"
+msgstr "„%(value)s“ existiert nicht. Meintest du %(candidates)s?"
+
+#: src/geo_activity_playground/core/query_fields.py:148
+#, python-format
+msgid "“%(value)s” does not exist."
+msgstr "„%(value)s“ existiert nicht."
+
+#: src/geo_activity_playground/core/query_fields.py:160
+#, python-format
+msgid "“%(value)s” is not the ID of an activity."
+msgstr "„%(value)s“ ist keine ID einer Aktivität."
+
+#: src/geo_activity_playground/core/query_fields.py:232
+#, python-format
+msgid ""
+"“%(value)s” is not a date. Use 2025, 2025-03, 2025-03-14, or a range like"
+" 2024-01..2024-06."
+msgstr ""
+"„%(value)s“ ist kein Datum. Möglich sind 2025, 2025-03, 2025-03-14 oder "
+"ein Bereich wie 2024-01..2024-06."
+
+#: src/geo_activity_playground/core/query_fields.py:282
+#, python-format
+msgid "“%(value)s” is not a range of numbers. Use >50, <10, or 20..50."
+msgstr "„%(value)s“ ist kein Zahlenbereich. Möglich sind >50, <10 oder 20..50."
+
+#: src/geo_activity_playground/core/query_fields.py:333
+#, python-format
+msgid "“%(value)s” is not a tile. Use zoom/x/y, e.g. 14/8530/5500."
+msgstr "„%(value)s“ ist keine Kachel. Das Format ist zoom/x/y, z. B. 14/8530/5500."
+
+#: src/geo_activity_playground/core/query_fields.py:366
+#, python-format
+msgid ""
+"“%(value)s” is not a point. Use latitude,longitude~radius, e.g. "
+"50.73,7.10~2km."
+msgstr ""
+"„%(value)s“ ist kein Punkt. Das Format ist Breite,Länge~Radius, z. B. "
+"50.73,7.10~2km."
+
+#: src/geo_activity_playground/core/query_suggestions.py:145
+msgid "Since the beginning of this year"
+msgstr "Seit Beginn des Jahres"
+
+#: src/geo_activity_playground/core/query_suggestions.py:155
+#: src/geo_activity_playground/core/query_suggestions.py:156
+#, python-format
+msgid "More than %(n)d km"
+msgstr "Mehr als %(n)d km"
+
+#: src/geo_activity_playground/core/query_suggestions.py:157
+#, python-format
+msgid "Less than %(n)d km"
+msgstr "Weniger als %(n)d km"
+
+#: src/geo_activity_playground/core/query_suggestions.py:158
+#, python-format
+msgid "Between %(a)d and %(b)d km"
+msgstr "Zwischen %(a)d und %(b)d km"
+
+#: src/geo_activity_playground/core/query_suggestions.py:204
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:67
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
+#: src/geo_activity_playground/core/query_suggestions.py:205
+msgid "Oldest first"
+msgstr "Älteste zuerst"
+
+#: src/geo_activity_playground/core/query_suggestions.py:206
+msgid "Longest first"
+msgstr "Längste zuerst"
+
+#: src/geo_activity_playground/core/query_suggestions.py:207
+msgid "Shortest first"
+msgstr "Kürzeste zuerst"
+
+#: src/geo_activity_playground/core/query_suggestions.py:208
+msgid "Longest duration first"
+msgstr "Längste Dauer zuerst"
+
+#: src/geo_activity_playground/core/query_suggestions.py:209
+msgid "Most elevation gain first"
+msgstr "Meiste Höhenmeter zuerst"
 
 #: src/geo_activity_playground/features/activity/blueprint.py:373
 msgid "Could not parse start time."
@@ -67,40 +559,13 @@ msgstr ""
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
-#: src/geo_activity_playground/features/activity/blueprint.py:624
-#: src/geo_activity_playground/features/activity/blueprint.py:654
-#: src/geo_activity_playground/features/activity/blueprint.py:667
-#: src/geo_activity_playground/features/activity/blueprint.py:684
-#: src/geo_activity_playground/features/activity/blueprint.py:701
-#: src/geo_activity_playground/features/activity/blueprint.py:714
-#: src/geo_activity_playground/features/activity/blueprint.py:727
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:121
-#: src/geo_activity_playground/features/explorer/blueprint.py:906
-#: src/geo_activity_playground/features/explorer/blueprint.py:919
-#: src/geo_activity_playground/features/explorer/blueprint.py:933
-msgid "Time"
-msgstr "Zeit"
-
 #: src/geo_activity_playground/features/activity/blueprint.py:625
 #: src/geo_activity_playground/features/activity/blueprint.py:643
 #: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:66
 #: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:47
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:38
 #: src/geo_activity_playground/webui/templates/search/index.html.j2:57
 msgid "Speed / km/h"
 msgstr "Geschwindigkeit / km/h"
-
-#: src/geo_activity_playground/features/activity/blueprint.py:626
-#: src/geo_activity_playground/features/activity/blueprint.py:656
-#: src/geo_activity_playground/features/activity/blueprint.py:673
-#: src/geo_activity_playground/features/activity/blueprint.py:690
-#: src/geo_activity_playground/features/activity/blueprint.py:703
-#: src/geo_activity_playground/features/activity/blueprint.py:716
-#: src/geo_activity_playground/features/activity/blueprint.py:729
-#: src/geo_activity_playground/features/segments/templates/segments/match-info.html.j2:4
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:10
-msgid "Segment"
-msgstr "Segment"
 
 #: src/geo_activity_playground/features/activity/blueprint.py:640
 msgid "Speed distribution"
@@ -111,26 +576,10 @@ msgstr "Geschwindigkeitsverteilung"
 msgid "Duration / min"
 msgstr "Dauer / min"
 
-#: src/geo_activity_playground/features/activity/blueprint.py:651
-#: src/geo_activity_playground/features/activity/blueprint.py:769
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:40
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:119
-#: src/geo_activity_playground/features/bubble_chart/templates/bubble_chart/index.html.j2:54
-#: src/geo_activity_playground/features/bubble_chart/templates/bubble_chart/index.html.j2:110
-#: src/geo_activity_playground/features/calendar/templates/calendar/wrap-month.html.j2:50
-#: src/geo_activity_playground/features/calendar/templates/calendar/wrap-year.html.j2:44
-#: src/geo_activity_playground/features/sharepic/render.py:41
-#: src/geo_activity_playground/features/sharepic/render.py:302
-#: src/geo_activity_playground/webui/columns.py:16
-#: src/geo_activity_playground/webui/columns.py:145
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:55
-msgid "Distance"
-msgstr "Distanz"
-
 #: src/geo_activity_playground/features/activity/blueprint.py:655
 #: src/geo_activity_playground/features/activity/blueprint.py:772
 #: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:64
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:576
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:577
 #: src/geo_activity_playground/features/calendar/blueprint.py:172
 #: src/geo_activity_playground/features/calendar/blueprint.py:176
 #: src/geo_activity_playground/features/calendar/blueprint.py:219
@@ -144,9 +593,8 @@ msgstr "Distanz"
 #: src/geo_activity_playground/features/equipment/blueprint.py:280
 #: src/geo_activity_playground/features/equipment/blueprint.py:298
 #: src/geo_activity_playground/features/equipment/blueprint.py:302
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:36
 #: src/geo_activity_playground/features/plot_builder/analysis.py:17
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:63
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:65
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:56
 msgid "Distance / km"
 msgstr "Distanz / km"
@@ -218,90 +666,13 @@ msgstr "Zone"
 msgid "Repetitions"
 msgstr "Wiederholungen"
 
-#: src/geo_activity_playground/features/activity/blueprint.py:752
-#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:63
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:575
-#: src/geo_activity_playground/features/bubble_chart/blueprint.py:83
-#: src/geo_activity_playground/features/bubble_chart/blueprint.py:95
-#: src/geo_activity_playground/features/bubble_chart/blueprint.py:119
-#: src/geo_activity_playground/features/bubble_chart/blueprint.py:131
-#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:44
-#: src/geo_activity_playground/features/eddington/blueprint.py:242
-#: src/geo_activity_playground/features/equipment/blueprint.py:235
-#: src/geo_activity_playground/features/equipment/blueprint.py:238
-#: src/geo_activity_playground/features/equipment/blueprint.py:379
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:35
-#: src/geo_activity_playground/features/maintenance/templates/maintenance/action_edit.html.j2:29
-#: src/geo_activity_playground/features/maintenance/templates/maintenance/task_execution_new.html.j2:16
-#: src/geo_activity_playground/features/plot_builder/analysis.py:21
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:60
-#: src/geo_activity_playground/features/sharepic/render.py:38
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:182
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:189
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:201
-#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:53
-#: src/geo_activity_playground/webui/blueprints/entry_views.py:116
-#: src/geo_activity_playground/webui/blueprints/entry_views.py:120
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:54
-msgid "Date"
-msgstr "Datum"
-
-#: src/geo_activity_playground/features/activity/blueprint.py:759
-#: src/geo_activity_playground/features/activity/blueprint.py:762
-#: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:73
-#: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:42
-#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:67
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:22
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:578
-#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:48
-#: src/geo_activity_playground/features/equipment/blueprint.py:149
-#: src/geo_activity_playground/features/equipment/blueprint.py:165
-#: src/geo_activity_playground/features/equipment/blueprint.py:377
-#: src/geo_activity_playground/features/equipment/blueprint.py:380
-#: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:6
-#: src/geo_activity_playground/features/equipment/templates/equipment/index.html.j2:6
-#: src/geo_activity_playground/features/equipment/templates/equipment/show.html.j2:6
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:39
-#: src/geo_activity_playground/features/maintenance/blueprint.py:59
-#: src/geo_activity_playground/features/maintenance/blueprint.py:61
-#: src/geo_activity_playground/features/maintenance/blueprint.py:73
-#: src/geo_activity_playground/features/maintenance/blueprint.py:76
-#: src/geo_activity_playground/features/maintenance/blueprint.py:88
-#: src/geo_activity_playground/features/maintenance/blueprint.py:90
-#: src/geo_activity_playground/features/maintenance/templates/maintenance/action_edit.html.j2:6
-#: src/geo_activity_playground/features/maintenance/templates/maintenance/index.html.j2:24
-#: src/geo_activity_playground/features/maintenance/templates/maintenance/task_edit.html.j2:6
-#: src/geo_activity_playground/features/maintenance/templates/maintenance/task_execution_new.html.j2:6
-#: src/geo_activity_playground/features/plot_builder/analysis.py:41
-#: src/geo_activity_playground/features/plot_builder/analysis.py:58
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:67
-#: src/geo_activity_playground/features/sharepic/render.py:40
-#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:60
-#: src/geo_activity_playground/webui/columns.py:116
-#: src/geo_activity_playground/webui/templates/home.html.j2:95
-#: src/geo_activity_playground/webui/templates/page.html.j2:109
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:58
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:102
-msgid "Equipment"
-msgstr "Ausrüstung"
-
 #: src/geo_activity_playground/features/activity/blueprint.py:762
 #: src/geo_activity_playground/features/activity/blueprint.py:773
 #: src/geo_activity_playground/features/activity/blueprint.py:785
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:53
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:124
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:43
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:114
 msgid "Count"
 msgstr "Anzahl"
-
-#: src/geo_activity_playground/features/activity/blueprint.py:781
-#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:65
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:577
-#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:46
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:37
-#: src/geo_activity_playground/features/sharepic/render.py:43
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:56
-msgid "Elapsed time"
-msgstr "Verstrichene Zeit"
 
 #: src/geo_activity_playground/features/activity/blueprint.py:784
 msgid "Time / min"
@@ -344,27 +715,6 @@ msgstr "Anzeigen"
 msgid "All fields"
 msgstr "Alle Felder"
 
-#: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:45
-#: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:9
-#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:62
-#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:43
-#: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:25
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:34
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:107
-#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:27
-#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:160
-#: src/geo_activity_playground/features/sharepic/render.py:37
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:181
-#: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:124
-#: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:125
-#: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:140
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:53
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:33
-#: src/geo_activity_playground/webui/templates/settings/privacy-zones-edit.html.j2:15
-#: src/geo_activity_playground/webui/templates/settings/privacy-zones-new.html.j2:15
-msgid "Name"
-msgstr "Name"
-
 #: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:50
 msgid "From the file:"
 msgstr "Aus der Datei:"
@@ -385,36 +735,9 @@ msgstr "Aus dem Dateinamen:"
 msgid "Description"
 msgstr ""
 
-#: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:63
-#: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:33
-#: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:68
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:17
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:579
-#: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:49
-#: src/geo_activity_playground/features/equipment/blueprint.py:275
-#: src/geo_activity_playground/features/equipment/blueprint.py:281
-#: src/geo_activity_playground/features/equipment/blueprint.py:296
-#: src/geo_activity_playground/features/equipment/blueprint.py:300
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:40
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:68
-#: src/geo_activity_playground/features/sharepic/render.py:39
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:195
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:207
-#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:59
-#: src/geo_activity_playground/features/summary/plots.py:25
-#: src/geo_activity_playground/features/summary/plots.py:28
-#: src/geo_activity_playground/webui/blueprints/entry_views.py:118
-#: src/geo_activity_playground/webui/blueprints/entry_views.py:121
-#: src/geo_activity_playground/webui/columns.py:122
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:59
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:86
-msgid "Kind"
-msgstr "Art"
-
 #: src/geo_activity_playground/features/activity/templates/activity/bulk-edit.html.j2:83
 #: src/geo_activity_playground/features/activity/templates/activity/edit.html.j2:53
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:32
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:136
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:57
 msgid "Tags"
 msgstr "Tags"
@@ -427,6 +750,8 @@ msgstr "Tags"
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/action_edit.html.j2:66
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/task_edit.html.j2:40
 #: src/geo_activity_playground/features/places/templates/places/edit.html.j2:28
+#: src/geo_activity_playground/webui/templates/collections/edit.html.j2:17
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:37
 #: src/geo_activity_playground/webui/templates/settings/currency.html.j2:22
 #: src/geo_activity_playground/webui/templates/settings/duplicate-matching.html.j2:47
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:22
@@ -505,6 +830,7 @@ msgstr ""
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/action_edit.html.j2:67
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/task_edit.html.j2:41
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/task_execution_new.html.j2:32
+#: src/geo_activity_playground/webui/templates/collections/edit.html.j2:18
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones-edit.html.j2:28
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones-new.html.j2:24
 msgid "Cancel"
@@ -549,19 +875,15 @@ msgstr ""
 #: src/geo_activity_playground/features/calendar/templates/calendar/wrap-year.html.j2:36
 #: src/geo_activity_playground/features/calendar/templates/calendar/wrap-year.html.j2:184
 #: src/geo_activity_playground/features/places/templates/places/index.html.j2:71
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:15
 #: src/geo_activity_playground/webui/templates/page.html.j2:65
 #: src/geo_activity_playground/webui/templates/search/index.html.j2:19
 #: src/geo_activity_playground/webui/templates/search/map.html.j2:19
 msgid "Activities"
 msgstr "Aktivitäten"
 
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:27
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:119
-msgid "Recording device"
-msgstr "Aufzeichnungsgerät"
-
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:44
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:64
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:66
 #: src/geo_activity_playground/features/sharepic/render.py:303
 #: src/geo_activity_playground/webui/columns.py:104
 msgid "Duration"
@@ -573,10 +895,6 @@ msgstr ""
 
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:45
 msgid "moving"
-msgstr ""
-
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:47
-msgid "Average moving speed"
 msgstr ""
 
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:52
@@ -598,11 +916,6 @@ msgstr ""
 #: src/geo_activity_playground/webui/columns.py:46
 msgid "Steps"
 msgstr "Schritte"
-
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:77
-#: src/geo_activity_playground/features/sharepic/render.py:42
-msgid "Elevation gain"
-msgstr ""
 
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:82
 msgid "New Explorer Tiles"
@@ -634,6 +947,7 @@ msgstr ""
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_actions_list.html.j2:35
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_tasks_list.html.j2:58
 #: src/geo_activity_playground/features/places/templates/places/edit.html.j2:7
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:34
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones.html.j2:51
 msgid "Edit"
 msgstr ""
@@ -660,7 +974,7 @@ msgstr "Erneut importieren"
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:112
 #: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:58
 #: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:60
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:127
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:135
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_actions_list.html.j2:38
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_tasks_list.html.j2:46
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_tasks_list.html.j2:61
@@ -669,6 +983,7 @@ msgstr "Erneut importieren"
 #: src/geo_activity_playground/features/places/templates/places/edit.html.j2:183
 #: src/geo_activity_playground/features/segments/templates/segments/index.html.j2:31
 #: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:163
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:37
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones.html.j2:54
 msgid "Delete"
 msgstr ""
@@ -775,11 +1090,15 @@ msgstr "Aktivitäten auf einer ähnlichen Route"
 msgid "Route cluster of this activity"
 msgstr "Routen-Cluster dieser Aktivität"
 
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:567
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:562
+msgid "Search for this route"
+msgstr "Nach dieser Route suchen"
+
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:568
 msgid "Activities with the same name"
 msgstr ""
 
-#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:569
+#: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:570
 msgid "Overview over these activities"
 msgstr ""
 
@@ -796,7 +1115,7 @@ msgid "End"
 msgstr ""
 
 #: src/geo_activity_playground/features/activity_photos/templates/photo/map.html.j2:4
-#: src/geo_activity_playground/webui/templates/page.html.j2:90
+#: src/geo_activity_playground/webui/templates/page.html.j2:91
 msgid "Photo Map"
 msgstr "Fotokarte"
 
@@ -856,7 +1175,7 @@ msgstr "%(display_name)s pro Aktivität (Blasendiagramm)"
 
 #: src/geo_activity_playground/features/bubble_chart/blueprint.py:93
 #: src/geo_activity_playground/features/bubble_chart/blueprint.py:101
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:61
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:63
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:54
 #: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:22
 msgid "Activity"
@@ -932,7 +1251,7 @@ msgstr "Kacheltyp"
 
 #: src/geo_activity_playground/features/calendar/blueprint.py:213
 #: src/geo_activity_playground/features/equipment/blueprint.py:257
-#: src/geo_activity_playground/features/places/blueprint.py:178
+#: src/geo_activity_playground/features/places/blueprint.py:177
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -981,23 +1300,9 @@ msgstr ""
 
 #: src/geo_activity_playground/features/calendar/templates/calendar/index.html.j2:6
 #: src/geo_activity_playground/features/calendar/templates/calendar/month.html.j2:6
-#: src/geo_activity_playground/webui/templates/page.html.j2:70
+#: src/geo_activity_playground/webui/templates/page.html.j2:71
 msgid "Calendar"
 msgstr "Kalender"
-
-#: src/geo_activity_playground/features/calendar/templates/calendar/index.html.j2:16
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:96
-#: src/geo_activity_playground/features/equipment/blueprint.py:269
-#: src/geo_activity_playground/features/equipment/blueprint.py:279
-#: src/geo_activity_playground/features/maintenance/blueprint.py:71
-#: src/geo_activity_playground/features/maintenance/blueprint.py:75
-#: src/geo_activity_playground/features/plot_builder/analysis.py:43
-#: src/geo_activity_playground/features/plot_builder/analysis.py:60
-#: src/geo_activity_playground/features/summary/plots.py:20
-#: src/geo_activity_playground/features/summary/plots.py:27
-#: src/geo_activity_playground/features/summary/plots.py:68
-msgid "Year"
-msgstr "Jahr"
 
 #: src/geo_activity_playground/features/calendar/templates/calendar/month.html.j2:16
 #: src/geo_activity_playground/features/summary/plots.py:65
@@ -1160,24 +1465,24 @@ msgstr ""
 "Metadatenextraktions-Regexe auf bestehende Aktivitäten angewendet: "
 "%(changed)s aktualisiert."
 
-#: src/geo_activity_playground/features/eddington/blueprint.py:146
+#: src/geo_activity_playground/features/eddington/blueprint.py:141
 #, python-format
 msgid "%(display_name)s Eddington Number %(en)s"
 msgstr "%(display_name)s Eddington-Zahl %(en)s"
 
-#: src/geo_activity_playground/features/eddington/blueprint.py:159
-#: src/geo_activity_playground/features/eddington/blueprint.py:166
+#: src/geo_activity_playground/features/eddington/blueprint.py:154
+#: src/geo_activity_playground/features/eddington/blueprint.py:161
 #, python-format
 msgid "%(interval)s exceeding %(display_name)s"
 msgstr "%(interval)s über %(display_name)s"
 
-#: src/geo_activity_playground/features/eddington/blueprint.py:171
+#: src/geo_activity_playground/features/eddington/blueprint.py:166
 #, python-format
 msgid "%(interval)s missing for next"
 msgstr "%(interval)s fehlen für nächste"
 
-#: src/geo_activity_playground/features/eddington/blueprint.py:243
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:97
+#: src/geo_activity_playground/features/eddington/blueprint.py:238
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:87
 msgid "Eddington number"
 msgstr "Eddington-Zahl"
 
@@ -1190,15 +1495,15 @@ msgstr ""
 msgid "Divisor"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:36
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:26
 msgid "Definition"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:38
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:28
 msgid "Your Eddington number is"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:40
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:30
 #, python-format
 msgid ""
 "That means that on %(eddington_number)s separate days you have recorded "
@@ -1206,7 +1511,7 @@ msgid ""
 "%(unit)s."
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:40
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:30
 #, python-format
 msgid ""
 "Achieving a high %(display_name)s is one thing, doing so often is "
@@ -1217,49 +1522,49 @@ msgid ""
 "don't count towards the bigger number."
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:45
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:54
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:35
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:44
 msgid "Missing days"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:47
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:37
 msgid "How many more days do you need to increment your Eddington number?"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:72
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:62
 msgid "Plot"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:74
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:64
 #, python-format
 msgid ""
 "In a graphical representation, the Eddington number is the "
 "%(display_name)s where the red line intersects with the blue area."
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:81
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:71
 msgid "Eddington number history"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:83
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:73
 msgid "How did the Eddington number evolve over time?"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:89
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:79
 msgid "Yearly Eddington number"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:91
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:81
 msgid ""
 "If we only consider the activities within one calendar year for the "
 "Eddington number, we get the following:"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:112
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:102
 msgid "Eddington number per Week"
 msgstr ""
 
-#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:125
+#: src/geo_activity_playground/features/eddington/templates/eddington/index.html.j2:115
 msgid "Missing weeks"
 msgstr ""
 
@@ -1389,49 +1694,49 @@ msgstr ""
 msgid "Usage offset"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:842
+#: src/geo_activity_playground/features/explorer/blueprint.py:795
 msgid "Only missing tiles can be marked as inaccessible."
 msgstr "Nur fehlende Kacheln können als unzugänglich markiert werden."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:852
+#: src/geo_activity_playground/features/explorer/blueprint.py:805
 msgid "Tile is already marked as inaccessible."
 msgstr "Kachel ist bereits als unzugänglich markiert."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:859
+#: src/geo_activity_playground/features/explorer/blueprint.py:812
 msgid "Tile marked as inaccessible."
 msgstr "Kachel als unzugänglich markiert."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:876
+#: src/geo_activity_playground/features/explorer/blueprint.py:829
 msgid "Tile unmarked as inaccessible."
 msgstr "Markierung „unzugänglich“ von der Kachel entfernt."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:878
+#: src/geo_activity_playground/features/explorer/blueprint.py:831
 msgid "Tile was not marked as inaccessible."
 msgstr "Kachel war nicht als unzugänglich markiert."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:903
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:108
+#: src/geo_activity_playground/features/explorer/blueprint.py:856
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:116
 #: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:21
 msgid "Tiles"
 msgstr "Kacheln"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:906
+#: src/geo_activity_playground/features/explorer/blueprint.py:859
 msgid "Number of tiles"
 msgstr "Anzahl der Kacheln"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:916
+#: src/geo_activity_playground/features/explorer/blueprint.py:869
 msgid "Cluster"
 msgstr "Cluster"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:920
+#: src/geo_activity_playground/features/explorer/blueprint.py:873
 msgid "Maximum cluster size"
 msgstr "Maximale Clustergröße"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:930
+#: src/geo_activity_playground/features/explorer/blueprint.py:883
 msgid "Square"
 msgstr "Quadrat"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:934
+#: src/geo_activity_playground/features/explorer/blueprint.py:887
 msgid "Maximum square size"
 msgstr "Maximale Quadratgröße"
 
@@ -1454,38 +1759,6 @@ msgstr ""
 #: src/geo_activity_playground/features/explorer/zoom_levels.py:16
 #, python-format
 msgid "Zoom %(zoom)d"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:5
-msgid "Activities Through Tile"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:10
-msgid "Showing"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:10
-msgid "activities passing through tile"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:10
-msgid "zoom"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:12
-msgid "with radius"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:12
-msgid "tiles"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:15
-msgid "Search Radius:"
-msgstr ""
-
-#: src/geo_activity_playground/features/explorer/templates/explorer/activities_through_tile.html.j2:74
-msgid "No activities found passing through this tile."
 msgstr ""
 
 #: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:14
@@ -1534,124 +1807,144 @@ msgid "Cluster history cutoff"
 msgstr ""
 
 #: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:61
+#: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:14
+msgid ""
+"Right-click or long-press on the map to filter for activities near that "
+"point."
+msgstr ""
+"Rechtsklick oder langes Drücken auf die Karte filtert nach Aktivitäten in"
+" der Nähe dieses Punkts."
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:62
 msgid "Download tiles in visible area:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:63
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:64
 msgid "Explored"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:64
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:677
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:65
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:682
 msgid "Missing"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:65
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:66
 #: src/geo_activity_playground/features/explorer/templates/explorer/tooltip.html.j2:28
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:688
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:693
 msgid "Inaccessible"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:67
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:68
 msgid "Tile downloads"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:71
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:72
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones-edit.html.j2:19
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones-new.html.j2:19
 msgid "GeoJSON"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:72
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:73
 msgid "GPX"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:73
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:74
 msgid "KML"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:75
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:76
 msgid "Garmin map"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:79
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:80
 msgid ""
 "All explored tiles at zoom 14 and 17 as a Squadrats-compatible KML for "
 "the Explorer Tile Helper app, independent of the visible area."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:79
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:80
 msgid "Squadrats KML"
 msgstr ""
 
 #: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:102
+#: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:38
+#, python-brace-format
+msgid "Search activities within {radius}"
+msgstr "Aktivitäten im Umkreis von {radius} suchen"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:103
+#: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:39
+msgid "Filter this map"
+msgstr "Diese Karte filtern"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:110
 msgid "Bookmarked cluster sizes"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:109
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:117
 msgid "Relative to maximum"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:114
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:122
 msgid "Max Cluster"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:127
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:135
 #: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:162
 msgid "Are you sure to delete this?"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:137
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:145
 msgid "Tile history"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:140
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:148
 msgid ""
 "The tile history is recorded for your configured explorer activities and "
 "does not follow the filter above, so these plots are hidden while a "
 "filter is active."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:143
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:151
 msgid ""
 "The tile history has changed since these plots were last computed. They "
 "are being brought up to date, which can take a moment."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:159
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:167
 msgid "Tile coloring"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:160
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:168
 msgid "Modify tile rendering"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:162
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:170
 msgid "Tile URLs"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:164
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:172
 msgid ""
 "You can use the overlay tiles with other services like <a "
 "href=\"https://bikerouter.de/\" target=\"_blank\">BikeRouter</a>."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:164
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:172
 msgid ""
 "See <a href=\"https://martin-ueding.github.io/geo-activity-playground"
 "/using-maps-as-overlays/\" target=\"_blank\">the documentation for this "
 "feature</a>."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:164
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:172
 msgid "For your server, use the following URLs:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:171
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:179
 msgid "For the explorer tiles, you can use these:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:189
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:197
 msgid ""
 "The <code>latest_new</code> strategy outlines the tiles that one activity"
 " discovered and the tiles that joined a cluster with it. It uses the most"
@@ -1659,7 +1952,7 @@ msgid ""
 "<code>&amp;activity_id=…</code> to pick a specific activity instead:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:193
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:201
 msgid ""
 "The track of the most recent activity that discovered a tile at the given"
 " zoom level is available as a solid-colored line in its own layer "
@@ -1667,21 +1960,21 @@ msgid ""
 "<code>?activity_id=…</code> to pick a specific activity instead:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:198
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:206
 msgid ""
 "The tiles that you have marked as inaccessible form their own layer that "
 "you can combine with any of the above:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:203
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:211
 msgid "And for the heatmap, you can use this:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:207
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:215
 msgid "Style JSON for MapLibre GL clients"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:209
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:217
 msgid ""
 "Applications that consume a MapLibre GL style document rather than a "
 "plain tile URL (for example <a href=\"https://wanderer.to/\" "
@@ -1689,7 +1982,7 @@ msgid ""
 "explorer tiles injected as a raster source and layer:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:213
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:221
 msgid ""
 "If <code>map_style_url</code> is set in <code>config.json</code>, that "
 "style is fetched and extended with the explorer tiles source and layer. "
@@ -1699,7 +1992,7 @@ msgid ""
 "based map applications can fetch them directly."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:215
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:223
 msgid ""
 "To combine several explorer layers into a single style document (for "
 "example the visited tiles and the inaccessible tiles at multiple zoom "
@@ -1709,7 +2002,7 @@ msgid ""
 "level:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:219
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:227
 msgid ""
 "Pass <code>layers</code> as a comma-separated list of "
 "<code>zoom:kind</code> entries, where <code>kind</code> is either a color"
@@ -1820,7 +2113,8 @@ msgid "Disconnected from Garmin Connect"
 msgstr "Verbindung zu Garmin Connect getrennt"
 
 #: src/geo_activity_playground/features/hall_of_fame/templates/hall_of_fame/index.html.j2:5
-#: src/geo_activity_playground/webui/templates/page.html.j2:100
+#: src/geo_activity_playground/webui/templates/page.html.j2:101
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:11
 msgid "Hall of Fame"
 msgstr ""
 
@@ -1841,33 +2135,31 @@ msgstr "Verbindung zur Hammerhead-API getrennt"
 msgid "Hammerhead authorization failed: invalid or missing state."
 msgstr "Hammerhead-Autorisierung fehlgeschlagen: ungültiger oder fehlender State."
 
-#: src/geo_activity_playground/features/heatmap/blueprint.py:182
+#: src/geo_activity_playground/features/heatmap/blueprint.py:189
 #, python-format
 msgid "Heatmap cache has been cleared (%(dropped)s tiles)."
 msgstr "Intensitätskarten-Cache wurde geleert (%(dropped)s Kacheln)."
 
-#: src/geo_activity_playground/features/heatmap/blueprint.py:192
+#: src/geo_activity_playground/features/heatmap/blueprint.py:199
 #, python-format
 msgid "Dropped %(dropped)s stale heatmap cache tiles (unused for six months)."
 msgstr ""
 "%(dropped)s veraltete Kacheln aus dem Intensitätskarten-Cache entfernt "
 "(seit sechs Monaten ungenutzt)."
 
-#: src/geo_activity_playground/features/heatmap/blueprint.py:245
-msgid "No search query"
-msgstr "Keine Suchanfrage"
-
-#: src/geo_activity_playground/features/heatmap/blueprint.py:253
-#, python-format
-msgid "Deleted search query #%d"
-msgstr "Suchanfrage #%d gelöscht"
+#: src/geo_activity_playground/features/heatmap/blueprint.py:244
+#: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:17
+msgid "All activities"
+msgstr "Alle Aktivitäten"
 
 #: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:4
-#: src/geo_activity_playground/webui/templates/page.html.j2:89
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:33
+#: src/geo_activity_playground/webui/templates/page.html.j2:90
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:8
 msgid "Heatmap"
 msgstr "Intensitätskarte"
 
-#: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:13
+#: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:15
 msgid "Download heatmap in visible area"
 msgstr ""
 
@@ -1889,8 +2181,8 @@ msgid "Cached tiles:"
 msgstr ""
 
 #: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:20
-msgid "Search query"
-msgstr ""
+msgid "Smart collection"
+msgstr "Intelligente Sammlung"
 
 #: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:22
 msgid "Cached activities"
@@ -1900,37 +2192,29 @@ msgstr ""
 msgid "Last used"
 msgstr ""
 
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:33
-msgid "favorite"
-msgstr ""
-
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:35
-msgid "not favorite"
-msgstr ""
-
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:41
+#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:34
 msgid "never"
 msgstr ""
 
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:48
+#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:41
 msgid "No heatmap cache tiles are stored."
 msgstr ""
 
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:52
+#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:45
 msgid "Are you sure you want to clear all heatmap cache tiles?"
 msgstr ""
 
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:55
+#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:48
 msgid "Drop all heatmap cache"
 msgstr ""
 
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:58
+#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:51
 msgid ""
 "Are you sure you want to remove stale heatmap cache tiles (unused for six"
 " months, including never-used imported tiles)?"
 msgstr ""
 
-#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:61
+#: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:54
 msgid "Drop stale heatmap cache (6 months)"
 msgstr ""
 
@@ -2079,7 +2363,7 @@ msgid "Delete this photo?"
 msgstr ""
 
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/index.html.j2:4
-#: src/geo_activity_playground/webui/templates/page.html.j2:110
+#: src/geo_activity_playground/webui/templates/page.html.j2:111
 msgid "Maintenance"
 msgstr "Wartung"
 
@@ -2126,46 +2410,39 @@ msgstr ""
 msgid "Mark as done"
 msgstr ""
 
-#: src/geo_activity_playground/features/places/blueprint.py:87
+#: src/geo_activity_playground/features/places/blueprint.py:86
 #, python-format
 msgid "Created place “%(name)s”."
 msgstr "Ort „%(name)s“ erstellt."
 
-#: src/geo_activity_playground/features/places/blueprint.py:101
+#: src/geo_activity_playground/features/places/blueprint.py:100
 #, python-format
 msgid "Updated place “%(name)s”."
 msgstr "Ort „%(name)s“ aktualisiert."
 
-#: src/geo_activity_playground/features/places/blueprint.py:115
+#: src/geo_activity_playground/features/places/blueprint.py:114
 #, python-format
 msgid "Deleted place “%(name)s”."
 msgstr "Ort „%(name)s“ gelöscht."
 
-#: src/geo_activity_playground/features/places/blueprint.py:125
+#: src/geo_activity_playground/features/places/blueprint.py:124
 msgid "A place needs a name and a position."
 msgstr "Ein Ort braucht einen Namen und eine Position."
 
-#: src/geo_activity_playground/features/places/blueprint.py:191
-#: src/geo_activity_playground/features/places/blueprint.py:200
+#: src/geo_activity_playground/features/places/blueprint.py:190
+#: src/geo_activity_playground/features/places/blueprint.py:199
 msgid "To"
 msgstr "Nach"
 
-#: src/geo_activity_playground/features/places/blueprint.py:194
-#: src/geo_activity_playground/features/places/blueprint.py:199
+#: src/geo_activity_playground/features/places/blueprint.py:193
+#: src/geo_activity_playground/features/places/blueprint.py:198
 msgid "From"
 msgstr "Von"
 
-#: src/geo_activity_playground/features/places/blueprint.py:197
-#: src/geo_activity_playground/features/places/blueprint.py:201
+#: src/geo_activity_playground/features/places/blueprint.py:196
+#: src/geo_activity_playground/features/places/blueprint.py:200
 msgid "Legs"
 msgstr "Etappen"
-
-#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:6
-#: src/geo_activity_playground/features/places/templates/places/edit.html.j2:155
-#: src/geo_activity_playground/features/places/templates/places/index.html.j2:4
-#: src/geo_activity_playground/webui/templates/page.html.j2:75
-msgid "Places"
-msgstr "Orte"
 
 #: src/geo_activity_playground/features/places/templates/places/edit.html.j2:11
 msgid "Edit places"
@@ -2235,10 +2512,6 @@ msgstr ""
 #: src/geo_activity_playground/features/places/templates/places/index.html.j2:8
 msgid "Create and edit places"
 msgstr "Orte erstellen und bearbeiten"
-
-#: src/geo_activity_playground/features/places/templates/places/index.html.j2:16
-msgid "Map"
-msgstr "Karte"
 
 #: src/geo_activity_playground/features/places/templates/places/index.html.j2:23
 msgid "round trips"
@@ -2376,11 +2649,6 @@ msgstr "Endbreitengrad / °"
 msgid "End longitude / °"
 msgstr "Endlängengrad / °"
 
-#: src/geo_activity_playground/features/plot_builder/analysis.py:42
-#: src/geo_activity_playground/features/plot_builder/analysis.py:59
-msgid "Activity kind"
-msgstr "Aktivitätsart"
-
 #: src/geo_activity_playground/features/plot_builder/analysis.py:44
 #: src/geo_activity_playground/features/plot_builder/analysis.py:61
 #: src/geo_activity_playground/features/summary/plots.py:123
@@ -2419,10 +2687,6 @@ msgstr "ISO-Woche"
 msgid "Day of month"
 msgstr "Tag des Monats"
 
-#: src/geo_activity_playground/features/plot_builder/analysis.py:53
-msgid "Day of week"
-msgstr "Wochentag"
-
 #: src/geo_activity_playground/features/plot_builder/analysis.py:54
 #: src/geo_activity_playground/features/summary/plots.py:173
 msgid "ISO Day"
@@ -2440,7 +2704,7 @@ msgstr "Dauer / s"
 #: src/geo_activity_playground/features/segments/analysis.py:67
 #: src/geo_activity_playground/features/segments/analysis.py:76
 #: src/geo_activity_playground/features/segments/analysis.py:78
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:62
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:64
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/activity.html.j2:23
 #: src/geo_activity_playground/webui/columns.py:110
 msgid "Direction"
@@ -2468,7 +2732,7 @@ msgstr "Distanz / m"
 
 #: src/geo_activity_playground/features/segments/templates/segments/index.html.j2:4
 #: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:6
-#: src/geo_activity_playground/webui/templates/page.html.j2:73
+#: src/geo_activity_playground/webui/templates/page.html.j2:74
 msgid "Segments"
 msgstr "Segmente"
 
@@ -2527,57 +2791,57 @@ msgstr ""
 msgid "Matched activities"
 msgstr ""
 
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:65
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:56
+msgid "Open in search"
+msgstr "In der Suche öffnen"
+
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:67
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:58
 msgid "Avg. Speed / km/h"
 msgstr ""
 
-#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:66
+#: src/geo_activity_playground/features/segments/templates/segments/show.html.j2:68
 msgid "Avg. Power / W"
 msgstr ""
 
 #: src/geo_activity_playground/features/sharepic/render.py:44
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:199
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:205
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster.html.j2:57
 msgid "Moving time"
 msgstr "Bewegungszeit"
 
 #: src/geo_activity_playground/features/sharepic/render.py:45
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:187
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:193
 msgid "Average speed"
 msgstr "Durchschnittsgeschwindigkeit"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:55
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:61
 msgid "Either lies on the other"
 msgstr "Eine liegt auf der anderen"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:56
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:62
 msgid "Both lie on each other"
 msgstr "Beide liegen aufeinander"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:57
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:63
 msgid "This lies on the other"
 msgstr "Diese liegt auf der anderen"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:58
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:64
 msgid "The other lies on this"
 msgstr "Die andere liegt auf dieser"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:61
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:67
 msgid "Closest first"
 msgstr "Ähnlichste zuerst"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:61
-msgid "Newest first"
-msgstr "Neueste zuerst"
-
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:183
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:192
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:189
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:198
 msgid "Average speed / km/h"
 msgstr "Durchschnittsgeschwindigkeit / km/h"
 
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:184
-#: src/geo_activity_playground/features/similar_routes/blueprint.py:204
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:190
+#: src/geo_activity_playground/features/similar_routes/blueprint.py:210
 msgid "Moving time / min"
 msgstr "Bewegungszeit / min"
 
@@ -2596,10 +2860,6 @@ msgstr ""
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster-macros.html.j2:4
 msgid "Quantile"
 msgstr "Quantil"
-
-#: src/geo_activity_playground/features/similar_routes/templates/similar_routes/activity.html.j2:32
-msgid "Sort"
-msgstr "Sortierung"
 
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/activity.html.j2:45
 #: src/geo_activity_playground/features/similar_routes/templates/similar_routes/cluster-macros.html.j2:14
@@ -2664,6 +2924,7 @@ msgstr ""
 
 #: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:94
 #: src/geo_activity_playground/webui/templates/home.html.j2:140
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:24
 msgid "or"
 msgstr "oder"
 
@@ -2738,7 +2999,8 @@ msgid "ISO Weekday"
 msgstr "ISO-Wochentag"
 
 #: src/geo_activity_playground/features/summary/templates/summary/index.html.j2:7
-#: src/geo_activity_playground/webui/templates/page.html.j2:97
+#: src/geo_activity_playground/webui/templates/page.html.j2:98
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:10
 msgid "Summary Statistics"
 msgstr ""
 
@@ -2898,53 +3160,91 @@ msgstr ""
 msgid "Last year"
 msgstr "Letztes Jahr"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:122
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:46
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:89
+#, python-format
+msgid "Saved the smart collection “%(name)s”."
+msgstr "Intelligente Sammlung „%(name)s“ gespeichert."
+
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:99
+#, python-format
+msgid ""
+"“%(name)s” selects the activities that count for explorer tiles. Choose "
+"others in the settings before deleting it."
+msgstr ""
+"„%(name)s“ bestimmt die Aktivitäten, die für die Kacheln zählen. Wähle in"
+" den Einstellungen andere aus, bevor du sie löschst."
+
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:109
+#, python-format
+msgid "Deleted the smart collection “%(name)s”."
+msgstr "Intelligente Sammlung „%(name)s“ gelöscht."
+
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:124
+msgid "A smart collection needs a name."
+msgstr "Eine intelligente Sammlung braucht einen Namen."
+
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:126
+msgid "A smart collection needs at least one filter."
+msgstr "Eine intelligente Sammlung braucht mindestens einen Filter."
+
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:131
+#, python-format
+msgid "There already is a smart collection “%(name)s”."
+msgstr "Es gibt bereits eine intelligente Sammlung „%(name)s“."
+
+#: src/geo_activity_playground/webui/blueprints/collections_blueprint.py:136
+#, python-format
+msgid "The smart collection “%(name)s” already has this filter."
+msgstr "Die intelligente Sammlung „%(name)s“ hat bereits diesen Filter."
+
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:125
 msgid "No geospatial data"
 msgstr "Keine Geodaten"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:123
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:126
 msgid "Parse error"
 msgstr "Lesefehler"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:124
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:127
 msgid "Empty time series"
 msgstr "Leere Zeitreihe"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:125
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:128
 msgid "Deleted by user"
 msgstr "Vom Benutzer gelöscht"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:126
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:129
 msgid "Merged as a cross-source duplicate"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:132
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:135
 msgid "Directory / Manual Upload"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:133
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:136
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:9
 msgid "Strava API"
 msgstr "Strava API"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:134
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:137
 msgid "Strava Export"
 msgstr "Strava-Export"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:135
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:138
 msgid "Hammerhead"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:136
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:139
 #: src/geo_activity_playground/webui/templates/settings/garmin.html.j2:8
 msgid "Garmin Connect"
 msgstr "Garmin Connect"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:293
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:298
 msgid "The activity will be imported again on the next import scan."
 msgstr "Die Aktivität wird beim nächsten Import-Scan erneut importiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:309
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:314
 #, python-format
 msgid ""
 "Cleared %(count)s failed imports. They will be retried on the next import"
@@ -2953,53 +3253,53 @@ msgstr ""
 "%(count)s fehlgeschlagene Importe zurückgesetzt. Sie werden beim nächsten"
 " Import-Scan erneut versucht."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:345
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:350
 msgid "Updated duplicate matching settings."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:400
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:405
 msgid "Invalid choice."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:404
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:409
 msgid "Merged the duplicate; the other activity has been removed."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:417
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:422
 msgid ""
 "Dismissed; these activities will not be flagged as duplicates of each "
 "other again unless re-imported."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:434
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:439
 msgid "Tile visit state has been reset and re-indexed."
 msgstr "Kachelbesuchs-Status wurde zurückgesetzt und neu indiziert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:441
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:446
 #, python-format
 msgid "Cleared %(dropped)s cached filtered cluster states."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:451
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:456
 #, python-format
 msgid ""
 "Dropped %(dropped)s cached filtered cluster states (unused for six "
 "months)."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:462
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:467
 msgid "The explorer tile history has been recomputed."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:474
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:479
 msgid "All activities have been re-enriched."
 msgstr "Alle Aktivitäten wurden neu angereichert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:486
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:491
 msgid "Activities have been repaired and reprocessed."
 msgstr "Aktivitäten wurden repariert und neu verarbeitet."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:494
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:499
 msgid ""
 "Local activity state has been wiped. Equipment, kinds, and Strava API "
 "credentials were preserved."
@@ -3007,7 +3307,7 @@ msgstr ""
 "Lokaler Aktivitätsbestand wurde gelöscht. Ausrüstung, Arten und Strava-"
 "API-Zugangsdaten blieben erhalten."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:505
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:510
 #, python-format
 msgid ""
 "Refreshed activity names from Strava. Updated %(updated_names)s "
@@ -3016,7 +3316,7 @@ msgstr ""
 "Aktivitätsnamen von Strava aktualisiert. %(updated_names)s Aktivitäten "
 "aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:515
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:520
 #, python-format
 msgid ""
 "Re-parsed %(reparsed)s activities from their source data, %(skipped)s "
@@ -3025,188 +3325,188 @@ msgstr ""
 "%(reparsed)s Aktivitäten wurden erneut aus ihren Quelldaten eingelesen, "
 "%(skipped)s übersprungen, weil ihre Quelldaten nicht verfügbar sind."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:536
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:541
 msgid "Activity timezones have been fixed."
 msgstr "Zeitzonen der Aktivitäten wurden korrigiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:582
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:587
 #, python-format
 msgid "'%(code)s' is not a known ISO 4217 currency code."
 msgstr "„%(code)s“ ist kein bekannter ISO-4217-Währungscode."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:588
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:593
 msgid "Currency updated."
 msgstr "Währung aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:676
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:681
 msgid "Visited"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:678
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:683
 msgid "New in this activity"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:680
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:685
 msgid "New in this activity, joined a cluster"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:683
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:688
 msgid "Visited before, joined a cluster in this activity"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:685
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:690
 msgid "Part of max cluster"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:686
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:691
 msgid "Part of other cluster"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:687
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:692
 msgid "Part of cluster before this activity"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:692
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:697
 msgid "Tile state"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:694
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:699
 msgid ""
 "These roles mean the same thing in every color strategy that uses them: "
 "whether a tile has been visited at all, is missing, or was marked "
 "inaccessible."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:705
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:710
 msgid "Cluster layer"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:707
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:712
 msgid ""
 "Used together by the “Max Cluster” color strategy to set apart the "
 "largest cluster from the rest."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:713
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:718
 msgid "Activity highlight layer"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:715
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:720
 msgid ""
 "Used together by the “New Tiles & Cluster Growth” color strategy to show "
 "what one activity changed: newly visited tiles, tiles that newly joined a"
 " cluster, and tiles that were already part of a cluster before."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:759
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:764
 msgid "Updated tile rendering."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:793
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:798
 msgid "Solid"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:794
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:799
 msgid "Dashed"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:967
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:972
 msgid "Updated privacy zone settings."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:989
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1022
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:994
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1027
 msgid "Zone name is required."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:995
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1029
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1000
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1034
 #, python-format
 msgid "A privacy zone named '%(name)s' already exists."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1007
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1012
 #, python-format
 msgid "Privacy zone '%(name)s' added."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1042
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1047
 #, python-format
 msgid "Privacy zone '%(name)s' updated."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1060
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1065
 #, python-format
 msgid "Privacy zone '%(name)s' deleted."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1094
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1099
 msgid "Updated summary table columns."
 msgstr "Spalten der Übersichtstabellen aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1128
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1133
 msgid "Updated explorer zoom levels."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1132
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1137
 msgid "At least one zoom level has to be enabled."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1180
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1174
 msgid "Updated the activities counting for explorer tiles."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1201
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1195
 msgid "Updated explorer tile settings."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1217
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1211
 msgid "Updated map display preferences."
 msgstr "Kartendarstellungs-Einstellungen aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1233
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1227
 msgid "Updated sharepic preferences."
 msgstr "Teilbild-Einstellungen aktualisiert."
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1363
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1357
 #, python-format
 msgid "The map tile URL has not been saved: %(error)s"
 msgstr "Die Kartenkachel-URL wurde nicht gespeichert: %(error)s"
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1383
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1377
 #, python-format
 msgid "'%(mode)s' is not a known blend mode."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1391
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1385
 msgid "Tile settings updated."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1426
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1420
 #, python-format
 msgid "Could not parse GeoJSON for %(name)s due to the following error: %(error)s"
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1437
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1431
 #, python-format
 msgid "Pasted GeoJSON for %(name)s must be of type 'FeatureCollection'."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1449
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1443
 #, python-format
 msgid ""
 "Pasted GeoJSON for %(name)s must contain exactly one feature. You cannot "
 "have multiple shapes for one privacy zone."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1461
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1455
 #, python-format
 msgid ""
 "Geometry for %(name)s is not a polygon. You need to create a polygon (or "
 "circle or rectangle)."
 msgstr ""
 
-#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1473
+#: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:1467
 #, python-format
 msgid ""
 "Polygon for %(name)s consists of multiple polygons. Please supply a "
@@ -3262,7 +3562,7 @@ msgid "set up Strava API"
 msgstr "Strava-API einrichten"
 
 #: src/geo_activity_playground/webui/templates/page.html.j2:12
-#: src/geo_activity_playground/webui/templates/page.html.j2:140
+#: src/geo_activity_playground/webui/templates/page.html.j2:141
 msgid "Geo Activity Playground"
 msgstr "Geo-Aktivitäts-Spielplatz"
 
@@ -3279,97 +3579,104 @@ msgstr ""
 msgid "Search as Map"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:72
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:4
+#: src/geo_activity_playground/webui/templates/page.html.j2:70
+msgid "Smart Collections"
+msgstr "Intelligente Sammlungen"
+
+#: src/geo_activity_playground/webui/templates/page.html.j2:73
 msgid "Bubble Chart"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:74
+#: src/geo_activity_playground/webui/templates/page.html.j2:75
 msgid "Route Clusters"
 msgstr "Routen-Cluster"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:79
+#: src/geo_activity_playground/webui/templates/page.html.j2:80
 msgid "Explorer"
 msgstr "Kacheln"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:83
+#: src/geo_activity_playground/webui/templates/page.html.j2:84
 msgid "Video Export"
 msgstr "Videoexport"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:87
+#: src/geo_activity_playground/webui/templates/page.html.j2:88
 msgid "Maps"
 msgstr "Karten"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:94
+#: src/geo_activity_playground/webui/templates/page.html.j2:95
 msgid "Statistics"
 msgstr "Statistiken"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:98
+#: src/geo_activity_playground/webui/templates/page.html.j2:99
 msgid "Year & Month Wrap"
 msgstr "Jahres- & Monatsrückblick"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:101
+#: src/geo_activity_playground/webui/templates/page.html.j2:102
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:12
 msgid "Eddington Number"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:102
+#: src/geo_activity_playground/webui/templates/page.html.j2:103
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:13
 msgid "Elevation Eddington Number"
 msgstr "Höhenmeter-Eddington-Zahl"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:106
+#: src/geo_activity_playground/webui/templates/page.html.j2:107
 msgid "Gear"
 msgstr "Material"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:114
+#: src/geo_activity_playground/webui/templates/page.html.j2:115
 msgid "Data"
 msgstr "Daten"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:116
+#: src/geo_activity_playground/webui/templates/page.html.j2:117
 msgid "Upload Activities"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:117
+#: src/geo_activity_playground/webui/templates/page.html.j2:118
 msgid "Upload Photos"
 msgstr "Fotos hochladen"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:118
+#: src/geo_activity_playground/webui/templates/page.html.j2:119
 msgid "Scan New Activities"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:120
+#: src/geo_activity_playground/webui/templates/page.html.j2:121
 msgid "Data Export"
 msgstr "Datenexport"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:124
+#: src/geo_activity_playground/webui/templates/page.html.j2:125
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:85
 #: src/geo_activity_playground/webui/templates/settings/index.html.j2:8
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:143
+#: src/geo_activity_playground/webui/templates/page.html.j2:144
 msgid "Toggle navigation"
 msgstr "Navigation umschalten"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:204
+#: src/geo_activity_playground/webui/templates/page.html.j2:205
 msgid "Toggle theme"
 msgstr "Design wechseln"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:205
+#: src/geo_activity_playground/webui/templates/page.html.j2:206
 msgid "Theme"
 msgstr "Design"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:211
+#: src/geo_activity_playground/webui/templates/page.html.j2:212
 msgid "Light"
 msgstr "Hell"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:217
+#: src/geo_activity_playground/webui/templates/page.html.j2:218
 msgid "Dark"
 msgstr "Dunkel"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:223
+#: src/geo_activity_playground/webui/templates/page.html.j2:224
 msgid "Auto"
 msgstr "Automatisch"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:231
+#: src/geo_activity_playground/webui/templates/page.html.j2:232
 msgid ""
 "Are you sure you want to shut down the server? This will terminate the "
 "application."
@@ -3377,28 +3684,28 @@ msgstr ""
 "Möchtest du den Server wirklich herunterfahren? Die Anwendung wird "
 "dadurch beendet."
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:233
+#: src/geo_activity_playground/webui/templates/page.html.j2:234
 msgid "Shutdown Server"
 msgstr "Server herunterfahren"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:244
+#: src/geo_activity_playground/webui/templates/page.html.j2:245
 #, python-format
 msgid "You previously used version %(old)s and are now on version %(new)s."
 msgstr "Du hast zuvor Version %(old)s verwendet, jetzt läuft Version %(new)s."
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:247
+#: src/geo_activity_playground/webui/templates/page.html.j2:248
 msgid "See the changelog."
 msgstr "Zum Changelog."
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:248
+#: src/geo_activity_playground/webui/templates/page.html.j2:249
 msgid "Close"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:269
+#: src/geo_activity_playground/webui/templates/page.html.j2:270
 msgid "Version"
 msgstr "Version"
 
-#: src/geo_activity_playground/webui/templates/page.html.j2:278
+#: src/geo_activity_playground/webui/templates/page.html.j2:279
 msgid "Documentation"
 msgstr "Dokumentation"
 
@@ -3406,65 +3713,111 @@ msgstr "Dokumentation"
 msgid "Loading …"
 msgstr ""
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:22
-msgid "Activity Filter"
-msgstr "Aktivitätsfilter"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:5
+msgid "Filter as text"
+msgstr "Filter als Text"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:42
-msgid "Case sensitive"
-msgstr "Groß-/Kleinschreibung beachten"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:20
+msgid "Add filter, e.g. kind:, equipment:, date: …"
+msgstr "Filter hinzufügen, z. B. kind:, equipment:, date: …"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:48
-msgid "After"
-msgstr "Nach"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:21
+msgid "Add filter"
+msgstr "Filter hinzufügen"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:53
-msgid "Until"
-msgstr "Bis"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:22
+#, python-brace-format
+msgid "Name contains “{text}”"
+msgstr "Name enthält „{text}“"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:59
-msgid "Distance minimum"
-msgstr "Mindestdistanz"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:23
+msgid "not"
+msgstr "nicht"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:64
-msgid "Distance maximum"
-msgstr "Maximaldistanz"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:25
+msgid "Unknown filter"
+msgstr "Unbekannter Filter"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:70
-msgid "Start place"
-msgstr "Startort"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:26
+msgid "No suggestions, press Enter to use the value as typed."
+msgstr "Keine Vorschläge, mit Enter wird der Wert wie eingegeben übernommen."
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:70
-msgid "End place"
-msgstr "Zielort"
+#: src/geo_activity_playground/webui/templates/query_bar.html.j2:27
+msgid "Remove"
+msgstr "Entfernen"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:70
-msgid "Stopped at place"
-msgstr "Halt an Ort"
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:6
+msgid "Table"
+msgstr "Tabelle"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:74
-msgid "Any"
-msgstr "Beliebig"
-
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:152
-msgid "Exclude tags"
-msgstr "Tags ausschließen"
-
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:168
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:19
 msgid "Filter"
 msgstr "Filtern"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:171
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:20
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:177
-msgid "Favorite queries"
-msgstr "Gespeicherte Suchen"
+#: src/geo_activity_playground/webui/templates/collections/edit.html.j2:21
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:23
+msgid "Edit as text"
+msgstr "Als Text bearbeiten"
 
-#: src/geo_activity_playground/webui/templates/search_form.html.j2:184
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:31
+msgid "Save as collection"
+msgstr "Als Sammlung speichern"
+
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:46
+msgid "Saved filters"
+msgstr "Gespeicherte Filter"
+
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:50
+msgid "Smart collections"
+msgstr "Intelligente Sammlungen"
+
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:56
 msgid "Last queries"
 msgstr "Letzte Suchen"
+
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:68
+msgid "Open in"
+msgstr "Öffnen in"
+
+#: src/geo_activity_playground/webui/templates/query_form.html.j2:79
+msgid "Color by"
+msgstr "Einfärben nach"
+
+#: src/geo_activity_playground/webui/templates/collections/edit.html.j2:4
+msgid "Edit Smart Collection"
+msgstr "Intelligente Sammlung bearbeiten"
+
+#: src/geo_activity_playground/webui/templates/collections/edit.html.j2:13
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:14
+msgid "Filter criteria"
+msgstr "Filterkriterien"
+
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:6
+msgid ""
+"A smart collection is a named filter. Its activities always follow the "
+"filter, so new activities join on their own. Create one with “Save as "
+"collection” on any page with a filter."
+msgstr ""
+"Eine intelligente Sammlung ist ein benannter Filter. Ihre Aktivitäten "
+"richten sich immer nach dem Filter, neue Aktivitäten kommen also von "
+"selbst dazu. Auf jeder Seite mit Filter lässt sich mit „Als Sammlung "
+"speichern“ eine anlegen."
+
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:26
+msgid "Explorer tiles"
+msgstr "Kacheln"
+
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:36
+msgid "Are you sure you want to delete this smart collection?"
+msgstr "Möchtest du diese intelligente Sammlung wirklich löschen?"
+
+#: src/geo_activity_playground/webui/templates/collections/index.html.j2:46
+msgid "There are no smart collections yet."
+msgstr "Es gibt noch keine intelligenten Sammlungen."
 
 #: src/geo_activity_playground/webui/templates/search/index.html.j2:5
 msgid "Activities Overview & Search"
@@ -3509,23 +3862,24 @@ msgstr "Zeige die neuesten"
 msgid "activities on one map."
 msgstr "Aktivitäten auf einer Karte."
 
-#: src/geo_activity_playground/webui/templates/search/map.html.j2:97
+#: src/geo_activity_playground/webui/templates/search/map.html.j2:98
 msgid "Pagination"
 msgstr "Seitennavigation"
 
-#: src/geo_activity_playground/webui/templates/search/map.html.j2:100
+#: src/geo_activity_playground/webui/templates/search/map.html.j2:101
 msgid "Previous"
 msgstr "Zurück"
 
-#: src/geo_activity_playground/webui/templates/search/map.html.j2:108
+#: src/geo_activity_playground/webui/templates/search/map.html.j2:109
 msgid "Next"
 msgstr "Weiter"
 
-#: src/geo_activity_playground/webui/templates/search/map.html.j2:112
+#: src/geo_activity_playground/webui/templates/search/map.html.j2:113
 msgid "of"
 msgstr "von"
 
-#: src/geo_activity_playground/webui/templates/search/map.html.j2:115
+#: src/geo_activity_playground/webui/templates/search/map.html.j2:116
+#: src/geo_activity_playground/webui/templates/search/no-results.html.j2:9
 msgid "No activities match the filter."
 msgstr "Keine Aktivitäten passen zum Filter."
 
@@ -3609,6 +3963,7 @@ msgstr ""
 #: src/geo_activity_playground/webui/templates/settings/base.html.j2:33
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:4
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:8
+#: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:15
 msgid "Counted Activities"
 msgstr ""
 
@@ -3815,23 +4170,38 @@ msgstr "Keine ausgeschlossenen Aktivitäten vorhanden."
 
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:10
 msgid ""
-"Only the selected kinds count toward explorer tiles, clusters and "
-"squares. Leave everything unselected to count every activity. This is "
-"where you exclude the kinds you were not moving under your own power, "
-"such as car or train rides."
+"Only the activities in the selected smart collection count toward "
+"explorer tiles, clusters and squares. This is where you leave out "
+"activities that you did not do under your own power, such as car or train"
+" rides."
 msgstr ""
+"Nur die Aktivitäten der ausgewählten intelligenten Sammlung zählen für "
+"Kacheln, Cluster und Quadrate. Hier lässt du Aktivitäten weg, die du "
+"nicht aus eigener Kraft gemacht hast, wie Auto- oder Zugfahrten."
 
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:12
+#, python-format
 msgid ""
-"A kind that you add later is not selected automatically, so its "
-"activities will not count until you come back here and select it."
+"Create the collection by filtering your activities, e.g. with "
+"%(example)s, and saving the filter as a collection."
 msgstr ""
+"Lege die Sammlung an, indem du deine Aktivitäten filterst, z. B. mit "
+"%(example)s, und den Filter als Sammlung speicherst."
+
+#: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:12
+msgid "Filter activities"
+msgstr "Aktivitäten filtern"
 
 #: src/geo_activity_playground/webui/templates/settings/explorer-counted-activities.html.j2:25
 msgid ""
-"Changing this rebuilds the tile visits from the stored activity tiles. "
-"Nothing is re-imported, but it takes a moment."
+"Saving rebuilds the tile visits from the stored activity tiles. Nothing "
+"is re-imported, but it takes a moment. Save again if activities have "
+"entered or left the collection because you edited them."
 msgstr ""
+"Beim Speichern werden die Kachelbesuche aus den gespeicherten Kacheln der"
+" Aktivitäten neu aufgebaut. Es wird nichts neu importiert, aber es dauert"
+" einen Moment. Speichere erneut, wenn Aktivitäten durch Bearbeiten in die"
+" Sammlung gekommen oder aus ihr herausgefallen sind."
 
 #: src/geo_activity_playground/webui/templates/settings/explorer-tiles.html.j2:10
 msgid ""
@@ -5058,28 +5428,28 @@ msgstr ""
 #~ msgstr "Details für jede Ausrüstung"
 
 #~ msgid "Activities Through Tile"
-#~ msgstr "Aktivitäten durch Kachel"
+#~ msgstr ""
 
 #~ msgid "Showing"
-#~ msgstr "Zeige"
+#~ msgstr ""
 
 #~ msgid "activities passing through tile"
-#~ msgstr "Aktivitäten durch Kachel"
+#~ msgstr ""
 
 #~ msgid "zoom"
-#~ msgstr "Zoom"
+#~ msgstr ""
 
 #~ msgid "with radius"
-#~ msgstr "mit Radius"
+#~ msgstr ""
 
 #~ msgid "tiles"
-#~ msgstr "Kacheln"
+#~ msgstr ""
 
 #~ msgid "Search Radius:"
-#~ msgstr "Suchradius:"
+#~ msgstr ""
 
 #~ msgid "No activities found passing through this tile."
-#~ msgstr "Keine Aktivitäten gefunden, die durch diese Kachel führen."
+#~ msgstr ""
 
 #~ msgid ""
 #~ "You try to access explorer tiles "
@@ -5733,4 +6103,79 @@ msgstr ""
 #~ "übernimmst du Verbesserungen an den "
 #~ "Parsern oder reparierst einen beschädigten "
 #~ "Zeitreihen-Cache."
+
+#~ msgid "No search query"
+#~ msgstr "Keine Suchanfrage"
+
+#~ msgid "Deleted search query #%d"
+#~ msgstr "Suchanfrage #%d gelöscht"
+
+#~ msgid "Search query"
+#~ msgstr ""
+
+#~ msgid "favorite"
+#~ msgstr ""
+
+#~ msgid "not favorite"
+#~ msgstr ""
+
+#~ msgid "Activity Filter"
+#~ msgstr "Aktivitätsfilter"
+
+#~ msgid "Case sensitive"
+#~ msgstr "Groß-/Kleinschreibung beachten"
+
+#~ msgid "After"
+#~ msgstr "Nach"
+
+#~ msgid "Until"
+#~ msgstr "Bis"
+
+#~ msgid "Distance minimum"
+#~ msgstr "Mindestdistanz"
+
+#~ msgid "Distance maximum"
+#~ msgstr "Maximaldistanz"
+
+#~ msgid "Start place"
+#~ msgstr "Startort"
+
+#~ msgid "End place"
+#~ msgstr "Zielort"
+
+#~ msgid "Stopped at place"
+#~ msgstr "Halt an Ort"
+
+#~ msgid "Any"
+#~ msgstr "Beliebig"
+
+#~ msgid "Exclude tags"
+#~ msgstr "Tags ausschließen"
+
+#~ msgid "Favorite queries"
+#~ msgstr "Gespeicherte Suchen"
+
+#~ msgid ""
+#~ "Only the selected kinds count toward "
+#~ "explorer tiles, clusters and squares. "
+#~ "Leave everything unselected to count "
+#~ "every activity. This is where you "
+#~ "exclude the kinds you were not "
+#~ "moving under your own power, such "
+#~ "as car or train rides."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "A kind that you add later is "
+#~ "not selected automatically, so its "
+#~ "activities will not count until you "
+#~ "come back here and select it."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Changing this rebuilds the tile visits"
+#~ " from the stored activity tiles. "
+#~ "Nothing is re-imported, but it "
+#~ "takes a moment."
+#~ msgstr ""
 

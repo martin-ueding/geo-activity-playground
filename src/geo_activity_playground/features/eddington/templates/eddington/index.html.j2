@@ -4,7 +4,7 @@
 <h1 class="mb-3">{{ _('Eddington Number for %(display_name)s', display_name=display_name) }}</h1>
 
 <div class="mb-3">
-    {% include "search_form.html.j2" %}
+    {% include "query_form.html.j2" %}
 </div>
 
 <div class="row mb-3">
@@ -17,18 +17,8 @@
                     {% for dv in divisor_values_avail %}
                     <option {% if dv==eddington_divisor %} selected {% endif %}>{{ dv }}</option>
                     {% endfor %}
-                    {% for key, value in query.items() %}
-                        {% if value and key != "active" %}
-                            {% if value is string %}
-                                <input type="hidden" name="{{ key }}" value="{{ value }}"/>
-                            {% else %}
-                                {% for v in value %}
-                                <input type="hidden" name="{{ key }}" value="{{ v }}"/>
-                                {% endfor %}
-                            {% endif %}
-                        {% endif %}
-                    {% endfor %}
                 </select>
+                <input type="hidden" name="q" value="{{ query_text }}">
             </div>
         </form>
         {% endif %}

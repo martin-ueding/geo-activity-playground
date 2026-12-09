@@ -4,7 +4,6 @@ from flask import Blueprint, render_template
 
 from ...core.config import ConfigAccessor
 from ...core.datamodel import DB, query_activity_meta
-from ...core.meta_search import apply_search_filter
 from ...features.plot_builder.analysis import make_parametric_plot
 from ...features.plot_builder.model import PlotSpec
 from ...webui.authenticator import Authenticator
@@ -26,9 +25,11 @@ def make_summary_blueprint(
 
     @blueprint.route("/")
     def index():
-        primitives, search_vars = search_context(authenticator)
+        query, search_vars = search_context(authenticator)
 
-        df = apply_search_filter(primitives)
+        df = query.activities()
+        if not len(df):
+            return render_template("search/no-results.html.j2", **search_vars)
 
         df_without_nan = df.loc[~pd.isna(df["start_local"])]
 

@@ -12,12 +12,14 @@ import sqlalchemy
 from flask import Flask
 from werkzeug.routing import Rule
 
+from geo_activity_playground.core.activity_query import ActivityQuery
 from geo_activity_playground.core.datamodel import (
     DB,
     Activity,
     Equipment,
     Kind,
     PrivacyZone,
+    SmartCollection,
     TileVisit,
 )
 
@@ -67,12 +69,18 @@ def samples(seeded_app: Flask) -> dict[str, object]:
             )
             DB.session.add(privacy_zone)
             DB.session.commit()
+        collection = SmartCollection(
+            name="Rides", query_json=ActivityQuery.parse("kind:Radfahrt").to_json()
+        )
+        DB.session.add(collection)
+        DB.session.commit()
         time_series = activity.time_series
         start: dt.datetime = activity.start
 
         return {
             "activity_id": activity.id,
             "activity_name": activity.name,
+            "collection_id": collection.id,
             "equipment_id": equipment.id,
             "kind_id": kind.id,
             "privacy_zone_id": privacy_zone.id,
@@ -98,6 +106,7 @@ ID_SAMPLES = {
     "activity.geojson_line": "activity_id",
     "activity.show": "activity_id",
     "activity.trim": "activity_id",
+    "collections.edit": "collection_id",
     "equipment.edit": "equipment_id",
     "equipment.show": "equipment_id",
     "settings.kinds_edit": "kind_id",

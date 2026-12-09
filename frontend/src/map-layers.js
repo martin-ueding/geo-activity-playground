@@ -270,3 +270,51 @@ export function add_layers_to_map(map, config) {
     map.on('overlayadd', saveOverlays);
     map.on('overlayremove', saveOverlays);
 }
+
+const SEARCH_RADIUS_PX = 40;
+const SEARCH_RADII_M = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+
+/**
+ * Offers to search for activities near the point that was right-clicked.
+ *
+ * @param {L.Map} map - The Leaflet map instance
+ * @param {Object} config - Configuration object
+ * @param {string} config.searchUrl - URL of the search page
+ * @param {string|null} config.searchQuery - Active search as a query string
+ * @param {string} config.searchLabel - Link text, with `{radius}` as placeholder
+ * @param {string} config.filterLabel - Text of the link which stays on this page
+ */
+export function add_search_near_point(map, { searchUrl, searchQuery, searchLabel, filterLabel }) {
+    map.on('contextmenu', (e) => {
+        const { lat, lng } = e.latlng.wrap();
+        const point = map.latLngToContainerPoint(e.latlng);
+        const pixel_m = map.distance(e.latlng, map.containerPointToLatLng(point.add([1, 0])));
+        const radius_m = SEARCH_RADII_M.find((r) => r >= pixel_m * SEARCH_RADIUS_PX)
+            ?? SEARCH_RADII_M.at(-1);
+        const radius = radius_m < 1000 ? `${radius_m}m` : `${radius_m / 1000}km`;
+
+        const params = new URLSearchParams(searchQuery ?? '');
+        const term = `near:${lat.toFixed(5)},${lng.toFixed(5)}~${radius}`;
+        params.set('q', `${params.get('q') ?? ''} ${term}`.trim());
+
+        const content = document.createElement('div');
+        for (const [url, label] of [
+            [searchUrl, searchLabel.replace('{radius}', radius.replace(/(?=k?m$)/, '\u00a0'))],
+            [window.location.pathname, filterLabel],
+        ]) {
+            const link = document.createElement('a');
+            link.href = `${url}?${params}`;
+            link.textContent = label;
+            const line = document.createElement('div');
+            line.append(link);
+            content.append(line);
+        }
+
+        const circle = L.circle(e.latlng, { radius: radius_m }).addTo(map);
+        L.popup()
+            .setLatLng(e.latlng)
+            .setContent(content)
+            .on('remove', () => circle.remove())
+            .openOn(map);
+    });
+}

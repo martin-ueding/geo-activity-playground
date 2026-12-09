@@ -8,19 +8,23 @@ import sqlalchemy
 from flask import Blueprint, render_template, request
 from flask.typing import ResponseReturnValue
 from flask_babel import gettext as _
-from sqlalchemy.orm import aliased
 
 from ...core.config import ConfigAccessor
 from ...core.datamodel import DB, Activity, count_activities, get_activity_by_id
 from ...webui.plot_util import make_kind_scale, to_vega
 from .clustering import RouteCluster, cluster_routes, find_cluster, load_neighbors
-from .model import QUANTILES, RouteDistance
+from .model import (
+    DEFAULT_DIRECTION,
+    DEFAULT_MAX_DISTANCE_M,
+    DEFAULT_QUANTILE,
+    DIRECTIONS,
+    QUANTILES,
+    RouteDistance,
+    select_similar_routes,
+)
 
-DIRECTIONS = ["min", "max", "forward", "backward"]
-DEFAULT_DIRECTION = "max"
 SORTS = ["distance", "date"]
 MAX_RESULTS = 100
-DEFAULT_MAX_DISTANCE_M = 200.0
 DEFAULT_CLUSTER_QUANTILE = "p95"
 DEFAULT_CLUSTER_MAX_DISTANCE_M = 100.0
 
@@ -30,7 +34,9 @@ def make_similar_routes_blueprint(config_accessor: ConfigAccessor) -> Blueprint:
 
     @blueprint.route("/activity/<int:id>")
     def activity(id: int) -> ResponseReturnValue:
-        quantile, max_distance_m = _distance_args("p50", DEFAULT_MAX_DISTANCE_M)
+        quantile, max_distance_m = _distance_args(
+            DEFAULT_QUANTILE, DEFAULT_MAX_DISTANCE_M
+        )
         direction = request.args.get("direction", DEFAULT_DIRECTION)
         if direction not in DIRECTIONS:
             direction = DEFAULT_DIRECTION
@@ -218,40 +224,13 @@ def find_similar_routes(
     max_distance_m: float,
     sort: str = "distance",
 ) -> list[tuple[Activity, float]]:
-    forward = aliased(RouteDistance)
-    backward = aliased(RouteDistance)
-    match direction:
-        case "forward":
-            query = sqlalchemy.select(forward).where(forward.activity_id == activity_id)
-            other_id = forward.reference_activity_id
-            distance = getattr(forward, quantile)
-        case "backward":
-            query = sqlalchemy.select(backward).where(
-                backward.reference_activity_id == activity_id
-            )
-            other_id = backward.activity_id
-            distance = getattr(backward, quantile)
-        case "min" | "max":
-            query = (
-                sqlalchemy.select(forward)
-                .join(
-                    backward,
-                    (backward.activity_id == forward.reference_activity_id)
-                    & (backward.reference_activity_id == forward.activity_id),
-                )
-                .where(forward.activity_id == activity_id)
-            )
-            other_id = forward.reference_activity_id
-            combine = sqlalchemy.func.min if direction == "min" else sqlalchemy.func.max
-            distance = combine(getattr(forward, quantile), getattr(backward, quantile))
-        case _:
-            raise ValueError(f"Unknown direction {direction!r}.")
-
+    pairs = select_similar_routes(
+        activity_id, quantile, direction, max_distance_m
+    ).subquery()
     rows = DB.session.execute(
-        query.join(Activity, Activity.id == other_id)
-        .with_only_columns(Activity, distance, maintain_column_froms=True)
-        .where(distance.is_not(None), distance <= max_distance_m)
-        .order_by(Activity.start.desc() if sort == "date" else distance)
+        sqlalchemy.select(Activity, pairs.c.distance)
+        .join(pairs, Activity.id == pairs.c.activity_id)
+        .order_by(Activity.start.desc() if sort == "date" else pairs.c.distance)
         .limit(MAX_RESULTS)
     ).all()
     return [(activity, distance_m) for activity, distance_m in rows]

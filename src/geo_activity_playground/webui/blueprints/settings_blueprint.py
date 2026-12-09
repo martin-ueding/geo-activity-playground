@@ -31,9 +31,11 @@ from ...core.datamodel import (
     Equipment,
     Kind,
     PrivacyZone,
+    SmartCollection,
     StoredSearchQuery,
     Tag,
     TileVisit,
+    UiConfig,
     activity_tag_association_table,
 )
 from ...core.duplicate_matching import merge_duplicate, pick_winner
@@ -47,11 +49,11 @@ from ...core.raster_map import (
     tile_url_template_error,
 )
 from ...core.scan import refresh_stale_ingests
+from ...core.stored_queries import get_collections
 from ...core.tag_extraction import apply_tag_extraction, get_tags_with_extraction_regex
 from ...core.tile_visits import (
     _reset_tile_visits_db,
     compute_tile_visits_new,
-    rebuild_tile_visits_from_activity_tiles,
 )
 from ...features.activity_photos.model import Photo
 from ...features.directory_import.blueprint import register_directory_import_settings
@@ -61,6 +63,7 @@ from ...features.explorer.clustering import (
     delete_tile_evolution,
     mark_cluster_history_stale,
     rebuild_cluster_history,
+    rebuild_explorer_state,
 )
 from ...features.explorer.filtered import (
     delete_filtered_cluster_cache,
@@ -233,6 +236,8 @@ def _truncate_user_content_tables() -> None:
     DB.session.execute(sqlalchemy.delete(PlotSpec))
     DB.session.execute(sqlalchemy.delete(HeatmapTileCache))
     DB.session.execute(sqlalchemy.delete(StoredSearchQuery))
+    DB.session.execute(sqlalchemy.update(UiConfig).values(explorer_collection_id=None))
+    DB.session.execute(sqlalchemy.delete(SmartCollection))
     DB.session.execute(sqlalchemy.delete(ImportExclusion))
     DB.session.commit()
 
@@ -1149,33 +1154,22 @@ def make_settings_blueprint(
     @blueprint.route("/explorer-counted-activities")
     @needs_authentication(authenticator)
     def explorer_counted_activities():
-        ui_config = config_accessor.ui()
-        selected_kinds = set(json.loads(ui_config.explorer_filter_json).get("kind", []))
         return render_template(
             "settings/explorer-counted-activities.html.j2",
-            kinds=[
-                (kind.id, kind.name, kind.id in selected_kinds)
-                for kind in DB.session.scalars(
-                    sqlalchemy.select(Kind).order_by(Kind.name)
-                ).all()
-            ],
+            collections=get_collections(),
+            selected_id=config_accessor.ui().explorer_collection_id,
         )
 
     @blueprint.route("/explorer-filter", methods=["POST"])
     @needs_authentication(authenticator)
     def explorer_filter():
         ui_config = config_accessor.ui()
-        selected = sorted(
-            int(value) for value in request.form.getlist("kind") if value.isdigit()
+        collection_id = request.form.get("collection", type=int)
+        ui_config.explorer_collection = (
+            DB.get_or_404(SmartCollection, collection_id) if collection_id else None
         )
-        primitives = {"kind": selected} if selected else {}
-        if primitives != json.loads(ui_config.explorer_filter_json):
-            ui_config.explorer_filter_json = json.dumps(primitives, sort_keys=True)
-            config_accessor.save()
-            rebuild_tile_visits_from_activity_tiles()
-            for zoom in ui_config.explorer_zoom_levels:
-                compute_current_state_for_zoom(zoom)
-            mark_cluster_history_stale(ui_config.explorer_zoom_levels)
+        config_accessor.save()
+        rebuild_explorer_state(ui_config.explorer_zoom_levels)
         flasher.flash_message(
             _("Updated the activities counting for explorer tiles."),
             FlashTypes.SUCCESS,

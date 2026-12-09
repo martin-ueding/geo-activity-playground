@@ -1,7 +1,6 @@
 import collections
 import dataclasses
 import datetime
-import json
 import logging
 import zoneinfo
 from collections.abc import Iterable, Iterator
@@ -549,14 +548,12 @@ def _processed_activity_ids() -> set[int]:
     return {row[0] for row in DB.session.query(ActivityTile.activity_id).distinct()}
 
 
-def get_explorer_activity_ids() -> set[int] | None:
+def get_explorer_activity_ids() -> frozenset[int] | None:
     """Activities counting toward explorer tiles, or ``None`` for all of them."""
     from .config import ConfigAccessor
-    from .meta_search import activity_ids_for_search
 
-    return activity_ids_for_search(
-        json.loads(ConfigAccessor().ui().explorer_filter_json)
-    )
+    collection = ConfigAccessor().ui().explorer_collection
+    return collection.activity_query.activity_ids() if collection else None
 
 
 def compute_tile_visits_new() -> None:

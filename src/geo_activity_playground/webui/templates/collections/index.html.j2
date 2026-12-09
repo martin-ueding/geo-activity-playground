@@ -1,0 +1,48 @@
+{% extends "page.html.j2" %}
+
+{% block container %}
+<h1 class="mb-3">{{ _('Smart Collections') }}</h1>
+
+<p>{{ _('A smart collection is a named filter. Its activities always follow the filter, so new activities join on their own. Create one with “Save as collection” on any page with a filter.') }}</p>
+
+{% if collections %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>{{ _('Name') }}</th>
+                <th>{{ _('Filter criteria') }}</th>
+                <th class="text-end">{{ _('Activities') }}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for collection, text, count in collections %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('search.index', q=text) }}">{{ collection.name }}</a>
+                    {% if collection.id == explorer_collection_id %}
+                    <a class="badge text-bg-secondary text-decoration-none"
+                        href="{{ url_for('settings.explorer_counted_activities') }}">{{ _('Explorer tiles') }}</a>
+                    {% endif %}
+                </td>
+                <td><code>{{ text }}</code></td>
+                <td class="text-end">{{ count }}</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('search.map_view', q=text) }}">{{ _('Map') }}</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('heatmap.index', q=text) }}">{{ _('Heatmap') }}</a>
+                    <a class="btn btn-sm btn-primary" href="{{ url_for('.edit', id=collection.id) }}">{{ _('Edit') }}</a>
+                    <form method="post" action="{{ url_for('.delete', id=collection.id) }}" class="d-inline"
+                        onsubmit="return confirm('{{ _('Are you sure you want to delete this smart collection?') }}');">
+                        <button type="submit" class="btn btn-sm btn-danger">{{ _('Delete') }}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-body-secondary">{{ _('There are no smart collections yet.') }}</p>
+{% endif %}
+{% endblock %}

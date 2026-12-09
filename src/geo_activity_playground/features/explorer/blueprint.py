@@ -43,11 +43,6 @@ from ...core.grid import (
     make_grid_file_osm,
     make_grid_points,
 )
-from ...core.meta_search import (
-    activity_ids_for_search,
-    is_search_active,
-    parse_search_params,
-)
 from ...core.raster_map import OSM_TILE_SIZE, ImageTransform, TileGetter
 from ...core.tile_visits import (
     get_activity_ids_in_bounds,
@@ -61,7 +56,7 @@ from ...core.tile_visits import (
 from ...core.tiles import compute_tile, get_tile_upper_left_lat_lon
 from ...webui.authenticator import Authenticator, needs_authentication
 from ...webui.plot_util import to_vega
-from ...webui.search_context import search_context
+from ...webui.search_context import query_from_request, search_context
 from .clustering import (
     compute_current_state_for_zoom,
     compute_tile_evolution,
@@ -345,8 +340,8 @@ def make_explorer_blueprint(
         if zoom not in config_accessor.ui().explorer_zoom_levels:
             return {"zoom_level_not_generated": zoom}
 
-        primitives, search_vars = search_context(authenticator)
-        search_active = is_search_active(primitives)
+        query, search_vars = search_context(authenticator)
+        activity_ids = query.activity_ids()
 
         # Get data from database
         medians = get_tile_medians(zoom)
@@ -354,8 +349,7 @@ def make_explorer_blueprint(
             medians[0], medians[1], zoom
         )
 
-        if search_active:
-            activity_ids = frozenset(activity_ids_for_search(primitives) or ())
+        if activity_ids is not None:
             filtered = get_filtered_cluster_state(zoom, activity_ids)
             square_x = filtered.square_x
             square_y = filtered.square_y
@@ -410,7 +404,7 @@ def make_explorer_blueprint(
                 ),
             },
             "history_stale": is_cluster_history_stale(zoom),
-            "search_active": search_active,
+            "search_active": activity_ids is not None,
             **search_vars,
             "zoom": zoom,
             "num_tiles": num_tiles,
@@ -497,12 +491,7 @@ def make_explorer_blueprint(
         # An active search restricts which activities count, so tile visits,
         # clusters and the square all have to be derived for that filter
         # instead of read from the stored state.
-        primitives = parse_search_params(request.args)
-        filtered_activity_ids = (
-            frozenset(activity_ids_for_search(primitives) or ())
-            if is_search_active(primitives)
-            else None
-        )
+        filtered_activity_ids = query_from_request().activity_ids()
         filtered_state = None
 
         if filtered_activity_ids is None:
@@ -724,11 +713,8 @@ def make_explorer_blueprint(
                         tile_y=tile_xy[1],
                     ),
                     "activities_through_tile_url": url_for(
-                        ".activities_through_tile",
-                        zoom=zoom,
-                        tile_x=tile_xy[0],
-                        tile_y=tile_xy[1],
-                        radius=0,
+                        "search.index",
+                        q=f"{request.args.get('q', '')} tile:{zoom}/{tile_xy[0]}/{tile_xy[1]}".strip(),
                     ),
                 }
             )
@@ -752,42 +738,9 @@ def make_explorer_blueprint(
     def activities_through_tile(
         zoom: int, tile_x: int, tile_y: int, radius: int
     ) -> ResponseReturnValue:
-        """List all activities that pass through a tile or its vicinity.
-
-        Args:
-            zoom: The tile zoom level.
-            tile_x: The tile X coordinate.
-            tile_y: The tile Y coordinate.
-            radius: The radius of neighboring tiles to include (0 = just this tile).
-        """
-        # Collect all activity IDs from the tile and its neighbors within the radius
-        activity_ids = get_activity_ids_in_bounds(
-            zoom,
-            tile_x - radius,
-            tile_x + radius,
-            tile_y - radius,
-            tile_y + radius,
+        return redirect(
+            url_for("search.index", q=f"tile:{zoom}/{tile_x}/{tile_y}~{radius}")
         )
-
-        # Fetch activities from database
-        activities = []
-        if activity_ids:
-            activities = (
-                DB.session.query(Activity)
-                .filter(Activity.id.in_(activity_ids))
-                .order_by(Activity.start.desc())
-                .all()
-            )
-
-        context = {
-            "zoom": zoom,
-            "tile_x": tile_x,
-            "tile_y": tile_y,
-            "radius": radius,
-            "activities": activities,
-            "num_activities": len(activities),
-        }
-        return render_template("explorer/activities_through_tile.html.j2", **context)
 
     @blueprint.route("/<int:zoom>/cluster-history/snapshot.geojson")
     def cluster_history_snapshot(zoom: int) -> ResponseReturnValue:

@@ -5,7 +5,7 @@
 <h1 class="row mb-3">{{ _('Activities Overview & Search (Map)') }}</h1>
 
 <div class="mb-3">
-    {% include "search_form.html.j2" %}
+    {% include "query_form.html.j2" %}
 </div>
 
 <p class="mb-2">
@@ -54,6 +54,7 @@
         <p class="text-body-secondary mb-3">
             {{ _('Showing latest') }} {{ aggregate_map_count }} {{ _('activities on one map.') }}
         </p>
+        {% include "color_legend.html.j2" %}
         <div id="map-aggregate" style="height: 360px; width: 100%;"></div>
     </div>
 </div>
@@ -63,7 +64,7 @@
 
 {% if aggregate_map_count > 0 %}
 <script type="module">
-    fetch("{{ url_for('search.map_aggregate_geojson') }}?{{ base_query_str }}")
+    fetch({{ (url_for('search.map_aggregate_geojson') ~ '?' ~ base_query_str)|tojson }})
         .then(response => response.json())
         .then(geojson => {
             add_map("map-aggregate", geojson, { weight: 3, opacity: 0.8 });

@@ -81,7 +81,6 @@ from ..features.heatmap.model import HeatmapTileCache  # noqa: F401
 from ..features.maintenance.blueprint import make_maintenance_blueprint
 from ..features.pictures.blueprint import make_pictures_blueprint
 from ..features.places.blueprint import make_places_blueprint
-from ..features.places.model import Place
 from ..features.plot_builder.blueprint import make_plot_builder_blueprint
 from ..features.plot_builder.model import PlotSpec  # noqa: F401
 from ..features.segments.blueprint import make_segments_blueprint
@@ -97,6 +96,7 @@ from ..features.summary.blueprint import make_summary_blueprint
 from ..features.tile.blueprint import make_tile_blueprint
 from ..features.upload.blueprint import make_upload_blueprint
 from .authenticator import Authenticator
+from .blueprints.collections_blueprint import make_collections_blueprint
 from .blueprints.entry_views import register_entry_views
 from .blueprints.search_blueprint import make_search_blueprint
 from .blueprints.settings_blueprint import make_settings_blueprint
@@ -391,6 +391,10 @@ def create_app(
         ),
         ("/bubble-chart", make_bubble_chart_blueprint()),
         ("/calendar", make_calendar_blueprint(config_accessor)),
+        (
+            "/collections",
+            make_collections_blueprint(config_accessor, authenticator, flasher),
+        ),
         ("/eddington", register_eddington_blueprint(authenticator)),
         (
             "/equipment",
@@ -470,7 +474,6 @@ def create_app(
             "map_tile_attribution": config_accessor.map().map_tile_attribution,
             "currency": config_accessor.ui().currency,
             "show_progress_markers": config_accessor.ui().show_progress_markers,
-            "request_url": urllib.parse.quote_plus(request.url),
             "explorer_zoom_levels": sorted(config_accessor.ui().explorer_zoom_levels)
             or [14],
             "hillshade_opacity": config_accessor.tile().hillshade_opacity,
@@ -482,17 +485,8 @@ def create_app(
         variables["kinds_avail"] = DB.session.scalars(
             sqlalchemy.select(Kind).order_by(Kind.name)
         ).all()
-        variables["devices_avail"] = DB.session.scalars(
-            sqlalchemy.select(Activity.device_from_file)
-            .where(Activity.device_from_file.is_not(None))
-            .distinct()
-            .order_by(Activity.device_from_file)
-        ).all()
         variables["tags_avail"] = DB.session.scalars(
             sqlalchemy.select(Tag).order_by(Tag.tag)
-        ).all()
-        variables["places_avail"] = DB.session.scalars(
-            sqlalchemy.select(Place).order_by(Place.name)
         ).all()
         variables["photo_count"] = DB.session.scalar(
             sqlalchemy.select(sqlalchemy.func.count()).select_from(Photo)

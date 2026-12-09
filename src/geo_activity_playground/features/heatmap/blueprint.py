@@ -14,27 +14,24 @@ from flask import Blueprint, Response, redirect, render_template, request, url_f
 from flask_babel import gettext as _
 from PIL import Image, ImageDraw
 
+from ...core.activity_dimensions import Dimension
+from ...core.activity_query import ActivityQuery
 from ...core.config import ConfigAccessor
 from ...core.datamodel import (
     DB,
     PrivacyZone,
-    StoredSearchQuery,
+    SmartCollection,
     UiConfig,
     get_time_series,
 )
 from ...core.grid import geojson_bounding_box_for_tile_collection
-from ...core.meta_search import (
-    apply_search_filter,
-    is_search_active,
-    parse_search_params,
-    primitives_to_json,
-)
 from ...core.raster_map import (
     OSM_TILE_SIZE,
     GeoBounds,
     PixelBounds,
     get_sensible_zoom_level,
 )
+from ...core.stored_queries import find_collection
 from ...core.tile_visits import (
     get_activity_ids_in_tile,
     get_tile_medians,
@@ -42,7 +39,11 @@ from ...core.tile_visits import (
 from ...core.tiles import compute_tile_float, get_tile_upper_left_lat_lon
 from ...webui.authenticator import Authenticator, needs_authentication
 from ...webui.flasher import Flasher, FlashTypes
-from ...webui.search_context import search_context
+from ...webui.search_context import (
+    dimension_from_request,
+    query_from_request,
+    search_context,
+)
 from ..explorer.clustering import get_biggest_cluster_members
 from .cache import (
     blob_to_counts,
@@ -54,6 +55,9 @@ from .cache import (
 from .model import HeatmapTileCache
 
 logger = logging.getLogger(__name__)
+
+TILE_PIXELS = (OSM_TILE_SIZE, OSM_TILE_SIZE)
+TOTAL_LAYER = "total"
 
 
 @contextmanager
@@ -73,7 +77,7 @@ def make_heatmap_blueprint(
 
     @blueprint.route("/")
     def index():
-        primitives, search_vars = search_context(authenticator)
+        _query, search_vars = search_context(authenticator, colorable=True)
 
         zoom = 14
         medians = get_tile_medians(zoom)
@@ -91,7 +95,7 @@ def make_heatmap_blueprint(
                         biggest_cluster_members, zoom
                     )
                     if biggest_cluster_members
-                    else {}
+                    else "null"
                 ),
             },
             **search_vars,
@@ -101,7 +105,7 @@ def make_heatmap_blueprint(
 
     @blueprint.route("/tile/<int:z>/<int:x>/<int:y>.png")
     def tile(x: int, y: int, z: int):
-        primitives = parse_search_params(request.args)
+        query = query_from_request()
         f = io.BytesIO()
         pl.imsave(
             f,
@@ -109,7 +113,8 @@ def make_heatmap_blueprint(
                 x,
                 y,
                 z,
-                primitives,
+                query,
+                dimension_from_request(),
                 config_accessor.ui(),
             ),
             format="png",
@@ -124,7 +129,8 @@ def make_heatmap_blueprint(
         "/download/<float:north>/<float:east>/<float:south>/<float:west>/heatmap.png"
     )
     def download(north: float, east: float, south: float, west: float):
-        primitives = parse_search_params(request.args)
+        query = query_from_request()
+        dimension = dimension_from_request()
         geo_bounds = GeoBounds(south, west, north, east)
         tile_bounds = get_sensible_zoom_level(geo_bounds, (4000, 4000))
         pixel_bounds = PixelBounds.from_tile_bounds(tile_bounds)
@@ -144,7 +150,8 @@ def make_heatmap_blueprint(
                     x,
                     y,
                     tile_bounds.zoom,
-                    primitives,
+                    query,
+                    dimension,
                     config_accessor.ui(),
                 )
 
@@ -207,183 +214,159 @@ def register_heatmap_settings(
 def _heatmap_cache_stats() -> tuple[int, list[dict[str, Any]]]:
     grouped_rows = DB.session.execute(
         sqlalchemy.select(
-            HeatmapTileCache.search_query_id,
+            HeatmapTileCache.collection_id,
             sqlalchemy.func.count(HeatmapTileCache.id).label("num_tiles"),
             sqlalchemy.func.sum(HeatmapTileCache.num_activities).label(
                 "num_activities"
             ),
             sqlalchemy.func.max(HeatmapTileCache.last_used).label("last_used"),
         )
-        .group_by(HeatmapTileCache.search_query_id)
+        .group_by(HeatmapTileCache.collection_id)
         .order_by(
-            HeatmapTileCache.search_query_id.is_not(None),
-            HeatmapTileCache.search_query_id,
+            HeatmapTileCache.collection_id.is_not(None),
+            HeatmapTileCache.collection_id,
         )
     ).all()
 
-    query_ids = [
-        row.search_query_id for row in grouped_rows if row.search_query_id is not None
-    ]
-    query_by_id = {
-        query.id: query
-        for query in DB.session.scalars(
-            sqlalchemy.select(StoredSearchQuery).where(
-                StoredSearchQuery.id.in_(query_ids)
-            )
-        ).all()
+    names = {
+        collection.id: collection.name
+        for collection in DB.session.scalars(sqlalchemy.select(SmartCollection))
     }
 
     stats: list[dict[str, Any]] = []
     total_tiles = 0
     for row in grouped_rows:
-        search_query_id = row.search_query_id
         num_tiles = int(row.num_tiles or 0)
-        num_activities = int(row.num_activities or 0)
         total_tiles += num_tiles
-
-        if search_query_id is None:
-            description = _("No search query")
-            is_favorite = None
-        else:
-            query = query_by_id.get(search_query_id)
-            if query:
-                description = str(query)
-                is_favorite = query.is_favorite
-            else:
-                description = _("Deleted search query #%d") % search_query_id
-                is_favorite = False
-
         stats.append(
             {
-                "search_query_id": search_query_id,
-                "description": description,
+                "description": (
+                    _("All activities")
+                    if row.collection_id is None
+                    else names.get(row.collection_id, f"#{row.collection_id}")
+                ),
                 "num_tiles": num_tiles,
-                "num_activities": num_activities,
+                "num_activities": int(row.num_activities or 0),
                 "last_used": row.last_used,
-                "is_favorite": is_favorite,
             }
         )
     return total_tiles, stats
 
 
-def _get_counts(
+def _get_layers(
     x: int,
     y: int,
     z: int,
-    primitives: dict,
-    config: UiConfig,
-) -> np.ndarray:
-    tile_pixels = (OSM_TILE_SIZE, OSM_TILE_SIZE)
-    tile_counts = np.zeros(tile_pixels, dtype=np.int32)
+    query: ActivityQuery,
+    matching_activity_ids: frozenset[int] | None,
+    dimension: Dimension | None,
+    min_activities: int,
+) -> dict[str, np.ndarray]:
+    """Arrays by name, with the number of activities as ``TOTAL_LAYER``."""
     activity_ids = get_activity_ids_in_tile(z, x, y)
+    collection = None
+    if matching_activity_ids is not None:
+        activity_ids &= matching_activity_ids
+        collection = find_collection(query)
+    collection_id = collection.id if collection else None
+    should_use_cache = matching_activity_ids is None or collection is not None
+    cache_key = (z, x, y, collection_id, dimension.key if dimension else None)
 
-    search_query_id: int | None = None
-    should_use_cache = True
-    if is_search_active(primitives):
-        activities = apply_search_filter(primitives)
-        matching_activity_ids = set(activities["id"].tolist())
-        activity_ids = activity_ids & matching_activity_ids
-        search_query_id = _favorite_search_query_id(primitives)
-        should_use_cache = search_query_id is not None
+    weights = dimension.weights(activity_ids) if dimension else None
+    layers = {TOTAL_LAYER: np.zeros(TILE_PIXELS, dtype=np.int32)}
+    parsed_activities: set[int] = set()
 
     if should_use_cache:
-        parsed_activities: set[int] = set()
         cache_entry = None
         with _handle_db_lock(
-            f"Failed to read heatmap cache for {x=}/{y=}/{z=}, recomputing."
+            f"Failed to read heatmap cache for {cache_key}, recomputing."
         ):
-            cache_entry = get_tile_cache(
-                zoom=z, tile_x=x, tile_y=y, search_query_id=search_query_id
-            )
+            cache_entry = get_tile_cache(*cache_key)
         if cache_entry:
             try:
-                tile_counts = blob_to_counts(cache_entry.counts).astype(
-                    np.int32, copy=False
-                )
-                if tile_counts.shape != tile_pixels:
-                    raise ValueError("invalid tile shape in cache")
-                parsed_activities = set(cache_entry.included_activity_ids or [])
+                cached_layers = _unstack(cache_entry)
             except ValueError:
-                logger.warning(
-                    f"Resetting corrupted heatmap cache for {x=}/{y=}/{z=}/{search_query_id=}."
-                )
-                tile_counts = np.zeros(tile_pixels, dtype=np.int32)
-                parsed_activities = set()
-
-        if parsed_activities - activity_ids:
-            logger.warning(
-                f"Resetting heatmap cache for {x=}/{y=}/{z=}/{search_query_id=} because activities have been removed."
-            )
-            tile_counts = np.zeros(tile_pixels, dtype=np.int32)
-            parsed_activities.clear()
-
-        for activity_id in activity_ids:
-            if activity_id in parsed_activities:
-                continue
-            time_series = None
-            with _handle_db_lock(
-                f"Skipping activity {activity_id} for {x=}/{y=}/{z=} due to DB error."
-            ):
-                try:
-                    time_series = get_time_series(activity_id)
-                except ValueError:
-                    logger.warning(
-                        f"Skipping deleted activity {activity_id} for {x=}/{y=}/{z=}."
+                logger.warning(f"Resetting corrupted heatmap cache for {cache_key}.")
+            else:
+                cached_ids = set(cache_entry.included_activity_ids or [])
+                if cached_ids <= activity_ids and (
+                    weights is None
+                    or all(
+                        cache_entry.weights.get(str(id)) == weights.get(id)
+                        for id in cached_ids
                     )
-            if time_series is None:
-                continue
-            parsed_activities.add(activity_id)
-            _paint_activity(tile_counts, time_series, x=x, y=y, z=z)
+                ):
+                    layers = cached_layers
+                    parsed_activities = cached_ids
+                else:
+                    logger.warning(
+                        f"Resetting heatmap cache for {cache_key} because activities have been removed or changed."
+                    )
 
+    for activity_id in activity_ids - parsed_activities:
+        time_series = None
         with _handle_db_lock(
-            f"Failed to write heatmap cache for {x=}/{y=}/{z=}, skipping."
+            f"Skipping activity {activity_id} for {x=}/{y=}/{z=} due to DB error."
         ):
-            write_tile_cache(
-                zoom=z,
-                tile_x=x,
-                tile_y=y,
-                search_query_id=search_query_id,
-                counts=tile_counts,
-                included_activity_ids=parsed_activities,
-                min_activities=config.heatmap_cache_min_activities,
-            )
-    else:
-        for activity_id in activity_ids:
             try:
                 time_series = get_time_series(activity_id)
             except ValueError:
                 logger.warning(
                     f"Skipping deleted activity {activity_id} for {x=}/{y=}/{z=}."
                 )
-                continue
-            _paint_activity(tile_counts, time_series, x=x, y=y, z=z)
-    return tile_counts
+        if time_series is None:
+            continue
+        parsed_activities.add(activity_id)
+        painted = _paint_activity(time_series, x=x, y=y, z=z)
+        layers[TOTAL_LAYER] += painted
+        for name, weight in (weights[activity_id] if weights else {}).items():
+            if name not in layers:
+                layers[name] = np.zeros(TILE_PIXELS)
+            layers[name] += weight * painted
+
+    if should_use_cache:
+        with _handle_db_lock(f"Failed to write heatmap cache for {cache_key}."):
+            write_tile_cache(
+                zoom=z,
+                tile_x=x,
+                tile_y=y,
+                collection_id=collection_id,
+                counts=_stack(layers) if dimension else layers[TOTAL_LAYER],
+                included_activity_ids=parsed_activities,
+                min_activities=min_activities,
+                dimension=dimension.key if dimension else None,
+                weights=weights,
+            )
+    return layers
 
 
-def _favorite_search_query_id(primitives: dict) -> int | None:
-    query_json = primitives_to_json(primitives)
-    return DB.session.scalar(
-        sqlalchemy.select(StoredSearchQuery.id).where(
-            StoredSearchQuery.query_json == query_json,
-            StoredSearchQuery.is_favorite.is_(True),
-        )
-    )
+def _stack(layers: dict[str, np.ndarray]) -> np.ndarray:
+    names = sorted(layers.keys() - {TOTAL_LAYER})
+    return np.stack([layers[name] for name in [TOTAL_LAYER, *names]])
 
 
-def _paint_activity(
-    tile_counts: np.ndarray, time_series, *, x: int, y: int, z: int
-) -> None:
-    tile_pixels = (OSM_TILE_SIZE, OSM_TILE_SIZE)
+def _unstack(cache_entry: HeatmapTileCache) -> dict[str, np.ndarray]:
+    stack = blob_to_counts(cache_entry.counts).reshape(-1, *TILE_PIXELS)
+    total, *others = stack
+    names = sorted(set().union(*(cache_entry.weights or {}).values()))
+    return {
+        TOTAL_LAYER: total.astype(np.int32),
+        **dict(zip(names, others, strict=True)),
+    }
+
+
+def _paint_activity(time_series, *, x: int, y: int, z: int) -> np.ndarray:
+    painted = np.zeros(TILE_PIXELS, dtype=np.int32)
     for _segment_id, group in time_series.groupby("segment_id"):
         xy_pixels = (
             np.array([group["x"] * 2**z - x, group["y"] * 2**z - y]).T * OSM_TILE_SIZE
         )
-        im = Image.new("L", tile_pixels)
+        im = Image.new("L", TILE_PIXELS)
         draw = ImageDraw.Draw(im)
         pixels = list(map(int, xy_pixels.flatten()))
         draw.line(pixels, fill=1, width=max(3, 6 * (z - 17)))
-        aim = np.array(im)
-        tile_counts += aim
+        painted += np.array(im)
+    return painted
 
 
 def _privacy_zone_pixel_mask(x: int, y: int, z: int) -> np.ndarray | None:
@@ -396,8 +379,7 @@ def _privacy_zone_pixel_mask(x: int, y: int, z: int) -> np.ndarray | None:
     privacy_zones = DB.session.scalars(sqlalchemy.select(PrivacyZone)).all()
     if not privacy_zones:
         return None
-    tile_pixels = (OSM_TILE_SIZE, OSM_TILE_SIZE)
-    im = Image.new("L", tile_pixels)
+    im = Image.new("L", TILE_PIXELS)
     draw = ImageDraw.Draw(im)
     for privacy_zone in privacy_zones:
         lon = [point[0] for point in privacy_zone.points]
@@ -414,12 +396,21 @@ def _render_tile_image(
     x: int,
     y: int,
     z: int,
-    primitives: dict,
+    query: ActivityQuery,
+    dimension: Dimension | None,
     config: UiConfig,
 ) -> np.ndarray:
-    tile_pixels = (OSM_TILE_SIZE, OSM_TILE_SIZE)
-    tile_counts = np.zeros(tile_pixels)
-    tile_counts += _get_counts(x, y, z, primitives, config)
+    matching_activity_ids = query.activity_ids()
+    layers = _get_layers(
+        x,
+        y,
+        z,
+        query,
+        matching_activity_ids,
+        dimension,
+        config.heatmap_cache_min_activities,
+    )
+    tile_counts = layers[TOTAL_LAYER].astype(float)
 
     if config.apply_privacy_zones_to_heatmap:
         mask = _privacy_zone_pixel_mask(x, y, z)
@@ -429,8 +420,14 @@ def _render_tile_image(
     tile_counts = np.sqrt(tile_counts) / 5
     tile_counts[tile_counts > 1.0] = 1.0
 
-    cmap = pl.get_cmap(config.color_scheme_for_heatmap)
-    data_color = cmap(tile_counts)
-    data_color[tile_counts > 0, 3] = 0.8
+    if dimension:
+        # The color is taken, hence the opacity has to stand for the count.
+        data_color = np.empty((*TILE_PIXELS, 4))
+        data_color[..., :3] = dimension.coloring(matching_activity_ids).rgb(layers)
+        data_color[..., 3] = 0.4 + 0.6 * tile_counts
+    else:
+        cmap = pl.get_cmap(config.color_scheme_for_heatmap)
+        data_color = cmap(tile_counts)
+        data_color[..., 3] = 0.8
     data_color[tile_counts == 0, 3] = 0.0
     return data_color

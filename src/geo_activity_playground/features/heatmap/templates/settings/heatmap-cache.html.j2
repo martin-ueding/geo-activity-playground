@@ -17,7 +17,7 @@
     <table class="table table-sm table-striped align-middle mb-0">
         <thead>
         <tr>
-            <th scope="col">{{ _('Search query') }}</th>
+            <th scope="col">{{ _('Smart collection') }}</th>
             <th scope="col" class="text-end">{{ _('Tiles') }}</th>
             <th scope="col" class="text-end">{{ _('Cached activities') }}</th>
             <th scope="col">{{ _('Last used') }}</th>
@@ -28,13 +28,6 @@
         <tr>
             <td>
                 {{ row.description }}
-                {% if row.is_favorite is not none %}
-                    {% if row.is_favorite %}
-                        <span class="badge text-bg-success ms-1">{{ _('favorite') }}</span>
-                    {% else %}
-                        <span class="badge text-bg-secondary ms-1">{{ _('not favorite') }}</span>
-                    {% endif %}
-                {% endif %}
             </td>
             <td class="text-end">{{ row.num_tiles }}</td>
             <td class="text-end">{{ row.num_activities }}</td>

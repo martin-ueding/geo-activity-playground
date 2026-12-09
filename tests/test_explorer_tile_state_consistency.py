@@ -1,14 +1,13 @@
 import datetime as dt
-import json
 import random
 import time
 import uuid
-from types import SimpleNamespace
 
 import pandas as pd
 import sqlalchemy as sa
 
 import geo_activity_playground.features.explorer.filtered as filtered_module
+from geo_activity_playground.core.activity_query import ActivityQuery
 from geo_activity_playground.core.config import ConfigAccessor
 from geo_activity_playground.core.coordinates import Bounds
 from geo_activity_playground.core.datamodel import (
@@ -16,6 +15,7 @@ from geo_activity_playground.core.datamodel import (
     Activity,
     ActivityTile,
     Kind,
+    SmartCollection,
     TileVisit,
     get_activity_ids,
 )
@@ -72,7 +72,7 @@ from geo_activity_playground.features.explorer.model import (
     FilteredClusterCache,
     InaccessibleTile,
 )
-from geo_activity_playground.features.heatmap.blueprint import _get_counts
+from geo_activity_playground.features.heatmap.blueprint import _get_layers
 
 
 def test_get_tile_visits_uses_db_only(app) -> None:
@@ -159,10 +159,9 @@ def test_heatmap_counts_skip_deleted_activity_ids(app) -> None:
         )
         DB.session.commit()
 
-        config = SimpleNamespace(heatmap_cache_min_activities=0)
-        # get_time_series(2) raises because the activity was deleted; _get_counts
+        # get_time_series(2) raises because the activity was deleted; _get_layers
         # must skip it and still return counts without error.
-        counts = _get_counts(1, 2, 17, {}, config)
+        counts = _get_layers(1, 2, 17, ActivityQuery(), None, None, 0)["total"]
         assert counts.shape == (OSM_TILE_SIZE, OSM_TILE_SIZE)
 
 
@@ -870,7 +869,9 @@ def test_explorer_filter_excludes_kinds_from_tile_visits(app) -> None:
         rebuild_tile_visits_from_activity_tiles()
         assert get_visited_tiles(14) == {(0, 0), (1, 0), (5, 5), (6, 5)}
 
-        ConfigAccessor().ui().explorer_filter_json = json.dumps({"kind": [ride.id]})
+        ConfigAccessor().ui().explorer_collection = SmartCollection(
+            name="Rides", query_json=ActivityQuery.parse("kind:Ride").to_json()
+        )
         DB.session.commit()
         rebuild_tile_visits_from_activity_tiles()
 
@@ -929,7 +930,7 @@ def test_explorer_page_counters_follow_the_search_filter(app) -> None:
 
     client = app.test_client()
     unfiltered = client.get("/explorer/14/server-side")
-    filtered = client.get(f"/explorer/14/server-side?kind={ride_id}")
+    filtered = client.get(f"/explorer/14/server-side?q=kind:%23{ride_id}")
 
     assert unfiltered.status_code == 200
     assert filtered.status_code == 200

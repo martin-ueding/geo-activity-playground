@@ -42,11 +42,14 @@ export function initExplorerMap(config) {
         searchQuery
     });
 
+    const infoUrl = ({ lat, lng }) =>
+        `/explorer/${zoom}/info/${lat}/${lng}` + (searchQuery ? `?${searchQuery}` : '');
+
     // The cluster history describes the unfiltered activities only.
     if (!searchQuery) {
         initClusterHistoryLayer(map, zoom);
     }
-    setupInaccessibleLinks(map, zoom);
+    setupInaccessibleLinks(map, infoUrl);
 
     // Fit to bounding box if provided
     if (bbox) {
@@ -58,7 +61,7 @@ export function initExplorerMap(config) {
         if (e.originalEvent?.target?.closest('a[data-inaccessible-action]')) {
             return;
         }
-        fetch(`/explorer/${zoom}/info/${e.latlng.lat}/${e.latlng.lng}`)
+        fetch(infoUrl(e.latlng))
             .then(response => response.text())
             .then(text => {
                 L.popup()
@@ -212,7 +215,7 @@ function setupDownloadLinks(map, zoom) {
  * explorer layers are reloaded so the new stripes and the recomputed cluster
  * and square appear.
  */
-function setupInaccessibleLinks(map, zoom) {
+function setupInaccessibleLinks(map, infoUrl) {
     map.getContainer().addEventListener('click', async (e) => {
         const link = e.target.closest('a[data-inaccessible-action]');
         if (!link) {
@@ -225,10 +228,8 @@ function setupInaccessibleLinks(map, zoom) {
 
             const popup = map._popup;
             if (popup) {
-                const latlng = popup.getLatLng();
-                const text = await fetch(
-                    `/explorer/${zoom}/info/${latlng.lat}/${latlng.lng}`
-                ).then(response => response.text());
+                const text = await fetch(infoUrl(popup.getLatLng()))
+                    .then(response => response.text());
                 popup.setContent(text);
             }
 

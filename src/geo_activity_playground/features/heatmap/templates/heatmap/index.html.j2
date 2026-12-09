@@ -4,16 +4,18 @@
 <h1 class="mb-3">{{ _('Heatmap') }}</h1>
 
 <div class="mb-3">
-    {% include "search_form.html.j2" %}
+    {% include "query_form.html.j2" %}
 </div>
 
 <div class="row mb-3">
     <div class="col">
+        {% include "color_legend.html.j2" %}
         <div id="heatmap-map" style="height: 800px;"></div>
+        <p class="text-body-secondary small mb-2">{{ _('Right-click or long-press on the map to filter for activities near that point.') }}</p>
         <p><a href="#" id="heatmap-download">{{ _('Download heatmap in visible area') }}</a></p>
 
         <script type="module">
-            import { add_layers_to_map } from '/static/dist/map-layers.js';
+            import { add_layers_to_map, add_search_near_point } from '/static/dist/map-layers.js';
 
             const map = L.map('heatmap-map', {
                 fullscreenControl: true,
@@ -28,6 +30,13 @@
                 baseLayer: 'Inverse Grayscale',
                 overlay: 'Heatmap',
                 searchQuery: '{{ base_query_str|safe }}' || null
+            });
+
+            add_search_near_point(map, {
+                searchUrl: {{ url_for('search.index')|tojson }},
+                searchQuery: {{ base_query_str|tojson }},
+                searchLabel: {{ _('Search activities within {radius}')|tojson }},
+                filterLabel: {{ _('Filter this map')|tojson }},
             });
 
             const bbox = {{ center.bbox | safe }};

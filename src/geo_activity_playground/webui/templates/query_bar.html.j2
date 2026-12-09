@@ -1,0 +1,30 @@
+{# Filter editor, to be included within a form. #}
+<div id="query-bar" class="mb-2"></div>
+<div class="collapse mb-2" id="query-text-collapse">
+    <input type="text" class="form-control font-monospace" name="q" id="query-text" value="{{ query_text }}"
+        aria-label="{{ _('Filter as text') }}" autocomplete="off" spellcheck="false">
+</div>
+{% for error in query_errors %}
+<div class="alert alert-warning py-2 mb-2">{{ error }}</div>
+{% endfor %}
+
+<script type="module">
+    import { initQueryBar } from '/static/dist/query-bar.js';
+    initQueryBar({
+        bar: document.getElementById('query-bar'),
+        text: document.getElementById('query-text'),
+        form: document.getElementById('query-bar').closest('form'),
+        predicates: {{ query_predicates|tojson }},
+        suggestUrl: {{ url_for('search.query_suggest')|tojson }},
+        strings: {
+            placeholder: {{ _('Add filter, e.g. kind:, equipment:, date: …')|tojson }},
+            addFilter: {{ _('Add filter')|tojson }},
+            nameContains: {{ _('Name contains “{text}”')|tojson }},
+            exclude: {{ _('not')|tojson }},
+            or: {{ _('or')|tojson }},
+            unknownFilter: {{ _('Unknown filter')|tojson }},
+            noSuggestions: {{ _('No suggestions, press Enter to use the value as typed.')|tojson }},
+            remove: {{ _('Remove')|tojson }},
+        },
+    });
+</script>

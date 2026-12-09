@@ -25,7 +25,7 @@ def _add_tile(tile_y: int, counts: bytes) -> None:
     entry.zoom = 14
     entry.tile_x = 1
     entry.tile_y = tile_y
-    entry.search_query_id = None
+    entry.collection_id = None
     entry.counts = counts
     entry.included_activity_ids = [1, 2]
     entry.num_activities = 2

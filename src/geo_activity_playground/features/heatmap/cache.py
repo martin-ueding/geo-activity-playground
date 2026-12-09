@@ -23,7 +23,7 @@ _NPY_MAGIC = b"\x93NUMPY"
 
 def counts_to_blob(counts: np.ndarray) -> bytes:
     payload = io.BytesIO()
-    np.save(payload, counts.astype(np.int32, copy=False), allow_pickle=False)
+    np.save(payload, counts, allow_pickle=False)
     return zlib.compress(payload.getvalue())
 
 
@@ -34,17 +34,19 @@ def blob_to_counts(payload: bytes) -> np.ndarray:
 
 
 def get_tile_cache(
-    zoom: int, tile_x: int, tile_y: int, search_query_id: int | None
+    zoom: int,
+    tile_x: int,
+    tile_y: int,
+    collection_id: int | None,
+    dimension: str | None = None,
 ) -> HeatmapTileCache | None:
     query = sqlalchemy.select(HeatmapTileCache).where(
         HeatmapTileCache.zoom == zoom,
         HeatmapTileCache.tile_x == tile_x,
         HeatmapTileCache.tile_y == tile_y,
+        HeatmapTileCache.collection_id.is_not_distinct_from(collection_id),
+        HeatmapTileCache.dimension.is_not_distinct_from(dimension),
     )
-    if search_query_id is None:
-        query = query.where(HeatmapTileCache.search_query_id.is_(None))
-    else:
-        query = query.where(HeatmapTileCache.search_query_id == search_query_id)
     return DB.session.scalars(query).first()
 
 
@@ -52,14 +54,16 @@ def write_tile_cache(
     zoom: int,
     tile_x: int,
     tile_y: int,
-    search_query_id: int | None,
+    collection_id: int | None,
     counts: np.ndarray,
     included_activity_ids: set[int],
     min_activities: int,
+    dimension: str | None = None,
+    weights: dict[int, dict[str, float]] | None = None,
 ) -> None:
     with _write_lock:
         num_activities = len(included_activity_ids)
-        cache_entry = get_tile_cache(zoom, tile_x, tile_y, search_query_id)
+        cache_entry = get_tile_cache(zoom, tile_x, tile_y, collection_id, dimension)
         if num_activities < min_activities:
             if cache_entry is not None:
                 DB.session.delete(cache_entry)
@@ -71,7 +75,8 @@ def write_tile_cache(
             cache_entry.zoom = zoom
             cache_entry.tile_x = tile_x
             cache_entry.tile_y = tile_y
-            cache_entry.search_query_id = search_query_id
+            cache_entry.collection_id = collection_id
+            cache_entry.dimension = dimension
             cache_entry.counts = b""
             cache_entry.included_activity_ids = []
             cache_entry.num_activities = 0
@@ -79,6 +84,11 @@ def write_tile_cache(
         cache_entry.counts = counts_to_blob(counts)
         cache_entry.included_activity_ids = sorted(included_activity_ids)
         cache_entry.num_activities = num_activities
+        cache_entry.weights = (
+            None
+            if weights is None
+            else {str(id): weights[id] for id in sorted(included_activity_ids)}
+        )
         cache_entry.last_used = datetime.datetime.now()
         DB.session.commit()
 
@@ -88,10 +98,10 @@ def touch_tile_cache(cache_entry: HeatmapTileCache) -> None:
     DB.session.commit()
 
 
-def delete_heatmap_cache_for_query(search_query_id: int) -> int:
+def delete_heatmap_cache_for_collection(collection_id: int) -> int:
     result = DB.session.execute(
         sqlalchemy.delete(HeatmapTileCache).where(
-            HeatmapTileCache.search_query_id == search_query_id
+            HeatmapTileCache.collection_id == collection_id
         )
     )
     DB.session.commit()
@@ -135,7 +145,7 @@ def import_legacy_heatmap_cache_from_filesystem() -> int:
         tile_y = int(npy_path.stem)
 
         existing = get_tile_cache(
-            zoom=zoom, tile_x=tile_x, tile_y=tile_y, search_query_id=None
+            zoom=zoom, tile_x=tile_x, tile_y=tile_y, collection_id=None
         )
         if existing is not None:
             npy_path.unlink(missing_ok=True)
@@ -163,7 +173,7 @@ def import_legacy_heatmap_cache_from_filesystem() -> int:
                 zoom=zoom,
                 tile_x=tile_x,
                 tile_y=tile_y,
-                counts=counts_to_blob(counts),
+                counts=counts_to_blob(counts.astype(np.int32, copy=False)),
                 included_activity_ids=parsed_activities,
             )
         )
@@ -256,7 +266,7 @@ def _build_heatmap_cache_entry(
     entry.zoom = zoom
     entry.tile_x = tile_x
     entry.tile_y = tile_y
-    entry.search_query_id = None
+    entry.collection_id = None
     entry.counts = counts
     entry.included_activity_ids = included_activity_ids
     entry.num_activities = len(included_activity_ids)

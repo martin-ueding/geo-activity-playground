@@ -2,11 +2,15 @@ import datetime
 
 import sqlalchemy as sa
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, aliased, mapped_column, relationship
 
 from ...core.datamodel import DB, Activity
 
 QUANTILES = ["p25", "p50", "p75", "p95", "p100", "mean"]
+DEFAULT_QUANTILE = "p50"
+DIRECTIONS = ["min", "max", "forward", "backward"]
+DEFAULT_DIRECTION = "max"
+DEFAULT_MAX_DISTANCE_M = 200.0
 
 
 class RouteDistance(DB.Model):
@@ -46,3 +50,42 @@ class RouteDistance(DB.Model):
     checked_at: Mapped[datetime.datetime] = mapped_column(
         sa.DateTime, nullable=False, default=datetime.datetime.now
     )
+
+
+def select_similar_routes(
+    activity_id: int,
+    quantile: str = DEFAULT_QUANTILE,
+    direction: str = DEFAULT_DIRECTION,
+    max_distance_m: float = DEFAULT_MAX_DISTANCE_M,
+) -> sa.Select:
+    """Select ``activity_id`` and ``distance`` of the routes close to the given one."""
+    forward = aliased(RouteDistance)
+    backward = aliased(RouteDistance)
+    match direction:
+        case "forward":
+            other_id = forward.reference_activity_id
+            distance = getattr(forward, quantile)
+            query = sa.select().where(forward.activity_id == activity_id)
+        case "backward":
+            other_id = backward.activity_id
+            distance = getattr(backward, quantile)
+            query = sa.select().where(backward.reference_activity_id == activity_id)
+        case "min" | "max":
+            other_id = forward.reference_activity_id
+            combine = sa.func.min if direction == "min" else sa.func.max
+            distance = combine(getattr(forward, quantile), getattr(backward, quantile))
+            query = (
+                sa.select()
+                .select_from(forward)
+                .join(
+                    backward,
+                    (backward.activity_id == forward.reference_activity_id)
+                    & (backward.reference_activity_id == forward.activity_id),
+                )
+                .where(forward.activity_id == activity_id)
+            )
+        case _:
+            raise ValueError(f"Unknown direction {direction!r}.")
+    return query.add_columns(
+        other_id.label("activity_id"), distance.label("distance")
+    ).where(distance.is_not(None), distance <= max_distance_m)

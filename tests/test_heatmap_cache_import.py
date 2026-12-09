@@ -44,7 +44,7 @@ def test_startup_imports_legacy_heatmap_cache_and_removes_directory(
             assert entry.zoom == 14
             assert entry.tile_x == 123
             assert entry.tile_y == 456
-            assert entry.search_query_id is None
+            assert entry.collection_id is None
             assert entry.included_activity_ids == [11, 42]
             assert entry.num_activities == 2
             assert entry.last_used is None
@@ -105,7 +105,7 @@ def test_startup_drops_cache_entries_below_minimum_activities(tmp_path: pathlib.
             small.zoom = 14
             small.tile_x = 1
             small.tile_y = 1
-            small.search_query_id = None
+            small.collection_id = None
             small.counts = b"small"
             small.included_activity_ids = [1, 2]
             small.num_activities = 2
@@ -115,7 +115,7 @@ def test_startup_drops_cache_entries_below_minimum_activities(tmp_path: pathlib.
             large.zoom = 14
             large.tile_x = 1
             large.tile_y = 2
-            large.search_query_id = None
+            large.collection_id = None
             large.counts = b"large"
             large.included_activity_ids = [1, 2, 3, 4, 5]
             large.num_activities = 5

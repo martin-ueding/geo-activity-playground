@@ -43,3 +43,140 @@ div.vega-embed {
 .marker-cluster {
     color: #000;
 }
+
+.query-bar {
+    position: relative;
+}
+
+.query-bar-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: text;
+}
+
+.query-bar-field:focus-within {
+    border-color: var(--bs-primary-border-subtle);
+    box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.query-bar-chips {
+    display: contents;
+}
+
+.query-bar-input {
+    flex: 1 1 14rem;
+    min-width: 8rem;
+    border: 0;
+    outline: 0;
+    padding: 0.125rem 0.25rem;
+    background: transparent;
+    color: inherit;
+}
+
+.query-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem 0.125rem 0.625rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+    background: var(--bs-secondary-bg);
+    font-size: 0.875rem;
+}
+
+.query-chip-body {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.query-chip-key {
+    font-weight: 600;
+}
+
+.query-chip-not {
+    color: var(--bs-danger-text-emphasis);
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.query-chip-negated {
+    border-color: var(--bs-danger-border-subtle);
+    background: var(--bs-danger-bg-subtle);
+}
+
+.query-chip-unknown {
+    border-style: dashed;
+    border-color: var(--bs-warning);
+}
+
+.query-chip .btn-close {
+    font-size: 0.5rem;
+}
+
+.query-bar-menu {
+    display: block;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 26rem;
+    overflow-y: auto;
+}
+
+.query-bar-item-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.query-bar-item-hint {
+    color: var(--bs-secondary-color);
+    font-size: 0.8em;
+    white-space: normal;
+}
+
+.query-bar-item.active .query-bar-item-hint,
+.query-bar-item.active .query-bar-key {
+    color: inherit;
+}
+
+.query-saved {
+    width: max-content;
+}
+
+.query-saved .dropdown-item {
+    max-width: min(40rem, 90vw);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.color-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    font-size: 0.875rem;
+}
+
+.color-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.color-legend-swatch {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 0.1875rem;
+}
+
+.color-legend-gradient {
+    width: 12rem;
+    height: 0.75rem;
+    border-radius: 0.1875rem;
+}
