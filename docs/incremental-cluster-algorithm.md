@@ -1,4 +1,4 @@
-# Incremental Cluster Algorithm
+# Incremental cluster algorithm
 
 In this explanation you will learn how the incremental cluster algorithm works for explorer tiles.
 The goal is to explain the model and why it is implemented this way, not to teach API usage.

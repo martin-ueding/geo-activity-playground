@@ -1,4 +1,4 @@
-# Create a Privacy Zone
+# Create a privacy zone
 
 On each activity page you will find a “share picture” for use in social media and messengers. You might want to exclude your home or work from these. For this you can define arbitrary polygons as "privacy zones".
 

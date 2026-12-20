@@ -1,4 +1,4 @@
-# Eddington Number
+# Eddington number
 
 The astronomer Sir Arthur Eddington like to go on longer bike rides. Apparently he did a lot of rides and had 84 days where he rode at least 84 miles. The [Eddington number for cycling](https://en.wikipedia.org/wiki/Arthur_Eddington#Eddington_number_for_cycling) was coined from this.
 

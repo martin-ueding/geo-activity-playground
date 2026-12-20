@@ -1,8 +1,8 @@
-# Change the Map Tile Source
+# Change the map tile source
 
 The base map is drawn from raster tiles that are downloaded from a tile server. By default this is OpenStreetMap. You can point the program at a different provider under _Settings → Map Tile Source_.
 
-## URL Format
+## URL format
 
 A raster tile URL is a template with three placeholders that are filled in with the coordinates of each tile:
 
@@ -20,7 +20,7 @@ Most tile providers write the zoom placeholder as `{z}`, so a URL copied from th
 
 When you save the setting, a sample tile is downloaded from the server. If that fails, the URL is not stored and the error message from the tile server is shown. Your input stays in the form so that you can correct it.
 
-## Providers That Need an API Key
+## Providers that need an API key
 
 Commercial providers usually require an API key that is part of the URL. With MapTiler, for instance, the URL looks like this:
 
@@ -30,7 +30,7 @@ https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}.png?key=YOUR_API_KEY
 
 Without a valid key the server responds with an error instead of an image; the check on save will report that.
 
-## Tile Size
+## Tile size
 
 Some providers serve tiles of 512 px instead of the usual 256 px. Such tiles are downscaled to 256 px for the generated images (share pictures, heatmap downloads, videos) so that they line up correctly. The map extent is unaffected because the tile numbering is the same for both sizes.
 

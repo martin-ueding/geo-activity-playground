@@ -4,7 +4,7 @@ You might have all your data on the Strava service and would like to use this fo
 
 From 2026-07-01, Strava requires API developers to have a Strava subscription. As I don't use Strava myself, I am not paying for a subscription. Therefore, if you want to use the Strava API, you will need a subscription and register your own API app as described in the next section.
 
-## Your own Strava App
+## Your own Strava app
 
 In order to use the Strava API without sharing the rate-limiting with other users, you need to create your own app. If my explanation doesn't suit you, have a look [at this how-to guide](https://towardsdatascience.com/using-the-strava-api-and-pandas-to-explore-your-activity-data-d94901d9bfde) as well.
 

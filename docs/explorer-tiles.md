@@ -1,4 +1,4 @@
-# Explorer Tiles
+# Explorer tiles
 
 In this explanation you will learn about tiling scheme that Open Street Map uses. Then you will learn about the _Explorer Tiles_ that are derived from that scheme.
 

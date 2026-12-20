@@ -1,10 +1,10 @@
-# Change Database Schema
+# Change database schema
 
 If you are a developer and want to add a feature that needs changes to the database schema, this how-to guide will show you the steps to do it.
 
 Whenever you have planned such changes, please be sure to get into contact early as changes to the data model impact the core of the application and hence need a bit of planning. Also the database schema can only be changed in a linear history, hence there cannot be two pull requests with pending migrations present.
 
-## ORM and Migrations
+## ORM and migrations
 
 Since version 0.39.0, this project uses [SQL Alchemy](https://www.sqlalchemy.org/) as a database framework. This abstracts away the concrete database such that one could use various backends. At the moment we just SQLite as a default because it is stored in a local file and doesn't need any particular setup. SQL Alchemy provides an _object relational mapper_ such that we can write Python code and it will take care of all the database interactions. There are certain drawbacks with regard to performance and flexibility, but these don't concern us in this project.
 

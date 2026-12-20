@@ -1,4 +1,4 @@
-# Satellite Elevation Isn’t Helpful
+# Satellite elevation isn’t helpful
 
 As you can read in [Elevation Gain from Noisy Data](elevation-gain-from-noisy-data.md), there are certain problems when computing the elevation gain from the GPS measurements. Basically the jitter in the measurements yields to a lot of fake elevation gain when there was none.
 

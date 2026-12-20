@@ -1,4 +1,4 @@
-# Elevation Gain from Noisy Data
+# Elevation gain from noisy data
 
 Here I want to demonstrate why computing altitude gain from GPS data is notoriously hard. You will learn how noisy data leads to inflated values. This is meant as an explanation why the elevation data shown has little merit unless you have a very good recording device.
 

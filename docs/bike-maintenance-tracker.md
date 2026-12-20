@@ -1,4 +1,4 @@
-# Bike Maintenance Tracker
+# Bike maintenance tracker
 
 Besides tracking your activities, you can also track routine maintenance, upgrades, and repairs for your bikes and other equipment.
 

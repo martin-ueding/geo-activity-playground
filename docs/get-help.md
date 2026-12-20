@@ -1,4 +1,4 @@
-# Get Help
+# Get help
 
 If you get stuck at any point, have an idea for a feature or would like to get in contact for any other reason, please feel free to do so.
 

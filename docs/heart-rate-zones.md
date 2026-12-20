@@ -1,4 +1,4 @@
-# Heart Rate Zones
+# Heart rate zones
 
 The heart rate alone isn't too helpful, I feel. What puts it into perspective are the _heart rate zones_ which put the heart rate into certain intervals.
 

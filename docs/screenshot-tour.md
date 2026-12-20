@@ -1,4 +1,4 @@
-# Screenshot Tour
+# Screenshot tour
 
 The activity overview lets you search and filter your activities and shows totals for the current selection:
 

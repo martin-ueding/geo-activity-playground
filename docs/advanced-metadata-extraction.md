@@ -1,4 +1,4 @@
-# Advanced Metadata Extraction
+# Advanced metadata extraction
 
 If you would like to set the metadata fields or change what part of the filename should be the activity name, you can use a custom directory structure with corresponding regular expressions.
 
@@ -14,7 +14,7 @@ Activities/
 │  │  ├─ 2024-03-03-11-03-18 Some nice place with Alice and Bob.fit
 ```
 
-## Custom Regular expressions
+## Custom regular expressions
 
 The program uses regular expressions to search for patterns in the relative path (in Activities) and extracts the relevant parts with named capture groups `(?P<kind>)`, `(?P<equipment>)`, `(?P<name>)`.
 
@@ -31,7 +31,7 @@ re.search(r'(?P<kind>[^/]+)/(?P<equipment>[^/]+)/(?P<name>[^/.]+)', '/Ride/Trekk
 You can add your custom regular expressions under `Settings` - `Metadata Extraction` in the WebUI.
 Settings are saved in your `Playground` directory.
 
-### Filename as Name (simple)
+### Filename as name (simple)
 
 Path:
 
@@ -50,7 +50,7 @@ Activities/
 - equipment: `Trekking Bike`
 - name: `2024-03-03-17-42-10 Home to Bakery`
 
-### Filename without date as Name (useful for OsmAnd naming)
+### Filename without date as name (useful for OsmAnd naming)
 
 Path:
 
@@ -75,7 +75,7 @@ Activities/
 Attention, name may be empty if it is not included in the file name.
 For OsmAnd default naming the weekday is included in the name.
 
-### Filename after first space as Name
+### Filename after first space as name
 
 Path:
 
@@ -138,7 +138,7 @@ Activities/
 - equipment: `Unknown`
 - names: `To the lake` ; `To the top of the hill`
 
-## Next Steps
+## Next steps
 
 If you you manually rename, move or delete your activity files, the program needs to reload to respect these changes.
 You can restart the program or visit `Scan New Activities` in the `Data` menu of the WebUI.

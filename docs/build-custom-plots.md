@@ -1,4 +1,4 @@
-# Build Custom Plots
+# Build custom plots
 
 Activity data can be visualized in lots of ways. Every user want to have slightly different visualizations. Hence since version 0.40.0 you can define your own plots using the interactive plot builder.
 

@@ -1,4 +1,4 @@
-# Plan Missing Tile Rides
+# Plan missing tile rides
 
 Looking at these maps with _explorer tiles_ you can see the gaps. And if you feel challenged to fill those, you might want to plan a “tactical bike ride” to explore those. In this how-to guide you will learn how to export the missing tiles, plan a route and get navigated along it.
 

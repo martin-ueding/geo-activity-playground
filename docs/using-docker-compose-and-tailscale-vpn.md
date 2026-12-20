@@ -6,7 +6,7 @@ This is a guide on how to add a VPN to the [GAP docker compose stack](using-dock
 
 The connection also requires an app on your remote device (phone). [Install Tailscale](https://tailscale.com/docs/install)  
 
-## Tailscale Prerequisites
+## Tailscale prerequisites
 
 - Active account
 - Enabled MagicDNS (in DNS section of admin console)
@@ -14,7 +14,7 @@ The connection also requires an app on your remote device (phone). [Install Tail
 - Auth-Key
 - ACL policy for tag
 
-### Create Auth-Key and ACL policy for tag
+### Create auth key and ACL policy for tag
 
 More information on [generating auth keys](https://tailscale.com/kb/1085/auth-keys)
 Navigate to [https://login.tailscale.com/admin/settings/keys](https://login.tailscale.com/admin/settings/keys) and generate an auth key.

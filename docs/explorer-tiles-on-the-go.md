@@ -1,4 +1,4 @@
-# Explorer Tiles on the Go
+# Explorer tiles on the go
 
 Once you know which tiles you have explored and which are still missing, you likely want to take that information with you. This how-to guide collects the ways to get your explored or missing tiles onto a phone or a Garmin device, so you can do spontaneous tile hunting without planning a full route first.
 
@@ -35,7 +35,7 @@ You can also use OpenStreetMap uMap, either the instance hosted in [Germany](htt
 
 ![](images/umap-with-tiles.jpg)
 
-## Offline Maps
+## Offline maps
 
 Another option is [Offline Maps](https://play.google.com/store/apps/details?id=net.psyberia.offlinemaps). It can display GeoJSON on Android, though you need to buy the add-on for about 5 EUR.
 

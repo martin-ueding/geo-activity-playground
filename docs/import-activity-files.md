@@ -1,4 +1,4 @@
-# Import Activity Files
+# Import activity files
 
 One way to get your activities into Geo Activity Playground is by adding files to a directory in your base directory. See the options to [record activities](record-activities.md).
 

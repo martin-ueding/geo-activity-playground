@@ -1,4 +1,4 @@
-# Choosing an Activity Source
+# Choosing an activity source
 
 Geo Activity Playground can get your activities from different places. Pick the path that matches your situation:
 

@@ -1,8 +1,8 @@
-# Similar Projects
+# Similar projects
 
 This project isn't the only one of its kind. There are a couple of other projects that might also be of interest to you.
 
-## Open Source Self-Hosted Projects
+## Open source self-hosted projects
 
 ### [Wanderer](https://wanderer.to/)
 
@@ -38,7 +38,7 @@ Self-hosted dashboard for sports and fitness data, formerly known as "Statistics
 
 Records activities on Android with GPS tracking, available via the F-Droid store. Exports to standard formats compatible with this project.
 
-## Tile Hunting
+## Tile hunting
 
 ### [Explorer Helper](https://play.google.com/store/apps/details?id=ru.anisart.vv)
 
@@ -48,7 +48,7 @@ Android app for tile hunting that overlays explored tiles on a map, helping you 
 
 Android and iOS app for tile hunting with a community leaderboard and route planning features.
 
-## Local Analysis (No Cloud)
+## Local analysis (no cloud)
 
 ### [Running Free by Michael Simons](https://biking.michael-simons.eu/)
 
@@ -58,7 +58,7 @@ A personal project for tracking and visualizing cycling and running activities w
 
 Python script that generates a local heatmap from Strava activity exports, keeping your data on your own machine.
 
-## Analysis with Cloud Data
+## Analysis with cloud data
 
 ### [Statshunters](https://www.statshunters.com/)
 
@@ -72,7 +72,7 @@ In-depth statistical analysis of Strava activities with a focus on cycling, feat
 
 Tracks which streets and roads you have covered and challenges you to explore every street in your city or region.
 
-## Cloud Platforms
+## Cloud platforms
 
 ### [Strava](https://www.strava.com/)
 

@@ -1,4 +1,4 @@
-# Create a Base Directory
+# Create a base directory
 
 Geo Activity Playground lets you explicitly choose where you want to have your files.
 

@@ -1,4 +1,4 @@
-# Segment Matching
+# Segment matching
 
 In this background document we will look at the algorithm used to match tracks to segments. First we handle the easy case, then we look at cases where the same segment is traversed multiple times within a single track.
 

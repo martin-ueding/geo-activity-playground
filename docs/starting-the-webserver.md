@@ -1,4 +1,4 @@
-# Starting the Program
+# Starting the program
 
 Once you have installed the program and [created a base directory](create-a-base-directory.md), you will learn how to start the program in this how-to.
 
@@ -41,7 +41,7 @@ geo-activity-playground --basedir YOUR_BASEDIR explorer-video --zoom 14 --video-
 
 In case you don't like the default value of `127.0.0.1:5000`, you can use the optional command line arguments `--host` and `--port` to specify your values.
 
-## Optional: tuning the HTTP server
+## Optional: Tuning the HTTP server
 
 `serve` uses Gunicorn by default with 8 threads per worker. The number of worker processes is derived from the machine: at most 4, but never more than there are CPU cores, and never more than the available memory allows at roughly 400 MB per worker. On a container limited to 2 GB you therefore get 2 workers instead of 4. You can override both with `--workers` and `--threads`:
 

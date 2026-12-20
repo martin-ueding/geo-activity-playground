@@ -1,4 +1,4 @@
-# Cluster History
+# Cluster history
 
 Beyond the current state of your [explorer tiles](/explorer-tiles), the Explorer page can replay how your cluster grew over time. This how-to guide covers the interactive history overlay and the time-lapse video export.
 

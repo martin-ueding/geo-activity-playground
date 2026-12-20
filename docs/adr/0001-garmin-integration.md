@@ -2,7 +2,7 @@
 status: accepted
 ---
 
-# Garmin Integration
+# Garmin integration
 
 ## Context and problem statement
 

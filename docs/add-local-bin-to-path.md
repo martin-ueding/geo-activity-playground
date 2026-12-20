@@ -1,4 +1,4 @@
-# Add Local Bin to PATH
+# Add local bin to PATH
 
 If you get a “command not found” error when starting the program after the installation, you will learn how to fix it in this how-to.
 

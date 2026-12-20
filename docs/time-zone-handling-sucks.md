@@ -1,4 +1,4 @@
-# Time Zone Handling Sucks
+# Time zone handling sucks
 
 With an unnerving frequency, the topic of time zones comes up. Let me take you into this rabbit hole of horror, inconsistency and missing features.
 

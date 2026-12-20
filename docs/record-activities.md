@@ -1,4 +1,4 @@
-# Record Activities
+# Record activities
 
 Here you will learn ways to record outdoor activities such that you can analyze them with Geo Activity Playground later on.
 

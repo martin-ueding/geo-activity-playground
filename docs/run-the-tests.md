@@ -1,4 +1,4 @@
-# Run the Tests
+# Run the tests
 
 The test suite lives entirely in the `tests/` directory, mirroring the package structure of `src/geo_activity_playground/`. Run it with:
 
