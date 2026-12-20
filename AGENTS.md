@@ -19,6 +19,12 @@ Reason: Duplicated code has a cognitive burden.
 
 ## Documentation
 
+Rule: Write en-US prose according to the Google developer documentation style guide, with the following project-specific exceptions.
+
+Rule: Use sentence case for headings. Only the project name and the top title of the documentation use title case. When you edit a page with title case headings, convert them.
+
+Rule: Use the 24-hour clock, for example `15:00`.
+
 Rule: Don't hard-wrap Markdown content.
 Reason: Editors have soft-wrap that is more flexible.
 
