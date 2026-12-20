@@ -28,6 +28,10 @@ Self-hosted fitness tracking service with a web interface and support for variou
 
 Bridges fitness tracking with the Fediverse, publishing activities to ActivityPub-compatible platforms.
 
+### [Dreeve](https://dreeve.app/)
+
+Self-hosted dashboard for sports and fitness data, formerly known as "Statistics for Strava". Imports FIT, TCX and GPX files or syncs from Strava, Garmin and others, and offers statistics, heatmaps, Eddington numbers and gear maintenance tracking.
+
 ## Recording
 
 ### [OpenTracks App](https://opentracksapp.com/)
