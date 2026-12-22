@@ -1,18 +1,19 @@
 services:
   # Defines the geo-activity service
-  geo-activity:
+  geo-activity-playground:
     # Specifies the Docker image to be used for this service
-    image: geo-activity-playground
+    image: ghcr.io/martin-ueding/geo-activity-playground:latest
     # Sets a custom name for the running container
-    container_name: geo-activity-container
+    container_name: geo-activity-playground
     # Maps port 5000 on the host to port 5000 in the container
     # You may change the values to your needs
+    # "127.0.0.1:5000:5000" makes GAP only available on localhost
     ports:
       - "5000:5000"
     # Mounts a host directory to a directory within the container
     # You may change the mountpoint to your needs	
     volumes:
-      - /srv/playground_data:/data
+      - /srv/geo-activity-playground/data:/data
     # Tunes the HTTP server. The defaults are derived from the available CPU
     # cores and memory; lower them further on a memory-constrained host.
     #environment:
