@@ -852,8 +852,9 @@ def plot_tile_evolution(tiles: pd.DataFrame) -> str:
     if len(tiles) == 0:
         return ""
     tiles["count"] = np.arange(1, len(tiles) + 1)
+    tiles_until_now = evolution_until_now(tiles, "count")
     return to_vega(
-        alt.Chart(tiles, title=_("Tiles"))
+        alt.Chart(tiles_until_now, title=_("Tiles"))
         .mark_line(interpolate="step-after")
         .encode(
             alt.X("time", title=_("Time")), alt.Y("count", title=_("Number of tiles"))
@@ -865,8 +866,11 @@ def plot_tile_evolution(tiles: pd.DataFrame) -> str:
 def plot_cluster_evolution(cluster_evolution: pd.DataFrame) -> str:
     if len(cluster_evolution) == 0:
         return ""
+    cluster_evolution_until_now = evolution_until_now(
+        cluster_evolution, "max_cluster_size"
+    )
     return to_vega(
-        alt.Chart(cluster_evolution, title=_("Cluster"))
+        alt.Chart(cluster_evolution_until_now, title=_("Cluster"))
         .mark_line(interpolate="step-after")
         .encode(
             alt.X("time", title=_("Time")),
@@ -879,8 +883,11 @@ def plot_cluster_evolution(cluster_evolution: pd.DataFrame) -> str:
 def plot_square_evolution(square_evolution: pd.DataFrame) -> str:
     if len(square_evolution) == 0:
         return ""
+    square_evolution_until_now = evolution_until_now(
+        square_evolution, "max_square_size"
+    )
     return to_vega(
-        alt.Chart(square_evolution, title=_("Square"))
+        alt.Chart(square_evolution_until_now, title=_("Square"))
         .mark_line(interpolate="step-after")
         .encode(
             alt.X("time", title=_("Time")),
@@ -888,3 +895,21 @@ def plot_square_evolution(square_evolution: pd.DataFrame) -> str:
         )
         .interactive(bind_y=False)
     )
+
+
+def evolution_until_now(df: pd.DataFrame, column: str) -> pd.DataFrame:
+    """Given a non-empty, time-ordered DataFrame with a time column, adds a final
+    row which extends the value of $column in the last row until the current
+    timestamp.
+
+    Return a DataFrame with two columns, time + $column"""
+
+    new_row = pd.DataFrame(
+        [
+            {
+                "time": pd.Timestamp.now(),
+                column: df[column].iloc[-1],
+            }
+        ]
+    )
+    return pd.concat([df[["time", column]], new_row], ignore_index=True)
