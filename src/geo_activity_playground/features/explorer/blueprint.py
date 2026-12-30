@@ -852,8 +852,7 @@ def plot_tile_evolution(tiles: pd.DataFrame) -> str:
     if len(tiles) == 0:
         return ""
     tiles["count"] = np.arange(1, len(tiles) + 1)
-    new_row = pd.DataFrame([{"time": pd.Timestamp.now(), "count": len(tiles)}])
-    tiles_until_now = pd.concat([tiles[["time", "count"]], new_row], ignore_index=True)
+    tiles_until_now = evolution_until_now(tiles, "count")
     return to_vega(
         alt.Chart(tiles_until_now, title=_("Tiles"))
         .mark_line(interpolate="step-after")
@@ -867,16 +866,8 @@ def plot_tile_evolution(tiles: pd.DataFrame) -> str:
 def plot_cluster_evolution(cluster_evolution: pd.DataFrame) -> str:
     if len(cluster_evolution) == 0:
         return ""
-    new_row = pd.DataFrame(
-        [
-            {
-                "time": pd.Timestamp.now(),
-                "max_cluster_size": cluster_evolution["max_cluster_size"].iloc[-1],
-            }
-        ]
-    )
-    cluster_evolution_until_now = pd.concat(
-        [cluster_evolution[["time", "max_cluster_size"]], new_row], ignore_index=True
+    cluster_evolution_until_now = evolution_until_now(
+        cluster_evolution, "max_cluster_size"
     )
     return to_vega(
         alt.Chart(cluster_evolution_until_now, title=_("Cluster"))
@@ -892,16 +883,8 @@ def plot_cluster_evolution(cluster_evolution: pd.DataFrame) -> str:
 def plot_square_evolution(square_evolution: pd.DataFrame) -> str:
     if len(square_evolution) == 0:
         return ""
-    new_row = pd.DataFrame(
-        [
-            {
-                "time": pd.Timestamp.now(),
-                "max_square_size": square_evolution["max_square_size"].iloc[-1],
-            }
-        ]
-    )
-    square_evolution_until_now = pd.concat(
-        [square_evolution[["time", "max_square_size"]], new_row], ignore_index=True
+    square_evolution_until_now = evolution_until_now(
+        square_evolution, "max_square_size"
     )
     return to_vega(
         alt.Chart(square_evolution_until_now, title=_("Square"))
@@ -912,3 +895,21 @@ def plot_square_evolution(square_evolution: pd.DataFrame) -> str:
         )
         .interactive(bind_y=False)
     )
+
+
+def evolution_until_now(df: pd.DataFrame, column: str) -> pd.DataFrame:
+    """Given a non-empty, time-ordered DataFrame with a time column, adds a final
+    row which extends the value of $column in the last row until the current
+    timestamp.
+
+    Return a DataFrame with two columns, time + $column"""
+
+    new_row = pd.DataFrame(
+        [
+            {
+                "time": pd.Timestamp.now(),
+                column: df[column].iloc[-1],
+            }
+        ]
+    )
+    return pd.concat([df[["time", column]], new_row], ignore_index=True)
