@@ -13,6 +13,7 @@ It would not be what it is without the people who have contributed code, documen
 - [Marcel Schubert](https://github.com/Marcel-Schubert)
 - [Marcus Jaschen](https://github.com/mjaschen)
 - [Michael Hatz](https://github.com/michael-hatz)
+- [Moritz Weller](https://github.com/momentmal)
 - [Peter Adam](https://github.com/p3dda)
 - [Rainer Unseld](https://github.com/ray66)
 - [Stefan Wienert](https://github.com/zealot128)
