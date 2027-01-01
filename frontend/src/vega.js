@@ -8,13 +8,12 @@ import vegaEmbed from "vega-embed";
 // container size into the signal covers both.
 export function embedChart(target, spec, options = {}) {
   const { history = false, ...embedOptions } = options;
-  const historySpec = history ? styleHistoryChart(spec, getHistoryTheme()) : spec;
-  return vegaEmbed(target, historySpec, embedOptions).then((result) => {
-    if (history) {
-      observeHistoryTheme(resolve(target), result.view);
-    }
-    if (isResponsive(historySpec)) {
-      observeContainerWidth(resolve(target), result.view);
+  const element = resolve(target);
+  const themed = themeChart(history ? layoutHistoryChart(spec) : spec, getTheme(element));
+  return vegaEmbed(target, themed, embedOptions).then((result) => {
+    observeTheme(element, result.view);
+    if (isResponsive(themed)) {
+      observeContainerWidth(element, result.view);
     }
     return result;
   });
@@ -53,56 +52,112 @@ function observeContainerWidth(element, view) {
   }).observe(element);
 }
 
-// Only the explorer history charts opt in. Keep other Vega charts and their
-// authored palettes, ranges and configurations unchanged.
-function getHistoryTheme() {
-  const dark = document.documentElement.dataset.bsTheme === "dark";
-  return dark
-    ? { background: "#272c31", text: "#c9d1da", title: "#eef2f6", grid: "#3b454f", axis: "#64717e" }
-    : { background: "#f8f9fa", text: "#495057", title: "#212529", grid: "#dee2e6", axis: "#adb5bd" };
+// Charts follow the Bootstrap color mode: they are transparent, and their
+// axes, legends, titles and default text take the Bootstrap text colors.
+// Colors that a chart sets itself stay.
+const THEME = "bootstrapTheme";
+
+function getTheme(element) {
+  const style = getComputedStyle(element ?? document.documentElement);
+  const color = (name) => style.getPropertyValue(`--bs-${name}`).trim();
+  return {
+    text: color("body-color"),
+    label: color("secondary-color"),
+    axis: color("tertiary-color"),
+    grid: color("border-color"),
+  };
 }
 
-export function styleHistoryChart(original, theme) {
+function themeChart(original, theme) {
   const spec = structuredClone(original);
-  const reference = (key) => ({ signal: `historyTheme.${key}` });
-  spec.signals = [...(spec.signals ?? []), { name: "historyTheme", value: theme }];
-  spec.background = reference("background");
-  spec.autosize = { type: "fit", contains: "padding", resize: true };
+  spec.signals = [...(spec.signals ?? []), { name: THEME, value: theme }];
+  spec.background = "transparent";
+  themeGroup(spec);
+  return spec;
+}
+
+const reference = (key) => ({ signal: `${THEME}.${key}` });
+
+// Vega-Lite hard-codes black for text marks and size legend symbols.
+function replaceBlack(encodeSets) {
+  for (const encoding of Object.values(encodeSets ?? {})) {
+    if (encoding.fill?.value === "black") {
+      encoding.fill = reference("text");
+    }
+  }
+}
+
+function themeGroup(group) {
+  for (const axis of group.axes ?? []) {
+    axis.labelColor ??= reference("label");
+    axis.titleColor ??= reference("text");
+    axis.domainColor ??= reference("axis");
+    axis.tickColor ??= reference("axis");
+    axis.gridColor ??= reference("grid");
+  }
+  for (const legend of group.legends ?? []) {
+    legend.labelColor ??= reference("label");
+    legend.titleColor ??= reference("text");
+    for (const part of Object.values(legend.encode ?? {})) {
+      replaceBlack(part);
+    }
+  }
+  if (typeof group.title === "string" || Array.isArray(group.title)) {
+    group.title = { text: group.title };
+  }
+  if (group.title) {
+    group.title.color ??= reference("text");
+    group.title.subtitleColor ??= reference("label");
+  }
+  for (const mark of group.marks ?? []) {
+    if (mark.type === "group") {
+      themeGroup(mark);
+    } else if (mark.type === "text") {
+      replaceBlack(mark.encode);
+    }
+  }
+}
+
+function observeTheme(element, view) {
+  if (!element || typeof MutationObserver === "undefined") return;
+  const observer = new MutationObserver(() => {
+    if (!element.isConnected) {
+      observer.disconnect();
+      return;
+    }
+    view.signal(THEME, getTheme(element)).runAsync().catch(console.error);
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+}
+
+// The explorer history panels share one height, padding and typography, so
+// that the charts next to each other line up.
+function layoutHistoryChart(original) {
+  const spec = structuredClone(original);
   // Fit includes labels, title and legend: every chart has the same total height.
+  spec.autosize = { type: "fit", contains: "padding", resize: true };
   spec.height = 330;
   spec.padding = { left: 12, top: 10, right: 12, bottom: 10 };
   spec.config = { ...spec.config, font: "system-ui, sans-serif", style: { ...spec.config?.style, cell: { stroke: "transparent" } } };
   for (const axis of spec.axes ?? []) {
-    axis.labelColor = reference("text");
-    axis.titleColor = reference("text");
-    axis.gridColor = reference("grid");
-    axis.tickColor = reference("axis");
-    axis.domainColor = reference("axis");
-    axis.labelFontSize = 12;
-    axis.titleFontSize = 12;
-    axis.titleFontWeight = "normal";
-    axis.labelPadding = 7;
-    axis.titlePadding = 9;
-    axis.gridOpacity = 0.8;
-    axis.tickSize = 3;
-    axis.tickCount = { signal: axis.orient === "bottom" ? "ceil(width / 90)" : "ceil(height / 55)" };
+    Object.assign(axis, {
+      labelFontSize: 12,
+      titleFontSize: 12,
+      titleFontWeight: "normal",
+      labelPadding: 7,
+      titlePadding: 9,
+      gridOpacity: 0.8,
+      tickSize: 3,
+      tickCount: { signal: axis.orient === "bottom" ? "ceil(width / 90)" : "ceil(height / 55)" },
+    });
   }
   if (spec.title && typeof spec.title === "object") {
-    Object.assign(spec.title, { color: reference("title"), fontSize: 14, fontWeight: 600, anchor: "start", offset: 10 });
+    Object.assign(spec.title, { fontSize: 14, fontWeight: 600, anchor: "start", offset: 10 });
   }
   for (const legend of spec.legends ?? []) {
-    Object.assign(legend, { labelColor: reference("text"), titleColor: reference("title"), labelFontSize: 11, symbolStrokeWidth: 2, offset: 8 });
+    Object.assign(legend, { labelFontSize: 11, symbolStrokeWidth: 2, offset: 8 });
   }
   return spec;
-}
-
-function observeHistoryTheme(element, view) {
-  if (!element || typeof MutationObserver === "undefined") return;
-  const observer = new MutationObserver(() => {
-    if (!element.isConnected) { observer.disconnect(); return; }
-    view.signal("historyTheme", getHistoryTheme()).runAsync().catch(console.error);
-  });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
 }
 
 // One fetched series set drives both charts. Stable series IDs in the Vega

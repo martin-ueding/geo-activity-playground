@@ -19,9 +19,6 @@ window.bootstrap = bootstrap;
 import "./bootstrap-dark-mode.js";
 import "./version-notice.js";
 
-import vegaEmbed from "vega-embed";
-window.vegaEmbed = vegaEmbed;
-
 import { embedChart, mountClusterHistoryCharts } from "./vega.js";
 window.embedChart = embedChart;
 window.mountClusterHistoryCharts = mountClusterHistoryCharts;

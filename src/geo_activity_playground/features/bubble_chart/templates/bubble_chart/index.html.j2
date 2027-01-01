@@ -147,7 +147,7 @@
 
 <script type="module">
     function embedBubbleChart(targetSelector, chartSpec, urlField) {
-        vegaEmbed(targetSelector, chartSpec).then((result) => {
+        embedChart(targetSelector, chartSpec).then((result) => {
             result.view.addEventListener('click', (event, item) => {
                 if (item && item.datum && item.datum[urlField]) {
                     window.location.href = item.datum[urlField];
