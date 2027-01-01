@@ -22,6 +22,7 @@ from geo_activity_playground.core.datamodel import (
     SmartCollection,
     TileVisit,
 )
+from geo_activity_playground.features.explorer.model import ExplorerTileBookmark
 
 ZOOM = 14
 
@@ -73,6 +74,10 @@ def samples(seeded_app: Flask) -> dict[str, object]:
             name="Rides", query_json=ActivityQuery.parse("kind:Radfahrt").to_json()
         )
         DB.session.add(collection)
+        bookmark = ExplorerTileBookmark(
+            name="Home", zoom=ZOOM, tile_x=tile_visit.tile_x, tile_y=tile_visit.tile_y
+        )
+        DB.session.add(bookmark)
         DB.session.commit()
         time_series = activity.time_series
         start: dt.datetime = activity.start
@@ -80,6 +85,7 @@ def samples(seeded_app: Flask) -> dict[str, object]:
         return {
             "activity_id": activity.id,
             "activity_name": activity.name,
+            "bookmark_id": bookmark.id,
             "collection_id": collection.id,
             "equipment_id": equipment.id,
             "kind_id": kind.id,
