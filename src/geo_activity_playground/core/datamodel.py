@@ -814,9 +814,6 @@ class ActivityImportConfig(DB.Model):
         sa.Integer, nullable=False, default=100
     )
     upload_password: Mapped[str | None] = mapped_column(sa.String, nullable=True)
-    duplicate_matching_enabled: Mapped[bool] = mapped_column(
-        sa.Boolean, nullable=False, default=False, server_default=sa.false()
-    )
     duplicate_matching_auto_resolve: Mapped[bool] = mapped_column(
         sa.Boolean, nullable=False, default=False, server_default=sa.false()
     )

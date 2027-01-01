@@ -10,11 +10,6 @@
 <p>{{ _('If you import the same activity from two different sources (e.g. a device import and a later Strava archive), they will not be recognized as duplicates by content hash, since the files differ. This looks for activities from different sources with a similar start time, distance, and duration instead, and lists them under Settings → Possible Duplicates for you to merge.') }}</p>
 
 <form method="POST">
-    <div class="form-check form-switch mb-3">
-        <input class="form-check-input" type="checkbox" role="switch" id="enabled" name="enabled" {{ 'checked' if enabled else '' }} />
-        <label class="form-check-label" for="enabled">{{ _('Detect cross-source duplicate candidates') }}</label>
-    </div>
-
     <div class="mb-3">
         <label for="time_tolerance_seconds" class="form-label">{{ _('Start time tolerance / s') }}</label>
         <input type="text" class="form-control" id="time_tolerance_seconds" name="time_tolerance_seconds" value="{{ time_tolerance_seconds }}" style="max-width: 12em;" />

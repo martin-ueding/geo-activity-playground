@@ -2,7 +2,7 @@ import pytest
 import sqlalchemy
 
 from geo_activity_playground.core.config import ConfigAccessor
-from geo_activity_playground.core.datamodel import DB, Activity, ActivityImportConfig
+from geo_activity_playground.core.datamodel import DB, Activity
 from geo_activity_playground.core.scan import refresh_stale_ingests
 from geo_activity_playground.features.strava.checkout_importer import (
     import_from_strava_checkout,
@@ -43,8 +43,8 @@ def test_no_geo_data_errors_are_marked_done(app_context, monkeypatch, tmp_path) 
         fake_read_activity,
     )
 
-    import_from_strava_checkout(ActivityImportConfig(), source="strava")
-    import_from_strava_checkout(ActivityImportConfig(), source="strava")
+    import_from_strava_checkout(ConfigAccessor().activity_import(), source="strava")
+    import_from_strava_checkout(ConfigAccessor().activity_import(), source="strava")
 
     assert calls == 1
 
@@ -69,8 +69,8 @@ def test_other_parse_errors_are_retried(app_context, monkeypatch, tmp_path) -> N
         fake_read_activity,
     )
 
-    import_from_strava_checkout(ActivityImportConfig(), source="strava")
-    import_from_strava_checkout(ActivityImportConfig(), source="strava")
+    import_from_strava_checkout(ConfigAccessor().activity_import(), source="strava")
+    import_from_strava_checkout(ConfigAccessor().activity_import(), source="strava")
 
     assert calls == 2
 
@@ -106,7 +106,9 @@ def _only_activity() -> Activity:
 def test_scan_keeps_names_from_csv(app_context, tmp_path) -> None:
     _write_checkout(tmp_path)
 
-    import_from_strava_checkout(ActivityImportConfig(), source=EXPORT_SOURCE)
+    import_from_strava_checkout(
+        ConfigAccessor().activity_import(), source=EXPORT_SOURCE
+    )
     assert refresh_stale_ingests(ConfigAccessor()) == (0, 0)
 
     activity = _only_activity()
@@ -116,7 +118,9 @@ def test_scan_keeps_names_from_csv(app_context, tmp_path) -> None:
 
 def test_reingest_restores_names_from_csv(app_context, tmp_path) -> None:
     _write_checkout(tmp_path)
-    import_from_strava_checkout(ActivityImportConfig(), source=EXPORT_SOURCE)
+    import_from_strava_checkout(
+        ConfigAccessor().activity_import(), source=EXPORT_SOURCE
+    )
     activity = _only_activity()
     activity.name_from_file = None
     activity.kind_from_file = None
@@ -135,6 +139,8 @@ def test_activity_from_api_is_not_imported_again(app_context, tmp_path) -> None:
     DB.session.add(Activity(name="From API", upstream_id="123", source=API_SOURCE))
     DB.session.commit()
 
-    import_from_strava_checkout(ActivityImportConfig(), source=EXPORT_SOURCE)
+    import_from_strava_checkout(
+        ConfigAccessor().activity_import(), source=EXPORT_SOURCE
+    )
 
     assert _only_activity().source == API_SOURCE

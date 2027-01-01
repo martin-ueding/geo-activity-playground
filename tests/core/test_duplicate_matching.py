@@ -149,7 +149,6 @@ def test_merge_duplicate_transfers_associations_and_deletes_loser(app_context) -
 
 def test_check_for_duplicate_flags_candidate_by_default(app_context) -> None:
     config = ConfigAccessor().activity_import()
-    config.duplicate_matching_enabled = True
     # `a` stands in for an activity imported in an earlier scan; the hook only
     # ever runs once per activity, right after it is freshly imported.
     a = _activity(source="directory", upstream_id="hash-a")
@@ -169,7 +168,6 @@ def test_check_for_duplicate_flags_candidate_by_default(app_context) -> None:
 
 def test_check_for_duplicate_auto_resolves_when_enabled(app_context) -> None:
     config = ConfigAccessor().activity_import()
-    config.duplicate_matching_enabled = True
     config.duplicate_matching_auto_resolve = True
     a = _activity(source="directory", upstream_id="hash-a")
     b = _activity(
@@ -185,19 +183,3 @@ def test_check_for_duplicate_auto_resolves_when_enabled(app_context) -> None:
     # directory outranks strava by default, so it survives.
     assert DB.session.get(Activity, a_id) is not None
     assert DB.session.get(Activity, b_id) is None
-
-
-def test_check_for_duplicate_does_nothing_when_disabled(app_context) -> None:
-    config = ConfigAccessor().activity_import()
-    a = _activity(source="directory", upstream_id="hash-a")
-    b = _activity(
-        source="strava",
-        upstream_id="123",
-        start=START + datetime.timedelta(minutes=1),
-    )
-
-    check_for_duplicate(b, config)
-
-    assert DB.session.scalars(sqlalchemy.select(DuplicateCandidate)).all() == []
-    assert DB.session.get(Activity, a.id) is not None
-    assert DB.session.get(Activity, b.id) is not None

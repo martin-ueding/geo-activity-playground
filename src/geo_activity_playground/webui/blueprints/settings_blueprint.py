@@ -325,7 +325,6 @@ def make_settings_blueprint(
         source_labels = _activity_source_labels()
 
         if request.method == "POST":
-            config.duplicate_matching_enabled = request.form.get("enabled") == "on"
             config.duplicate_matching_auto_resolve = (
                 request.form.get("auto_resolve") == "on"
             )
@@ -353,7 +352,6 @@ def make_settings_blueprint(
 
         return render_template(
             "settings/duplicate-matching.html.j2",
-            enabled=config.duplicate_matching_enabled,
             auto_resolve=config.duplicate_matching_auto_resolve,
             time_tolerance_seconds=config.duplicate_time_tolerance_seconds,
             relative_tolerance_percent=round(config.duplicate_relative_tolerance * 100),

@@ -140,7 +140,7 @@ def merge_duplicate(winner: Activity, loser: Activity) -> None:
 
 def check_for_duplicate(activity: Activity, config: ActivityImportConfig) -> None:
     """Called right after an activity has been imported and committed."""
-    if not config.duplicate_matching_enabled or activity.id is None:
+    if activity.id is None:
         return
 
     candidate = find_duplicate_candidate(activity, config)
