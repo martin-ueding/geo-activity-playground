@@ -17,6 +17,9 @@ Types of changes
 
 ## Unreleased
 
+Fixed:
+
+- Find duplicates of activities imported before version 1.42.0. Their files are re-read once on the next scan. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
 
 ## Version 1.58.0 — 2026-12-09
 
