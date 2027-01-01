@@ -1,6 +1,5 @@
 import datetime
 import functools
-import heapq
 import itertools
 import logging
 import threading
@@ -431,57 +430,6 @@ def get_cluster_size_history_df(zoom: int) -> pd.DataFrame:
     )
 
 
-def get_ranked_cluster_size_history_df(zoom: int) -> pd.DataFrame:
-    """Sizes of the two largest connected components at each historical date.
-
-    These are ranks, not fixed cluster identities: rank two can decrease
-    when clusters merge or disappear when only one component remains.
-    Replay the materialized activation table once, coalescing timestamps.
-    """
-    columns = ["time", "primary", "secondary"]
-    first_time, last_time = DB.session.execute(
-        sa.select(
-            sa.func.min(ClusterHistoryEvent.time), sa.func.max(ClusterHistoryEvent.time)
-        ).where(ClusterHistoryEvent.zoom == zoom)
-    ).one()
-    if first_time is None or last_time is None:
-        return pd.DataFrame(columns=columns)
-
-    activations = DB.session.execute(
-        sa.select(
-            ClusterTileActivation.time,
-            ClusterTileActivation.tile_x,
-            ClusterTileActivation.tile_y,
-        )
-        .where(ClusterTileActivation.zoom == zoom)
-        .order_by(ClusterTileActivation.event_index)
-    )
-    state = ClusterReplayState()
-    points = {first_time: (0, 0)}
-    previous = (0, 0)
-    for event_time, group in itertools.groupby(activations, key=lambda row: row.time):
-        for row in group:
-            _activate_cluster_tile(state, (row.tile_x, row.tile_y))
-        sizes = heapq.nlargest(2, state.component_sizes.values())
-        ranks = tuple((sizes + [0, 0])[:2])
-        if ranks != previous:
-            points[event_time or first_time] = ranks
-            previous = ranks
-    points[last_time] = previous
-
-    dated = sorted(points.items())
-    cursor = 0
-    for year in range(first_time.year + 1, last_time.year + 1):
-        boundary = datetime.datetime(year, 1, 1)
-        while cursor + 1 < len(dated) and dated[cursor + 1][0] <= boundary:
-            cursor += 1
-        points.setdefault(boundary, dated[cursor][1])
-
-    return pd.DataFrame(
-        [(time, *ranks) for time, ranks in sorted(points.items())], columns=columns
-    )
-
-
 def get_bookmarked_cluster_size_history_df(
     zoom: int, tile: tuple[int, int]
 ) -> pd.DataFrame:
@@ -534,7 +482,9 @@ def get_bookmarked_cluster_size_history_df(
     # Coalesce simultaneous activations; event zero represents tiles seeded
     # at the origin of time and should already be present at the first date.
     points = {first_time: 0}
-    for _, group in itertools.groupby(activations, key=lambda row: row.event_index):
+    for _event_index, group in itertools.groupby(
+        activations, key=lambda row: row.event_index
+    ):
         previous_size = state.max_cluster_size
         event_time = None
         for row in group:
@@ -545,16 +495,19 @@ def get_bookmarked_cluster_size_history_df(
     # Carry the last value forward across unrelated activities.
     points[last_time] = state.max_cluster_size
 
-    # Include the exact state at each year boundary for the annual comparison.
+    _add_year_boundaries(points)
+    return pd.DataFrame(sorted(points.items()), columns=columns)
+
+
+def _add_year_boundaries[T](points: dict[datetime.datetime, T]) -> None:
+    """Add the value at each January 1 within the series, for annual comparisons."""
     dated = sorted(points.items())
     cursor = 0
-    for year in range(first_time.year + 1, last_time.year + 1):
+    for year in range(dated[0][0].year + 1, dated[-1][0].year + 1):
         boundary = datetime.datetime(year, 1, 1)
         while cursor + 1 < len(dated) and dated[cursor + 1][0] <= boundary:
             cursor += 1
         points.setdefault(boundary, dated[cursor][1])
-
-    return pd.DataFrame(sorted(points.items()), columns=columns)
 
 
 def _seeded_replay_state(zoom: int) -> ClusterReplayState:

@@ -74,7 +74,6 @@ from .clustering import (
     get_cluster_tiles_gained_by_activity,
     get_explorer_square,
     get_max_cluster,
-    get_ranked_cluster_size_history_df,
     get_square_history_df,
     is_cluster_history_stale,
     mark_cluster_history_stale,
@@ -430,7 +429,7 @@ def make_explorer_blueprint(
         The explorer page fetches these after rendering so that a rebuild does
         not hold up the page itself.
         """
-        if plot not in ("tiles", "cluster", "square", "ranked-clusters"):
+        if plot not in ("tiles", "cluster", "square"):
             abort(404)
         rebuild_cluster_history_if_stale(zoom)
         match plot:
@@ -440,14 +439,6 @@ def make_explorer_blueprint(
                 spec = plot_cluster_evolution(get_cluster_size_history_df(zoom))
             case "square":
                 spec = plot_square_evolution(get_square_history_df(zoom))
-            case "ranked-clusters":
-                spec = (
-                    ""
-                    if is_cluster_history_stale(zoom)
-                    else plot_ranked_cluster_evolution(
-                        get_ranked_cluster_size_history_df(zoom)
-                    )
-                )
         return {"spec": json.loads(spec) if spec else None}
 
     @blueprint.route("/<int:zoom>/evolution/bookmark/<int:bookmark_id>.json")
@@ -471,11 +462,11 @@ def make_explorer_blueprint(
         rebuild_cluster_history_if_stale(zoom)
         if is_cluster_history_stale(zoom):
             return {"series": [], "spec": None}
-        ranked = get_ranked_cluster_size_history_df(zoom)
-        if ranked.empty:
+        primary = get_cluster_size_history_df(zoom).dropna(subset="time")
+        if primary.empty:
             return {"series": [], "spec": None}
         series = [{"id": "primary", "label": _("Primary cluster"), "color": "#5794df"}]
-        histories = [ranked.set_index("time").primary.rename("primary")]
+        histories = [primary.groupby("time").max_cluster_size.max().rename("primary")]
         colors = [
             "#ec9a48",
             "#46bfa6",
@@ -1028,50 +1019,6 @@ def plot_cluster_evolution(
         )
     )
     return to_vega(alt.layer(line, selectors, points, rule).interactive(bind_y=False))
-
-
-def plot_ranked_cluster_evolution(history: pd.DataFrame) -> str:
-    if history.empty:
-        return ""
-    primary, secondary = _("Primary cluster"), _("Secondary cluster")
-    data = history.rename(columns={"primary": primary, "secondary": secondary})
-    base = alt.Chart(data, title=_("Cluster size by rank"))
-    hover = alt.selection_point(
-        fields=["time"], nearest=True, on="pointerover", empty=False, clear="pointerout"
-    )
-    x = alt.X("time:T", title=_("Time"))
-    tooltips = [
-        alt.Tooltip("time:T", title=_("Time"), format="%Y-%m-%d %H:%M"),
-        alt.Tooltip(primary + ":Q", format="d"),
-        alt.Tooltip(secondary + ":Q", format="d"),
-    ]
-    lines = (
-        base.transform_fold([primary, secondary], as_=["rank", "size"])
-        .mark_line(interpolate="step-after", strokeWidth=2)
-        .encode(
-            x,
-            alt.Y("size:Q", title=_("Cluster size"), scale=alt.Scale(zero=True)),
-            alt.Color(
-                "rank:N",
-                title=None,
-                scale=alt.Scale(
-                    domain=[primary, secondary], range=["#5794df", "#ec9a48"]
-                ),
-                legend=alt.Legend(orient="bottom"),
-            ),
-        )
-    )
-    selectors = base.mark_point(opacity=0).encode(x).add_params(hover)
-    rule = (
-        base.mark_rule(color="gray")
-        .encode(
-            x,
-            opacity=alt.condition(hover, alt.value(0.5), alt.value(0)),
-            tooltip=tooltips,
-        )
-        .transform_filter(hover)
-    )
-    return to_vega(alt.layer(lines, selectors, rule).interactive(bind_y=False))
 
 
 def plot_cluster_comparison(history: pd.DataFrame, series: list[dict[str, str]]) -> str:

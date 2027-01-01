@@ -203,13 +203,8 @@ def test_growth_context_renders_only_current_visited_tiles(client, app):
     assert b"Show explored tiles" in page
 
 
-def test_ranked_cluster_history_merger_and_rank_switch(client, app):
-    from geo_activity_playground.features.explorer.clustering import (
-        get_ranked_cluster_size_history_df,
-    )
-
-    # Start with components A (3 tiles), B (2), and C (1). B overtakes A,
-    # then joins A, leaving C as the new second-largest cluster.
+def test_cluster_comparison_without_bookmarks(client, app):
+    # Components A (3 tiles), B (2) and C (1). B overtakes A, then joins A.
     def cross(x, y):
         return {(x, y), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)}
 
@@ -243,17 +238,15 @@ def test_ranked_cluster_history_merger_and_rank_switch(client, app):
         compute_current_state_for_zoom(17)
         mark_cluster_history_stale([17])
         assert rebuild_cluster_history_if_stale(17)
-        history = get_ranked_cluster_size_history_df(17)
-        assert list(history.primary) == [3, 4, 10]
-        assert list(history.secondary) == [2, 3, 1]
 
-    # Chart is available independently of regional bookmarks.
     page = client.get("/explorer/17/server-side")
     assert b"/explorer/17/evolution/cluster-comparison.json" in page.data
     assert b"cluster-history-radio-controls" not in page.data
     comparison = client.get("/explorer/17/evolution/cluster-comparison.json").get_json()
     assert [item["id"] for item in comparison["series"]] == ["primary"]
-    spec = client.get("/explorer/17/evolution/ranked-clusters.json").get_json()["spec"]
-    assert spec
-    assert "Primary cluster" in str(spec)
-    assert "Secondary cluster" in str(spec)
+    values = next(
+        d["values"]
+        for d in comparison["spec"]["data"]
+        if d.get("values") and "primary" in d["values"][0]
+    )
+    assert [point["primary"] for point in values] == [3, 4, 10]
