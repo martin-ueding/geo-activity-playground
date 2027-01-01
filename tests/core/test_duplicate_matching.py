@@ -12,10 +12,12 @@ from geo_activity_playground.core.datamodel import (
     get_or_make_tag,
 )
 from geo_activity_playground.core.duplicate_matching import (
+    DuplicateOutcome,
     check_for_duplicate,
     find_duplicate_candidate,
     merge_duplicate,
     pick_winner,
+    scan_for_duplicates,
 )
 from geo_activity_playground.core.import_exclusion import ImportExclusion
 
@@ -183,3 +185,87 @@ def test_check_for_duplicate_auto_resolves_when_enabled(app_context) -> None:
     # directory outranks strava by default, so it survives.
     assert DB.session.get(Activity, a_id) is not None
     assert DB.session.get(Activity, b_id) is None
+
+
+def _pair() -> tuple[Activity, Activity]:
+    a = _activity(source="directory", upstream_id="hash-a")
+    b = _activity(
+        source="strava",
+        upstream_id="123",
+        start=START + datetime.timedelta(minutes=1),
+    )
+    return a, b
+
+
+def test_scan_flags_each_pair_once(app_context) -> None:
+    config = ConfigAccessor().activity_import()
+    _pair()
+
+    outcomes = scan_for_duplicates(config)
+
+    assert outcomes[DuplicateOutcome.FLAGGED] == 1
+    assert len(DB.session.scalars(sqlalchemy.select(DuplicateCandidate)).all()) == 1
+    assert scan_for_duplicates(config)[DuplicateOutcome.FLAGGED] == 0
+
+
+def test_scan_skips_dismissed_pairs(app_context) -> None:
+    config = ConfigAccessor().activity_import()
+    a, b = _pair()
+    config.duplicate_matching_auto_resolve = True
+    DB.session.add(
+        DuplicateCandidate(
+            activity_a_id=a.id,
+            activity_b_id=b.id,
+            detected_at=START,
+            dismissed_at=START,
+        )
+    )
+    DB.session.commit()
+
+    outcomes = scan_for_duplicates(config)
+
+    assert outcomes[DuplicateOutcome.FLAGGED] == outcomes[DuplicateOutcome.MERGED] == 0
+    assert DB.session.get(Activity, a.id) is not None
+    assert DB.session.get(Activity, b.id) is not None
+
+
+def test_scan_merges_with_auto_resolve(app_context) -> None:
+    config = ConfigAccessor().activity_import()
+    config.duplicate_matching_auto_resolve = True
+    a, b = _pair()
+    a_id, b_id = a.id, b.id
+
+    outcomes = scan_for_duplicates(config)
+
+    assert outcomes[DuplicateOutcome.MERGED] == 1
+    assert DB.session.get(Activity, a_id) is not None
+    assert DB.session.get(Activity, b_id) is None
+
+
+def test_scan_route_flags_pairs(client, app) -> None:
+    with app.app_context():
+        _pair()
+
+    response = client.post("/settings/duplicate-matching/scan")
+
+    assert response.status_code == 302
+    with app.app_context():
+        assert DB.session.scalars(sqlalchemy.select(DuplicateCandidate)).all()
+
+
+def test_dismissed_pairs_are_hidden(client, app) -> None:
+    with app.app_context():
+        a, b = _pair()
+        candidate = DuplicateCandidate(
+            activity_a_id=a.id, activity_b_id=b.id, detected_at=START
+        )
+        DB.session.add(candidate)
+        DB.session.commit()
+        candidate_id = candidate.id
+
+    client.post(f"/settings/possible-duplicates/dismiss/{candidate_id}")
+
+    with app.app_context():
+        assert DB.session.get_one(DuplicateCandidate, candidate_id).dismissed_at
+    response = client.get("/settings/possible-duplicates")
+    assert f"/dismiss/{candidate_id}" not in response.text

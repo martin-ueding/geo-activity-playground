@@ -1,4 +1,6 @@
+import collections
 import datetime
+import enum
 import logging
 
 import sqlalchemy
@@ -8,6 +10,11 @@ from .import_exclusion import record_exclusion
 from .tile_visits import remove_activity_from_tile_state
 
 logger = logging.getLogger(__name__)
+
+
+class DuplicateOutcome(enum.Enum):
+    MERGED = enum.auto()
+    FLAGGED = enum.auto()
 
 
 def find_duplicate_candidate(
@@ -29,9 +36,25 @@ def find_duplicate_candidate(
         )
     ).all()
     for other in others:
-        if _metrics_close(activity, other, config.duplicate_relative_tolerance):
+        if _metrics_close(
+            activity, other, config.duplicate_relative_tolerance
+        ) and not _is_dismissed(activity, other):
             return other
     return None
+
+
+def _is_dismissed(a: Activity, b: Activity) -> bool:
+    activity_a_id, activity_b_id = sorted((a.id, b.id))
+    return (
+        DB.session.scalar(
+            sqlalchemy.select(DuplicateCandidate.id).filter(
+                DuplicateCandidate.activity_a_id == activity_a_id,
+                DuplicateCandidate.activity_b_id == activity_b_id,
+                DuplicateCandidate.dismissed_at.is_not(None),
+            )
+        )
+        is not None
+    )
 
 
 def _metrics_close(a: Activity, b: Activity, relative_tolerance: float) -> bool:
@@ -74,7 +97,8 @@ def pick_winner(
     return a if priority_a < priority_b else b
 
 
-def record_duplicate_candidate(a: Activity, b: Activity) -> DuplicateCandidate:
+def record_duplicate_candidate(a: Activity, b: Activity) -> bool:
+    """Whether the pair is new."""
     activity_a_id, activity_b_id = sorted((a.id, b.id))
     existing = DB.session.scalar(
         sqlalchemy.select(DuplicateCandidate).filter(
@@ -83,7 +107,7 @@ def record_duplicate_candidate(a: Activity, b: Activity) -> DuplicateCandidate:
         )
     )
     if existing is not None:
-        return existing
+        return False
     candidate = DuplicateCandidate(
         activity_a_id=activity_a_id,
         activity_b_id=activity_b_id,
@@ -91,7 +115,7 @@ def record_duplicate_candidate(a: Activity, b: Activity) -> DuplicateCandidate:
     )
     DB.session.add(candidate)
     DB.session.commit()
-    return candidate
+    return True
 
 
 def merge_duplicate(winner: Activity, loser: Activity) -> None:
@@ -110,8 +134,13 @@ def merge_duplicate(winner: Activity, loser: Activity) -> None:
             sqlalchemy.or_(
                 DuplicateCandidate.activity_a_id == loser.id,
                 DuplicateCandidate.activity_b_id == loser.id,
-                DuplicateCandidate.activity_a_id == winner.id,
-                DuplicateCandidate.activity_b_id == winner.id,
+                sqlalchemy.and_(
+                    DuplicateCandidate.dismissed_at.is_(None),
+                    sqlalchemy.or_(
+                        DuplicateCandidate.activity_a_id == winner.id,
+                        DuplicateCandidate.activity_b_id == winner.id,
+                    ),
+                ),
             )
         )
     ).all():
@@ -138,20 +167,38 @@ def merge_duplicate(winner: Activity, loser: Activity) -> None:
     )
 
 
-def check_for_duplicate(activity: Activity, config: ActivityImportConfig) -> None:
-    """Called right after an activity has been imported and committed."""
+def check_for_duplicate(
+    activity: Activity, config: ActivityImportConfig
+) -> DuplicateOutcome | None:
+    """Check a committed activity against the activities from other sources."""
     if activity.id is None:
-        return
+        return None
 
     candidate = find_duplicate_candidate(activity, config)
     if candidate is None:
-        return
+        return None
 
     if config.duplicate_matching_auto_resolve:
         winner = pick_winner(activity, candidate, config)
         if winner is not None:
             loser = candidate if winner is activity else activity
             merge_duplicate(winner, loser)
-            return
+            return DuplicateOutcome.MERGED
 
-    record_duplicate_candidate(activity, candidate)
+    if record_duplicate_candidate(activity, candidate):
+        return DuplicateOutcome.FLAGGED
+    return None
+
+
+def scan_for_duplicates(
+    config: ActivityImportConfig,
+) -> collections.Counter[DuplicateOutcome | None]:
+    """Check every activity as if it had just been imported."""
+    outcomes: collections.Counter[DuplicateOutcome | None] = collections.Counter()
+    for activity_id in DB.session.scalars(
+        sqlalchemy.select(Activity.id).order_by(Activity.start)
+    ).all():
+        # An earlier merge in this loop may have removed it.
+        if (activity := DB.session.get(Activity, activity_id)) is not None:
+            outcomes[check_for_duplicate(activity, config)] += 1
+    return outcomes

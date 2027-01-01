@@ -38,7 +38,12 @@ from ...core.datamodel import (
     UiConfig,
     activity_tag_association_table,
 )
-from ...core.duplicate_matching import merge_duplicate, pick_winner
+from ...core.duplicate_matching import (
+    DuplicateOutcome,
+    merge_duplicate,
+    pick_winner,
+    scan_for_duplicates,
+)
 from ...core.enrichment import enrichment_set_timezone, update_and_commit
 from ...core.heart_rate import HeartRateZoneComputer
 from ...core.import_exclusion import ImportExclusion
@@ -359,14 +364,28 @@ def make_settings_blueprint(
             priorities=config.duplicate_source_priorities,
         )
 
+    @blueprint.route("/duplicate-matching/scan", methods=["POST"])
+    @needs_authentication(authenticator)
+    def duplicate_matching_scan():
+        outcomes = scan_for_duplicates(config_accessor.activity_import())
+        flasher.flash_message(
+            _("Found %(flagged)d new possible duplicates, merged %(merged)d.")
+            % {
+                "flagged": outcomes[DuplicateOutcome.FLAGGED],
+                "merged": outcomes[DuplicateOutcome.MERGED],
+            },
+            FlashTypes.SUCCESS,
+        )
+        return redirect(url_for(".possible_duplicates"))
+
     @blueprint.route("/possible-duplicates")
     @needs_authentication(authenticator)
     def possible_duplicates():
         config = config_accessor.activity_import()
         candidates = DB.session.scalars(
-            sqlalchemy.select(DuplicateCandidate).order_by(
-                DuplicateCandidate.detected_at.desc()
-            )
+            sqlalchemy.select(DuplicateCandidate)
+            .filter(DuplicateCandidate.dismissed_at.is_(None))
+            .order_by(DuplicateCandidate.detected_at.desc())
         ).all()
         rows = []
         for candidate in candidates:
@@ -413,7 +432,7 @@ def make_settings_blueprint(
     @needs_authentication(authenticator)
     def possible_duplicates_dismiss(id: int):
         candidate = DB.session.get_one(DuplicateCandidate, id)
-        DB.session.delete(candidate)
+        candidate.dismissed_at = datetime.datetime.now(datetime.UTC)
         DB.session.commit()
         flasher.flash_message(
             _(

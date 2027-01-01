@@ -335,9 +335,10 @@ class Activity(DB.Model):
 class DuplicateCandidate(DB.Model):
     """A pair of activities from different sources suspected to be the same ride.
 
-    Detected when a newly imported activity's start time and distance/duration
-    are close to an existing activity from a different source. Cleared once
-    the user resolves it (merging one into the other) or it is auto-resolved.
+    Detected when an activity's start time and distance/duration are close to
+    an activity from a different source. Cleared once the user resolves it
+    (merging one into the other) or it is auto-resolved. A dismissed pair is
+    kept, so that it is not flagged again.
     """
 
     __tablename__ = "duplicate_candidates"
@@ -351,6 +352,9 @@ class DuplicateCandidate(DB.Model):
         ForeignKey("activities.id"), nullable=False
     )
     detected_at: Mapped[datetime.datetime] = mapped_column(sa.DateTime, nullable=False)
+    dismissed_at: Mapped[datetime.datetime | None] = mapped_column(
+        sa.DateTime, nullable=True
+    )
 
     activity_a: Mapped["Activity"] = relationship(foreign_keys=[activity_a_id])
     activity_b: Mapped["Activity"] = relationship(foreign_keys=[activity_b_id])

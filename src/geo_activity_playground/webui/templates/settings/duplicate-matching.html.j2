@@ -41,4 +41,10 @@
 
     <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
 </form>
+
+<h2 class="h5 mt-5">{{ _('Existing activities') }}</h2>
+<p class="text-body-secondary">{{ _('New activities are checked when they are imported. To check the activities that you already have, for example after changing the settings above, search them with the saved settings. With automatic merging on, duplicates are merged right away.') }}</p>
+<form method="POST" action="{{ url_for('.duplicate_matching_scan') }}">
+    <button type="submit" class="btn btn-secondary">{{ _('Search existing activities for duplicates') }}</button>
+</form>
 {% endblock %}
