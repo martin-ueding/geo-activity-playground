@@ -17,6 +17,10 @@ Types of changes
 
 ## Unreleased
 
+Added:
+
+- Search existing activities for duplicates from the duplicate matching settings. Dismissed pairs are not flagged again. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
+
 Changed:
 
 - Always detect duplicate activities across sources. Remove the setting to turn it off. Automatic merging stays opt-in. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
