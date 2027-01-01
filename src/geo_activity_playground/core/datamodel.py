@@ -130,7 +130,9 @@ class Activity(DB.Model):
     index_end: Mapped[int] = mapped_column(sa.Integer, nullable=True)
 
     # Temporal data:
-    start: Mapped[datetime.datetime | None] = mapped_column(sa.DateTime, nullable=True)
+    start: Mapped[datetime.datetime | None] = mapped_column(
+        sa.DateTime, nullable=True, index=True
+    )
     iana_timezone: Mapped[str | None] = mapped_column(sa.String, nullable=True)
     elapsed_time: Mapped[datetime.timedelta | None] = mapped_column(
         sa.Interval, nullable=True
