@@ -27,6 +27,7 @@ class RouteDistanceBackfill:
         self._tracks: dict[int, ResampledTrack] = {}
         self._order: list[int] = []
         self._cursor = 0
+        self._did_work = False
 
     def run_step(self) -> bool:
         order = list(
@@ -46,8 +47,14 @@ class RouteDistanceBackfill:
         while self._cursor < len(self._order):
             self._cursor += 1
             if self._compare_with_newer(self._cursor - 1):
+                self._did_work = True
                 return True
         self._cursor = 0
+        if self._did_work:
+            logger.info(
+                "Route distance backfill completed for %d activities.", len(order)
+            )
+            self._did_work = False
         return False
 
     def _compare_with_newer(self, index: int) -> bool:
@@ -102,7 +109,7 @@ class RouteDistanceBackfill:
         DB.session.execute(sqlalchemy.insert(RouteDistance), rows)
         DB.session.commit()
         logger.info(
-            f"Compared activity {anchor} with {len(missing)} newer activities, {index} of {len(self._order)}."
+            f"Compared activity {anchor} with {len(missing)} newer activities, {index + 1} of {len(self._order)}."
         )
         return True
 

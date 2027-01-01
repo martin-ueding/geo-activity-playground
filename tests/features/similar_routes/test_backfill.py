@@ -1,4 +1,5 @@
 import datetime
+import logging
 
 import pandas as pd
 import pytest
@@ -70,6 +71,73 @@ def test_backfill_picks_up_new_activities(activities: dict[str, int], road) -> N
     rows = distances()
     assert len(rows) == 12
     assert rows[newest, activities["full"]].p100 < 1
+
+
+BACKFILL_LOGGER = "geo_activity_playground.features.similar_routes.backfill"
+
+
+def test_backfill_logs_progress_and_completion_once(
+    activities: dict[str, int], road, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger=BACKFILL_LOGGER)
+    task = RouteDistanceBackfill()
+
+    assert task.run_step()
+    assert caplog.messages[-1].endswith("2 of 3.")
+    assert task.run_step()
+    assert caplog.messages[-1].endswith("3 of 3.")
+    assert not task.run_step()
+    completion = "Route distance backfill completed for 3 activities."
+    assert caplog.messages[-1] == completion
+
+    assert not task.run_step()
+    assert caplog.messages.count(completion) == 1
+
+    caplog.clear()
+    add_activity("newest", 4, road(0, 2000, 11))
+    run_until_idle(task)
+    assert caplog.messages[-2].endswith("4 of 4.")
+    assert caplog.messages[-1] == "Route distance backfill completed for 4 activities."
+    assert not task.run_step()
+    assert (
+        caplog.messages.count("Route distance backfill completed for 4 activities.")
+        == 1
+    )
+
+
+def test_backfill_does_not_log_completion_when_already_idle(
+    activities: dict[str, int], caplog: pytest.LogCaptureFixture
+) -> None:
+    run_until_idle(RouteDistanceBackfill())
+    caplog.set_level(logging.INFO, logger=BACKFILL_LOGGER)
+    caplog.clear()
+
+    task = RouteDistanceBackfill()
+    assert not task.run_step()
+    assert not task.run_step()
+    assert not [record for record in caplog.records if record.name == BACKFILL_LOGGER]
+
+
+def test_backfill_logs_completion_after_skipping_already_compared_activities(
+    activities: dict[str, int], caplog: pytest.LogCaptureFixture
+) -> None:
+    run_until_idle(RouteDistanceBackfill())
+    DB.session.execute(
+        sqlalchemy.delete(RouteDistance).where(
+            RouteDistance.activity_id == activities["partial"],
+            RouteDistance.reference_activity_id == activities["far"],
+        )
+    )
+    DB.session.commit()
+    caplog.set_level(logging.INFO, logger=BACKFILL_LOGGER)
+    caplog.clear()
+
+    task = RouteDistanceBackfill()
+    assert task.run_step()
+    assert caplog.messages[-1].endswith("2 of 3.")
+    assert not task.run_step()
+    assert caplog.messages[-1] == "Route distance backfill completed for 3 activities."
+    assert len(distances()) == 6
 
 
 def test_similar_routes_respect_direction(activities: dict[str, int]) -> None:
