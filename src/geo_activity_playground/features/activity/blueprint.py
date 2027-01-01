@@ -54,7 +54,7 @@ from ...core.scan import source_for_activity
 from ...core.tile_visits import (
     get_first_visits_for_activity,
     refresh_tile_visits_for_activity,
-    remove_activity_from_tile_state,
+    remove_activities_from_tile_state,
 )
 from ...webui.authenticator import Authenticator, needs_authentication
 from ...webui.columns import TIME_SERIES_COLUMNS
@@ -582,7 +582,7 @@ def make_activity_blueprint(
         activity.delete_data()
         DB.session.delete(activity)
         DB.session.commit()
-        remove_activity_from_tile_state(id)
+        remove_activities_from_tile_state([id])
 
         if delete_source_file:
             assert source_file is not None

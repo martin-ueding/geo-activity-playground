@@ -3,7 +3,7 @@ import dataclasses
 import datetime
 import logging
 import zoneinfo
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from typing import NamedTuple, TypedDict
 
 import pandas as pd
@@ -283,13 +283,15 @@ def _activity_starts() -> dict[int, datetime.datetime | None]:
     }
 
 
-def _tiles_of_activity(activity_id: int) -> dict[int, set[tuple[int, int]]]:
-    """The tiles an activity passes through, grouped by zoom level."""
+def _tiles_of_activities(
+    activity_ids: Collection[int],
+) -> dict[int, set[tuple[int, int]]]:
+    """The tiles these activities pass through, grouped by zoom level."""
     tiles: dict[int, set[tuple[int, int]]] = collections.defaultdict(set)
     for row in DB.session.execute(
-        sa.select(ActivityTile.zoom, ActivityTile.tile_x, ActivityTile.tile_y).where(
-            ActivityTile.activity_id == activity_id
-        )
+        sa.select(ActivityTile.zoom, ActivityTile.tile_x, ActivityTile.tile_y)
+        .where(ActivityTile.activity_id.in_(activity_ids))
+        .distinct()
     ):
         tiles[row.zoom].add((row.tile_x, row.tile_y))
     return tiles
@@ -391,16 +393,18 @@ def _propagate_tile_state_changes(changes: dict[int, TileStateChange]) -> None:
             mark_cluster_history_stale([zoom])
 
 
-def remove_activity_from_tile_state(activity_id: int) -> int:
-    """Take one activity out of the tile state without touching the others.
+def remove_activities_from_tile_state(activity_ids: Collection[int]) -> int:
+    """Take activities out of the tile state without touching the others.
 
-    The tiles the activity passed through are the only ones whose aggregate can
-    change, and they are re-derived from the activities that remain.
+    The tiles the activities passed through are the only ones whose aggregate can
+    change, and they are re-derived once from the activities that remain.
     """
-    tiles_by_zoom = _tiles_of_activity(activity_id)
+    tiles_by_zoom = _tiles_of_activities(activity_ids)
+    if not tiles_by_zoom:
+        return 0
     removed_references = (
         DB.session.query(ActivityTile)
-        .filter(ActivityTile.activity_id == activity_id)
+        .filter(ActivityTile.activity_id.in_(activity_ids))
         .delete()
     )
     DB.session.commit()
@@ -516,7 +520,7 @@ def refresh_tile_visits_for_activity(
     way only the tiles the activity touched before or touches now are re-derived,
     so the rest of the tile state is left alone.
     """
-    old_tiles = _tiles_of_activity(activity_id)
+    old_tiles = _tiles_of_activities([activity_id])
     if time_shift is not None:
         shift_activity_tile_times(activity_id, time_shift)
         new_tiles = old_tiles
@@ -526,7 +530,7 @@ def refresh_tile_visits_for_activity(
         ).delete()
         DB.session.add_all(_activity_tile_rows(activity_id))
         DB.session.commit()
-        new_tiles = _tiles_of_activity(activity_id)
+        new_tiles = _tiles_of_activities([activity_id])
 
     explorer_ids = get_explorer_activity_ids()
     starts = _activity_starts()

@@ -31,7 +31,7 @@ from geo_activity_playground.core.tile_visits import (
     get_visited_tiles,
     rebuild_tile_visits_from_activity_tiles,
     refresh_tile_visits_for_activity,
-    remove_activity_from_tile_state,
+    remove_activities_from_tile_state,
 )
 from geo_activity_playground.features.explorer.clustering import (
     CLUSTER_HISTORY_CLAIM_TIMEOUT,
@@ -121,7 +121,7 @@ def test_get_tile_visits_falls_back_to_activity_start_when_time_missing(app) -> 
         assert visits[(8, 9)]["last_time"] == pd.Timestamp("2026-01-01T10:00:00")
 
 
-def test_remove_activity_from_tile_state_removes_all_references(app) -> None:
+def test_remove_activities_from_tile_state_removes_all_references(app) -> None:
     with app.app_context():
         DB.session.add_all([Activity(id=1, name="A1"), Activity(id=2, name="A2")])
         DB.session.add_all(
@@ -134,7 +134,7 @@ def test_remove_activity_from_tile_state_removes_all_references(app) -> None:
         )
         DB.session.commit()
 
-        removed = remove_activity_from_tile_state(2)
+        removed = remove_activities_from_tile_state([2])
 
         assert removed == 3
         assert get_activity_ids_in_tile(17, 1, 2) == {1}
@@ -1131,7 +1131,7 @@ def test_deleting_an_activity_repairs_the_tile_visits_incrementally(app) -> None
 
         DB.session.delete(DB.session.get(Activity, 2))
         DB.session.commit()
-        remove_activity_from_tile_state(2)
+        remove_activities_from_tile_state([2])
 
         assert get_visited_tiles(14) == {(0, 0), (1, 0)}
         shared = DB.session.scalar(
@@ -1144,6 +1144,39 @@ def test_deleting_an_activity_repairs_the_tile_visits_incrementally(app) -> None
         assert shared.last_activity_id == 1
         # The state is consistent, so the next scan does not wipe and rebuild it.
         assert _consistency_check()
+
+
+def test_deleting_several_activities_repairs_the_tile_visits_at_once(app) -> None:
+    with app.app_context():
+        ride = Kind(name="Ride")
+        DB.session.add(ride)
+        DB.session.commit()
+
+        _add_activity_tiles(1, ride, [(0, 0), (1, 0)], dt.datetime(2026, 1, 1))
+        _add_activity_tiles(2, ride, [(1, 0), (2, 0)], dt.datetime(2026, 1, 2))
+        _add_activity_tiles(3, ride, [(1, 0), (3, 0)], dt.datetime(2026, 1, 3))
+        rebuild_tile_visits_from_activity_tiles()
+
+        for activity_id in [2, 3]:
+            DB.session.delete(DB.session.get(Activity, activity_id))
+        DB.session.commit()
+        assert remove_activities_from_tile_state([2, 3]) == 4
+
+        assert get_visited_tiles(14) == {(0, 0), (1, 0)}
+        shared = DB.session.scalar(
+            sa.select(TileVisit).where(
+                TileVisit.zoom == 14, TileVisit.tile_x == 1, TileVisit.tile_y == 0
+            )
+        )
+        assert shared.visit_count == 1
+        assert shared.last_activity_id == 1
+        assert _consistency_check()
+
+
+def test_removing_activities_without_tiles_does_nothing(app) -> None:
+    with app.app_context():
+        assert remove_activities_from_tile_state([]) == 0
+        assert remove_activities_from_tile_state([42]) == 0
 
 
 def test_deleting_a_repeat_visitor_leaves_the_cluster_history_alone(app) -> None:
@@ -1160,7 +1193,7 @@ def test_deleting_a_repeat_visitor_leaves_the_cluster_history_alone(app) -> None
 
         DB.session.delete(DB.session.get(Activity, 2))
         DB.session.commit()
-        remove_activity_from_tile_state(2)
+        remove_activities_from_tile_state([2])
 
         # Nothing was first visited by that activity, so the history still holds.
         assert not is_cluster_history_stale(14)
@@ -1180,7 +1213,7 @@ def test_deleting_the_first_visitor_marks_the_cluster_history_stale(app) -> None
 
         DB.session.delete(DB.session.get(Activity, 1))
         DB.session.commit()
-        remove_activity_from_tile_state(1)
+        remove_activities_from_tile_state([1])
 
         assert is_cluster_history_stale(14)
         visit = DB.session.scalar(sa.select(TileVisit).where(TileVisit.zoom == 14))

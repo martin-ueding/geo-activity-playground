@@ -2,6 +2,7 @@ import datetime
 
 import sqlalchemy
 
+from geo_activity_playground.core import duplicate_matching
 from geo_activity_playground.core.config import ConfigAccessor
 from geo_activity_playground.core.datamodel import (
     DB,
@@ -269,3 +270,20 @@ def test_dismissed_pairs_are_hidden(client, app) -> None:
         assert DB.session.get_one(DuplicateCandidate, candidate_id).dismissed_at
     response = client.get("/settings/possible-duplicates")
     assert f"/dismiss/{candidate_id}" not in response.text
+
+
+def test_scan_updates_the_tile_state_once(app_context, monkeypatch) -> None:
+    config = ConfigAccessor().activity_import()
+    config.duplicate_matching_auto_resolve = True
+    _, b = _pair()
+    later = START + datetime.timedelta(days=1)
+    _activity(source="directory", upstream_id="hash-c", start=later)
+    d = _activity(source="strava", upstream_id="456", start=later)
+    losers = {b.id, d.id}
+    calls = []
+    monkeypatch.setattr(
+        duplicate_matching, "remove_activities_from_tile_state", calls.append
+    )
+
+    assert scan_for_duplicates(config)[DuplicateOutcome.MERGED] == 2
+    assert calls == [losers]

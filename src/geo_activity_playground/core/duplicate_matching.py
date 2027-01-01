@@ -7,7 +7,7 @@ import sqlalchemy
 
 from .datamodel import DB, Activity, ActivityImportConfig, DuplicateCandidate
 from .import_exclusion import record_exclusion
-from .tile_visits import remove_activity_from_tile_state
+from .tile_visits import remove_activities_from_tile_state
 
 logger = logging.getLogger(__name__)
 
@@ -118,8 +118,14 @@ def record_duplicate_candidate(a: Activity, b: Activity) -> bool:
     return True
 
 
-def merge_duplicate(winner: Activity, loser: Activity) -> None:
-    """Keep `winner`, transfer the loser's user-set associations, and delete the loser."""
+def merge_duplicate(
+    winner: Activity, loser: Activity, *, update_tile_state: bool = True
+) -> None:
+    """Keep `winner`, transfer the loser's user-set associations, and delete the loser.
+
+    Without `update_tile_state`, the caller has to pass the loser to
+    `remove_activities_from_tile_state`, which lets it do that once for many merges.
+    """
     if not winner.tags:
         winner.tags = list(loser.tags)
     if winner.equipment is None and loser.equipment is not None:
@@ -157,7 +163,8 @@ def merge_duplicate(winner: Activity, loser: Activity) -> None:
     loser_id = loser.id
     DB.session.delete(loser)
     DB.session.commit()
-    remove_activity_from_tile_state(loser_id)
+    if update_tile_state:
+        remove_activities_from_tile_state([loser_id])
     logger.info(
         "Merged duplicate activity %s (%s) into %s (%s).",
         loser_id,
@@ -168,7 +175,10 @@ def merge_duplicate(winner: Activity, loser: Activity) -> None:
 
 
 def check_for_duplicate(
-    activity: Activity, config: ActivityImportConfig
+    activity: Activity,
+    config: ActivityImportConfig,
+    *,
+    update_tile_state: bool = True,
 ) -> DuplicateOutcome | None:
     """Check a committed activity against the activities from other sources."""
     if activity.id is None:
@@ -182,7 +192,7 @@ def check_for_duplicate(
         winner = pick_winner(activity, candidate, config)
         if winner is not None:
             loser = candidate if winner is activity else activity
-            merge_duplicate(winner, loser)
+            merge_duplicate(winner, loser, update_tile_state=update_tile_state)
             return DuplicateOutcome.MERGED
 
     if record_duplicate_candidate(activity, candidate):
@@ -195,10 +205,15 @@ def scan_for_duplicates(
 ) -> collections.Counter[DuplicateOutcome | None]:
     """Check every activity as if it had just been imported."""
     outcomes: collections.Counter[DuplicateOutcome | None] = collections.Counter()
-    for activity_id in DB.session.scalars(
+    activity_ids = DB.session.scalars(
         sqlalchemy.select(Activity.id).order_by(Activity.start)
-    ).all():
+    ).all()
+    for activity_id in activity_ids:
         # An earlier merge in this loop may have removed it.
         if (activity := DB.session.get(Activity, activity_id)) is not None:
-            outcomes[check_for_duplicate(activity, config)] += 1
+            outcomes[
+                check_for_duplicate(activity, config, update_tile_state=False)
+            ] += 1
+    remaining = set(DB.session.scalars(sqlalchemy.select(Activity.id)))
+    remove_activities_from_tile_state(set(activity_ids) - remaining)
     return outcomes
