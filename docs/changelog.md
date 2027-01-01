@@ -17,6 +17,10 @@ Types of changes
 
 ## Unreleased
 
+Changed:
+
+- Always detect duplicate activities across sources. Remove the setting to turn it off. Automatic merging stays opt-in. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
+
 Fixed:
 
 - Find duplicates of activities imported before version 1.42.0. Their files are re-read once on the next scan. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
