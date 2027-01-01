@@ -841,14 +841,18 @@ def make_explorer_blueprint(
     @blueprint.route("/<int:zoom>/cluster-history/growth.geojson")
     def cluster_history_growth(zoom: int) -> ResponseReturnValue:
         """Compare a historical cutoff with the current bookmarked component."""
-        bookmark_id = request.args.get("bookmark_id")
-        if bookmark_id is None:
+        rebuild_cluster_history_if_stale(zoom)
+        if is_cluster_history_stale(zoom):
+            abort(503)
+        if "bookmark_id" not in request.args:
             members = get_biggest_cluster_members(zoom)
         else:
-            parsed_id = request.args.get("bookmark_id", type=int)
-            if parsed_id is None or not 0 < parsed_id < 2**63:
-                abort(404)
-            bookmark = DB.session.get(ExplorerTileBookmark, parsed_id)
+            bookmark_id = request.args.get("bookmark_id", type=int)
+            bookmark = (
+                None
+                if bookmark_id is None
+                else DB.session.get(ExplorerTileBookmark, bookmark_id)
+            )
             if bookmark is None or bookmark.zoom != zoom:
                 abort(404)
             representative = get_cluster_id_for_tile(
@@ -857,10 +861,6 @@ def make_explorer_blueprint(
             if representative is None:
                 abort(404)
             members = get_cluster_members(zoom, *representative)
-
-        rebuild_cluster_history_if_stale(zoom)
-        if is_cluster_history_stale(zoom):
-            abort(503)
         latest = get_cluster_history_latest_event_index(zoom)
         cutoff = request.args.get("event_index", type=int, default=latest)
         cutoff = max(0, min(cutoff, latest))
