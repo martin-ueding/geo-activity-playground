@@ -20,10 +20,13 @@ Types of changes
 Added:
 
 - Search existing activities for duplicates from the duplicate matching settings. Dismissed pairs are not flagged again. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
+- Plot the size history of bookmarked clusters and compare it with the largest cluster. Toggle each curve individually. ([GH-546](https://github.com/martin-ueding/geo-activity-playground/issues/546))
+- Label the cluster history slider with dates and pick a start date. Show how a cluster grew since then. ([GH-546](https://github.com/martin-ueding/geo-activity-playground/issues/546))
 
 Changed:
 
 - Always detect duplicate activities across sources. Remove the setting to turn it off. Automatic merging stays opt-in. ([GH-528](https://github.com/martin-ueding/geo-activity-playground/issues/528))
+- Follow the dark color mode in all charts. ([GH-546](https://github.com/martin-ueding/geo-activity-playground/issues/546))
 
 Fixed:
 
