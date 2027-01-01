@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 10:38+0100\n"
+"POT-Creation-Date: 2027-01-01 13:00+0100\n"
 "PO-Revision-Date: 2025-12-06 21:30+0100\n"
 "Last-Translator: \n"
 "Language: de\n"
@@ -231,9 +231,14 @@ msgstr "Text"
 #: src/geo_activity_playground/features/activity/blueprint.py:714
 #: src/geo_activity_playground/features/activity/blueprint.py:727
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:121
-#: src/geo_activity_playground/features/explorer/blueprint.py:859
-#: src/geo_activity_playground/features/explorer/blueprint.py:872
-#: src/geo_activity_playground/features/explorer/blueprint.py:886
+#: src/geo_activity_playground/features/explorer/blueprint.py:982
+#: src/geo_activity_playground/features/explorer/blueprint.py:997
+#: src/geo_activity_playground/features/explorer/blueprint.py:1001
+#: src/geo_activity_playground/features/explorer/blueprint.py:1016
+#: src/geo_activity_playground/features/explorer/blueprint.py:1042
+#: src/geo_activity_playground/features/explorer/blueprint.py:1057
+#: src/geo_activity_playground/features/explorer/blueprint.py:1067
+#: src/geo_activity_playground/features/explorer/blueprint.py:1087
 msgid "Time"
 msgstr "Zeit"
 
@@ -271,7 +276,7 @@ msgstr "Ergebnis"
 #: src/geo_activity_playground/features/activity/templates/activity/name.html.j2:62
 #: src/geo_activity_playground/features/calendar/templates/calendar/day.html.j2:43
 #: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:25
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:115
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:156
 #: src/geo_activity_playground/features/places/templates/places/edit.html.j2:27
 #: src/geo_activity_playground/features/places/templates/places/edit.html.j2:160
 #: src/geo_activity_playground/features/sharepic/render.py:37
@@ -974,7 +979,7 @@ msgstr "Erneut importieren"
 #: src/geo_activity_playground/features/activity/templates/activity/show.html.j2:112
 #: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:58
 #: src/geo_activity_playground/features/equipment/templates/equipment/edit.html.j2:60
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:135
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:176
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_actions_list.html.j2:38
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_tasks_list.html.j2:46
 #: src/geo_activity_playground/features/maintenance/templates/maintenance/_tasks_list.html.j2:61
@@ -1236,6 +1241,7 @@ msgstr "Neue Kacheln"
 #: src/geo_activity_playground/features/calendar/blueprint.py:242
 #: src/geo_activity_playground/features/calendar/templates/calendar/wrap-month.html.j2:107
 #: src/geo_activity_playground/features/calendar/templates/calendar/wrap-year.html.j2:101
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:93
 msgid "New cluster tiles"
 msgstr "Neue Cluster-Kacheln"
 
@@ -1694,49 +1700,61 @@ msgstr ""
 msgid "Usage offset"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:795
+#: src/geo_activity_playground/features/explorer/blueprint.py:457
+#: src/geo_activity_playground/features/explorer/blueprint.py:1043
+#: src/geo_activity_playground/features/explorer/blueprint.py:1059
+msgid "Cluster size"
+msgstr "Clustergröße"
+
+#: src/geo_activity_playground/features/explorer/blueprint.py:468
+msgid "Primary cluster"
+msgstr "Größter Cluster"
+
+#: src/geo_activity_playground/features/explorer/blueprint.py:918
 msgid "Only missing tiles can be marked as inaccessible."
 msgstr "Nur fehlende Kacheln können als unzugänglich markiert werden."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:805
+#: src/geo_activity_playground/features/explorer/blueprint.py:928
 msgid "Tile is already marked as inaccessible."
 msgstr "Kachel ist bereits als unzugänglich markiert."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:812
+#: src/geo_activity_playground/features/explorer/blueprint.py:935
 msgid "Tile marked as inaccessible."
 msgstr "Kachel als unzugänglich markiert."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:829
+#: src/geo_activity_playground/features/explorer/blueprint.py:952
 msgid "Tile unmarked as inaccessible."
 msgstr "Markierung „unzugänglich“ von der Kachel entfernt."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:831
+#: src/geo_activity_playground/features/explorer/blueprint.py:954
 msgid "Tile was not marked as inaccessible."
 msgstr "Kachel war nicht als unzugänglich markiert."
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:856
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:116
+#: src/geo_activity_playground/features/explorer/blueprint.py:979
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:157
 #: src/geo_activity_playground/features/heatmap/templates/settings/heatmap-cache.html.j2:21
 msgid "Tiles"
 msgstr "Kacheln"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:859
+#: src/geo_activity_playground/features/explorer/blueprint.py:982
 msgid "Number of tiles"
 msgstr "Anzahl der Kacheln"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:869
-msgid "Cluster"
-msgstr "Cluster"
-
-#: src/geo_activity_playground/features/explorer/blueprint.py:873
+#: src/geo_activity_playground/features/explorer/blueprint.py:995
 msgid "Maximum cluster size"
 msgstr "Maximale Clustergröße"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:883
+#: src/geo_activity_playground/features/explorer/blueprint.py:996
+#: src/geo_activity_playground/features/explorer/blueprint.py:1058
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:70
+msgid "Cluster"
+msgstr "Cluster"
+
+#: src/geo_activity_playground/features/explorer/blueprint.py:1084
 msgid "Square"
 msgstr "Quadrat"
 
-#: src/geo_activity_playground/features/explorer/blueprint.py:887
+#: src/geo_activity_playground/features/explorer/blueprint.py:1088
 msgid "Maximum square size"
 msgstr "Maximale Quadratgröße"
 
@@ -1802,11 +1820,90 @@ msgid ""
 "Video Export page</a>."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:47
-msgid "Cluster history cutoff"
-msgstr ""
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:46
+msgid "Load Cluster History"
+msgstr "Cluster-Verlauf laden"
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:61
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:48
+msgid "Before the first visit"
+msgstr "Vor dem ersten Besuch"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:49
+msgid "Date unknown"
+msgstr "Datum unbekannt"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:50
+msgid "Loading cluster history…"
+msgstr "Cluster-Verlauf wird geladen …"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:51
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:210
+msgid "Could not load cluster history. Try again."
+msgstr "Der Cluster-Verlauf konnte nicht geladen werden. Versuche es erneut."
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:53
+msgid "Cluster history cutoff"
+msgstr "Stichtag des Cluster-Verlaufs"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:54
+msgid "explored tiles"
+msgstr "erkundete Kacheln"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:59
+msgid "Start of day (before visits)"
+msgstr "Tagesbeginn (vor Besuchen)"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:63
+#: src/geo_activity_playground/webui/templates/search/index.html.j2:12
+msgid "Map view"
+msgstr "Kartenansicht"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:65
+msgid "Historical snapshot"
+msgstr "Historischer Stand"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:66
+msgid "Cluster growth to latest visit"
+msgstr "Cluster-Wachstum bis zum letzten Besuch"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:72
+msgid "Largest current cluster"
+msgstr "Aktuell größter Cluster"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:80
+msgid "All currently explored tiles, independent of the historical cutoff"
+msgstr "Alle aktuell erkundeten Kacheln, unabhängig vom Stichtag"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:80
+msgid "Show explored tiles"
+msgstr "Erkundete Kacheln anzeigen"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:82
+msgid "Close history"
+msgstr "Verlauf schließen"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:86
+msgid "Cluster growth"
+msgstr "Cluster-Wachstum"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:87
+msgid "Latest cluster"
+msgstr "Aktueller Cluster"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:90
+#: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:24
+msgid "Details"
+msgstr "Details"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:92
+msgid "Original cluster"
+msgstr "Ursprünglicher Cluster"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:94
+msgid "Connected former clusters"
+msgstr "Angeschlossene frühere Cluster"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:102
 #: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:14
 msgid ""
 "Right-click or long-press on the map to filter for activities near that "
@@ -1815,136 +1912,161 @@ msgstr ""
 "Rechtsklick oder langes Drücken auf die Karte filtert nach Aktivitäten in"
 " der Nähe dieses Punkts."
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:62
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:103
 msgid "Download tiles in visible area:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:64
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:105
 msgid "Explored"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:65
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:106
 #: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:699
 msgid "Missing"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:66
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:107
 #: src/geo_activity_playground/features/explorer/templates/explorer/tooltip.html.j2:28
 #: src/geo_activity_playground/webui/blueprints/settings_blueprint.py:710
 msgid "Inaccessible"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:68
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:109
 msgid "Tile downloads"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:72
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:113
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones-edit.html.j2:19
 #: src/geo_activity_playground/webui/templates/settings/privacy-zones-new.html.j2:19
 msgid "GeoJSON"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:73
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:114
 msgid "GPX"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:74
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:115
 msgid "KML"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:76
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:117
 msgid "Garmin map"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:80
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:121
 msgid ""
 "All explored tiles at zoom 14 and 17 as a Squadrats-compatible KML for "
 "the Explorer Tile Helper app, independent of the visible area."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:80
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:121
 msgid "Squadrats KML"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:102
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:143
 #: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:38
 #, python-brace-format
 msgid "Search activities within {radius}"
 msgstr "Aktivitäten im Umkreis von {radius} suchen"
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:103
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:144
 #: src/geo_activity_playground/features/heatmap/templates/heatmap/index.html.j2:39
 msgid "Filter this map"
 msgstr "Diese Karte filtern"
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:110
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:151
 msgid "Bookmarked cluster sizes"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:117
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:158
 msgid "Relative to maximum"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:122
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:163
 msgid "Max Cluster"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:135
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:176
 #: src/geo_activity_playground/features/square_planner/templates/square_planner/index.html.j2:162
 msgid "Are you sure to delete this?"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:145
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:186
 msgid "Tile history"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:148
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:189
 msgid ""
 "The tile history is recorded for your configured explorer activities and "
 "does not follow the filter above, so these plots are hidden while a "
 "filter is active."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:151
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:192
 msgid ""
 "The tile history has changed since these plots were last computed. They "
 "are being brought up to date, which can take a moment."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:167
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:208
+msgid "No cluster history available"
+msgstr "Kein Cluster-Verlauf verfügbar"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:209
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:220
+msgid "Select at least one cluster"
+msgstr "Wähle mindestens einen Cluster aus"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:212
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:213
+msgid "Bookmarked cluster history"
+msgstr "Verlauf der gemerkten Cluster"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:214
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:219
+#: src/geo_activity_playground/webui/templates/plot-macros.html.j2:24
+msgid "Loading …"
+msgstr "Wird geladen …"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:216
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:217
+msgid "Cluster size history"
+msgstr "Verlauf der Clustergröße"
+
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:228
 msgid "Tile coloring"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:168
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:229
 msgid "Modify tile rendering"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:170
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:231
 msgid "Tile URLs"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:172
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:233
 msgid ""
 "You can use the overlay tiles with other services like <a "
 "href=\"https://bikerouter.de/\" target=\"_blank\">BikeRouter</a>."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:172
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:233
 msgid ""
 "See <a href=\"https://martin-ueding.github.io/geo-activity-playground"
 "/using-maps-as-overlays/\" target=\"_blank\">the documentation for this "
 "feature</a>."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:172
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:233
 msgid "For your server, use the following URLs:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:179
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:240
 msgid "For the explorer tiles, you can use these:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:197
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:258
 msgid ""
 "The <code>latest_new</code> strategy outlines the tiles that one activity"
 " discovered and the tiles that joined a cluster with it. It uses the most"
@@ -1952,7 +2074,7 @@ msgid ""
 "<code>&amp;activity_id=…</code> to pick a specific activity instead:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:201
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:262
 msgid ""
 "The track of the most recent activity that discovered a tile at the given"
 " zoom level is available as a solid-colored line in its own layer "
@@ -1960,21 +2082,21 @@ msgid ""
 "<code>?activity_id=…</code> to pick a specific activity instead:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:206
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:267
 msgid ""
 "The tiles that you have marked as inaccessible form their own layer that "
 "you can combine with any of the above:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:211
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:272
 msgid "And for the heatmap, you can use this:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:215
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:276
 msgid "Style JSON for MapLibre GL clients"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:217
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:278
 msgid ""
 "Applications that consume a MapLibre GL style document rather than a "
 "plain tile URL (for example <a href=\"https://wanderer.to/\" "
@@ -1982,7 +2104,7 @@ msgid ""
 "explorer tiles injected as a raster source and layer:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:221
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:282
 msgid ""
 "If <code>map_style_url</code> is set in <code>config.json</code>, that "
 "style is fetched and extended with the explorer tiles source and layer. "
@@ -1992,7 +2114,7 @@ msgid ""
 "based map applications can fetch them directly."
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:223
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:284
 msgid ""
 "To combine several explorer layers into a single style document (for "
 "example the visited tiles and the inaccessible tiles at multiple zoom "
@@ -2002,7 +2124,7 @@ msgid ""
 "level:"
 msgstr ""
 
-#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:227
+#: src/geo_activity_playground/features/explorer/templates/explorer/server-side.html.j2:288
 msgid ""
 "Pass <code>layers</code> as a comma-separated list of "
 "<code>zoom:kind</code> entries, where <code>kind</code> is either a color"
@@ -3714,10 +3836,6 @@ msgstr "Version"
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: src/geo_activity_playground/webui/templates/plot-macros.html.j2:24
-msgid "Loading …"
-msgstr ""
-
 #: src/geo_activity_playground/webui/templates/query_bar.html.j2:5
 msgid "Filter as text"
 msgstr "Filter als Text"
@@ -3827,10 +3945,6 @@ msgstr "Es gibt noch keine intelligenten Sammlungen."
 #: src/geo_activity_playground/webui/templates/search/index.html.j2:5
 msgid "Activities Overview & Search"
 msgstr "Aktivitäten-Übersicht & Suche"
-
-#: src/geo_activity_playground/webui/templates/search/index.html.j2:12
-msgid "Map view"
-msgstr "Kartenansicht"
 
 #: src/geo_activity_playground/webui/templates/search/index.html.j2:27
 #: src/geo_activity_playground/webui/templates/search/map.html.j2:27
@@ -4172,10 +4286,6 @@ msgstr "Quelle"
 #: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:23
 msgid "Reason"
 msgstr "Grund"
-
-#: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:24
-msgid "Details"
-msgstr "Details"
 
 #: src/geo_activity_playground/webui/templates/settings/excluded-activities.html.j2:25
 msgid "Last attempt"
