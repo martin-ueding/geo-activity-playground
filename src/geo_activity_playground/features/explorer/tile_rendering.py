@@ -615,6 +615,20 @@ def _resolve_color_strategy(
             return MissingColorStrategy(tile_visits, styles, inaccessible_tiles)
         case "visited":
             return VisitedColorStrategy(tile_visits, styles)
+        case "history_context":
+            # Neutral current-world context beneath the historical cluster overlay.
+            return VisitedColorStrategy(
+                tile_visits,
+                {
+                    TileStyleName.VISITED: TileStyleSpec(
+                        fill_color=(0.65, 0.65, 0.65, 0.30),
+                        border_color=(0.72, 0.72, 0.72, 0.55),
+                        border_width=4,
+                        border_dashed=False,
+                        stripe_color=(0.0, 0.0, 0.0, 0.0),
+                    )
+                },
+            )
         case "latest_new":
             history_version = get_cluster_history_latest_event_index(zoom)
             activity_id = request.args.get("activity_id", type=int)
@@ -807,6 +821,8 @@ def _render_tile_image(
     color_strategy: ColorStrategy,
     evolution_state: SimpleNamespace,
     ui_config: UiConfig,
+    *,
+    context_only: bool = False,
 ) -> np.ndarray:
     result = np.zeros((OSM_TILE_SIZE, OSM_TILE_SIZE, 4), dtype=np.float32)
     grid_color = hex_color_to_float(ui_config.explorer_grid_line_color).reshape(4)
@@ -831,6 +847,9 @@ def _render_tile_image(
                 x_start : x_start + width,
             ] = pattern.rasterize((width, width))
 
+        if context_only:
+            # No unvisited grid or largest-square decoration in the context layer.
+            continue
         _draw_grid_lines(
             result,
             x_start,

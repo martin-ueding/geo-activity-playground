@@ -19,9 +19,9 @@
 {# A Vega chart whose spec is fetched from `url` after the page has rendered.
    Use for charts that are expensive to compute, so the page is not held up by
    them. The URL must return `{"spec": <vega spec>}` or `{"spec": null}`. #}
-{% macro fetched_vega(url, placeholder="") %}
+{% macro fetched_vega(url, placeholder="", history=false) %}
 {% set id = unique_id() %}
-<div id="{{ id }}" class="text-body-secondary">{{ placeholder or _("Loading …") }}</div>
+<div id="{{ id }}" class="text-body-secondary{% if history %} history-plot{% endif %}">{{ placeholder or _("Loading …") }}</div>
 <script type="module">
     fetch("{{ url }}")
         .then(response => response.json())
@@ -33,7 +33,7 @@
             }
             target.textContent = "";
             target.classList.remove("text-body-secondary");
-            embedChart("#{{ id }}", payload.spec);
+            embedChart("#{{ id }}", payload.spec{% if history %}, { history: {{ history|tojson }} }{% endif %});
         })
         .catch(console.error);
 </script>

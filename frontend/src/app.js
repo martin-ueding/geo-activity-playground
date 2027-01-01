@@ -22,8 +22,9 @@ import "./version-notice.js";
 import vegaEmbed from "vega-embed";
 window.vegaEmbed = vegaEmbed;
 
-import { embedChart } from "./vega.js";
+import { embedChart, mountClusterHistoryCharts } from "./vega.js";
 window.embedChart = embedChart;
+window.mountClusterHistoryCharts = mountClusterHistoryCharts;
 
 import "table-sort-js";
 
